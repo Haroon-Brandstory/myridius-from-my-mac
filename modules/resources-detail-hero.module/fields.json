@@ -1,0 +1,139 @@
+[ {
+  "id" : "breadcrumb_items",
+  "name" : "breadcrumb_items",
+  "label" : "Breadcrumb Items",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 6,
+    "sorting_label_field" : null,
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "breadcrumb_items.crumb_text",
+    "name" : "crumb_text",
+    "label" : "Label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Myridius"
+  }, {
+    "id" : "breadcrumb_items.link",
+    "name" : "link",
+    "label" : "Link (optional)",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+    "type" : "url",
+    "display_width" : null,
+    "default" : {
+      "href" : "",
+      "type" : "EXTERNAL"
+    }
+  }, {
+    "id" : "breadcrumb_items.is_current",
+    "name" : "is_current",
+    "label" : "Current page",
+    "required" : false,
+    "locked" : false,
+    "display" : "checkbox",
+    "type" : "boolean",
+    "display_width" : null,
+    "default" : false
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "crumb_text" : "Myridius",
+    "link" : {
+      "href" : "https://myridius.com/",
+      "type" : "EXTERNAL"
+    },
+    "is_current" : false
+  }, {
+    "crumb_text" : "Resource",
+    "link" : {
+      "href" : "https://myridius.com/digital-resources",
+      "type" : "EXTERNAL"
+    },
+    "is_current" : false
+  }, {
+    "crumb_text" : "Whitepaper",
+    "is_current" : true
+  } ]
+}, {
+  "id" : "title",
+  "name" : "title",
+  "label" : "Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Orchestrating the Future: Designing a Human + AI Operating Model for the Age of Agentic Intelligence"
+}, {
+  "id" : "cta_text",
+  "name" : "cta_text",
+  "label" : "Primary CTA Text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Download Whitepaper"
+}, {
+  "id" : "cta_url",
+  "name" : "cta_url",
+  "label" : "Primary CTA Link",
+  "help_text" : "Use #resource-download-form to scroll to the gated form section.",
+  "required" : false,
+  "locked" : false,
+  "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+  "type" : "url",
+  "display_width" : null,
+  "default" : {
+    "href" : "#resource-download-form",
+    "type" : "EXTERNAL"
+  }
+}, {
+  "id" : "presented_by",
+  "name" : "presented_by",
+  "label" : "Presented By Label",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Presented by Myridius"
+}, {
+  "id" : "collaboration_text",
+  "name" : "collaboration_text",
+  "label" : "Collaboration Text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "in Collaboration with Everest Group"
+}, {
+  "id" : "hero_image",
+  "name" : "hero_image",
+  "label" : "Hero Image",
+  "required" : false,
+  "locked" : false,
+  "responsive" : false,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/resource-detail-images/resource-hero.png",
+    "alt" : "Resource cover image"
+  }
+} ]

@@ -1,0 +1,89 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "blogs-listing"
+}, {
+  "id" : "badge_text",
+  "name" : "badge_text",
+  "label" : "Badge text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Stay in the loop"
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Section heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Latest Blogs"
+}, {
+  "id" : "default_category",
+  "name" : "default_category",
+  "label" : "Default card category",
+  "help_text" : "Shown on cards when a post has no tags. Native blog tags are used automatically when present.",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Blog"
+}, {
+  "id" : "default_per_page",
+  "name" : "default_per_page",
+  "label" : "Items per page (default)",
+  "help_text" : "How many blog cards show on each page by default. Remaining posts appear on later pages.",
+  "required" : false,
+  "locked" : false,
+  "display" : "select",
+  "choices" : [ [ "9", "9" ], [ "12", "12" ], [ "25", "25" ], [ "6", "6" ] ],
+  "multiple" : false,
+  "reordering_enabled" : true,
+  "preset" : null,
+  "type" : "choice",
+  "display_width" : null,
+  "default" : "9"
+}, {
+  "id" : "max_posts",
+  "name" : "max_posts",
+  "label" : "Max posts to load",
+  "help_text" : "Maximum published blog posts fetched from HubSpot (default 250).",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "250"
+}, {
+  "id" : "per_page_options",
+  "name" : "per_page_options",
+  "label" : "Items per page options",
+  "help_text" : "Comma-separated list shown in the paginator dropdown (e.g. 9,12,25).",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "9,12,25"
+}, {
+  "id" : "empty_message",
+  "name" : "empty_message",
+  "label" : "Empty state message",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "No blogs available yet. Check back soon."
+} ]

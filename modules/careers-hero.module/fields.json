@@ -1,0 +1,161 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "careers-hero"
+}, {
+  "id" : "breadcrumb_primary",
+  "name" : "breadcrumb_primary",
+  "label" : "Breadcrumb Primary",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Myridius"
+}, {
+  "id" : "breadcrumb_primary_url",
+  "name" : "breadcrumb_primary_url",
+  "label" : "Breadcrumb Primary URL",
+  "required" : false,
+  "locked" : false,
+  "supported_types" : [ "EXTERNAL", "CONTENT" ],
+  "type" : "url",
+  "display_width" : null,
+  "default" : {
+    "href" : "/",
+    "type" : "EXTERNAL",
+    "content_id" : null
+  }
+}, {
+  "id" : "breadcrumb_separator",
+  "name" : "breadcrumb_separator",
+  "label" : "Breadcrumb Separator",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "/"
+}, {
+  "id" : "breadcrumb_secondary",
+  "name" : "breadcrumb_secondary",
+  "label" : "Breadcrumb Secondary (current page)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Job Openings"
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Join the Collective Genius"
+}, {
+  "id" : "description",
+  "name" : "description",
+  "label" : "Description",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "<p>We bring together ambitious builders, strategists, and technologists to design intelligent systems that help enterprises move faster with confidence.</p>"
+}, {
+  "id" : "cta_text",
+  "name" : "cta_text",
+  "label" : "CTA Text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Explore Open Roles"
+}, {
+  "id" : "cta_url",
+  "name" : "cta_url",
+  "label" : "CTA URL",
+  "required" : false,
+  "locked" : false,
+  "supported_types" : [ "EXTERNAL", "CONTENT" ],
+  "type" : "url",
+  "display_width" : null,
+  "default" : {
+    "href" : "#careers-open-roles",
+    "type" : "EXTERNAL",
+    "content_id" : null
+  }
+}, {
+  "id" : "hero_image",
+  "name" : "hero_image",
+  "label" : "Hero Image",
+  "required" : false,
+  "locked" : false,
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=900&q=80",
+    "alt" : "Team collaboration"
+  }
+}, {
+  "id" : "features",
+  "name" : "features",
+  "label" : "Feature Highlights",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 4,
+    "sorting_label_field" : "features.title",
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "features.title",
+    "name" : "title",
+    "label" : "Label (uppercase)",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Highlight"
+  }, {
+    "id" : "features.description",
+    "name" : "description",
+    "label" : "Value line",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Short supporting line."
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "title" : "3 countries",
+    "description" : "USA, India & Philippines"
+  }, {
+    "title" : "5 practices",
+    "description" : "Aligned to the site map"
+  }, {
+    "title" : "AI-native",
+    "description" : "Engineering at the edge"
+  } ]
+} ]

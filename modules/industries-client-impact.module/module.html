@@ -1,0 +1,73 @@
+<section class="impact" id="{{ module.section_id }}" data-impact>
+  <div class="impact__bgWrap" aria-hidden="true">
+    {% for item in module.items %}
+      <div class="impact__bg{% if loop.first %} is-active{% endif %}" data-impact-bg="{{ loop.index0 }}">
+        <img class="impact__bgImg" src="{{ item.image.src }}" alt="" loading="lazy" decoding="async">
+        <div class="impact__bgOverlay"></div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="impact__wrap">
+    <div class="impact__badge" data-sr>
+      <span class="impact__badgeLine" aria-hidden="true"></span>
+      <span class="impact__badgeText">{{ module.badge }}</span>
+    </div>
+
+    <div class="impact__body">
+      {% for item in module.items %}
+        <article class="impact__item{% if loop.first %} is-active{% endif %}" data-impact-item="{{ loop.index0 }}" data-impact-link="{{ item.link.href or '#success-stories' }}" data-impact-link-text="{{ item.link_text }}">
+          <div class="impact__pill">
+            <span class="impact__pillText">{{ item.industry }}</span>
+          </div>
+
+          <h3 class="impact__metric">{{ item.metric }}</h3>
+
+          <div class="impact__company">{{ item.company }}</div>
+
+          <div class="impact__content">
+            <p class="impact__desc">{{ item.description }}</p>
+            <div class="impact__details">
+              <div class="impact__detailsCols">
+                <div class="impact__detailCol">
+                  <div class="impact__detailLabel">{{ module.challenge_label }}</div>
+                  <p class="impact__detailText">{{ item.challenge }}</p>
+                </div>
+                <div class="impact__detailCol">
+                  <div class="impact__detailLabel">{{ module.outcomes_label }}</div>
+                  <p class="impact__detailText">{{ item.solution }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    <div class="impact__nav">
+      <a class="impact__more" href="#" data-impact-more data-impact-more-default="{{ module.more_text }}">
+        <span data-impact-more-text>{{ module.more_text }}</span>
+        <span class="impact__moreIcon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M5 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+
+      <div class="impact__navRight">
+        <button class="impact__pauseBtn" type="button" aria-label="Pause slideshow" data-impact-pause>
+          <svg class="impact__pauseIcon" width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/></svg>
+          <svg class="impact__playIcon" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg>
+        </button>
+        <div class="impact__nums" role="tablist" aria-label="{{ module.nav_aria_label }}">
+          {% for item in module.items %}
+            <button class="impact__num{% if loop.first %} is-active{% endif %}" type="button" role="tab" aria-selected="{{ 'true' if loop.first else 'false' }}" data-impact-go="{{ loop.index0 }}">
+              {{ "%02d"|format(loop.index) }}
+            </button>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,177 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "help_text" : "Unique HTML ID for this section (used for anchor links).",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "market-shift"
+}, {
+  "id" : "badge_text",
+  "name" : "badge_text",
+  "label" : "Badge Text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "The Market Shift"
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "From Data Platforms to Intelligence Systems"
+}, {
+  "id" : "subtitle",
+  "name" : "subtitle",
+  "label" : "Subtitle",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "<p>The most forward-looking enterprises are engineering intelligence systems that continuously sense, reason, and act, rather than treating data as back-office infrastructure.</p>"
+}, {
+  "id" : "cards",
+  "name" : "cards",
+  "label" : "Cards",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 4,
+    "sorting_label_field" : null,
+    "default" : 2
+  },
+  "children" : [ {
+    "id" : "cards.tag",
+    "name" : "tag",
+    "label" : "Tag Label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Traditional Model"
+  }, {
+    "id" : "cards.title",
+    "name" : "title",
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Data platforms as infrastructure"
+  }, {
+    "id" : "cards.description_items",
+    "name" : "description_items",
+    "label" : "Description Bullets",
+    "required" : false,
+    "locked" : false,
+    "occurrence" : {
+      "min" : 1,
+      "max" : 8,
+      "sorting_label_field" : null,
+      "default" : 4
+    },
+    "children" : [ {
+      "id" : "description_items.text",
+      "name" : "text",
+      "label" : "Bullet Text",
+      "required" : false,
+      "locked" : false,
+      "allow_new_line" : false,
+      "type" : "text",
+      "display_width" : null,
+      "default" : "Bullet point text"
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "display_width" : null,
+    "default" : [ {
+      "text" : "Built for storage, reporting, and active insight"
+    }, {
+      "text" : "Fragmented context slows down decision cycles"
+    }, {
+      "text" : "Governance is added later, making AI harder to scale safely"
+    }, {
+      "text" : "Value stays trapped in tools instead of flowing into workflows and actions"
+    } ]
+  }, {
+    "id" : "cards.image",
+    "name" : "image",
+    "label" : "Card Image",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : "Card visual"
+    }
+  }, {
+    "id" : "cards.is_highlighted",
+    "name" : "is_highlighted",
+    "label" : "Highlighted (AI-Native Style)",
+    "help_text" : "Enable to use the accent-coloured AI-Native visual treatment.",
+    "required" : false,
+    "locked" : false,
+    "display" : "checkbox",
+    "type" : "boolean",
+    "display_width" : null,
+    "default" : false
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "tag" : "Traditional Model",
+    "title" : "Data platforms as infrastructure",
+    "description_items" : [ {
+      "text" : "Built for storage, reporting, and active insight"
+    }, {
+      "text" : "Fragmented context slows down decision cycles"
+    }, {
+      "text" : "Governance is added later, making AI harder to scale safely"
+    }, {
+      "text" : "Value stays trapped in tools instead of flowing into workflows and actions"
+    } ],
+    "image" : {
+      "src" : "https://images.unsplash.com/photo-1644088379091-d574269d422f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMHRlY2hub2xvZ3klMjBuZXR3b3JrfGVufDF8fHx8MTc2OTQ4NTI2MHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+      "alt" : "Traditional model"
+    },
+    "is_highlighted" : false
+  }, {
+    "tag" : "AI-Native Model",
+    "title" : "Intelligence systems as the execution layer",
+    "description_items" : [ {
+      "text" : "Built for real-time sensing, reasoning, orchestration, and action"
+    }, {
+      "text" : "Semantic context connects data, business meaning, policy, and workflow"
+    }, {
+      "text" : "Governance, lineage, quality, and observability are engineered into the system"
+    }, {
+      "text" : "Value compounds through reusable services, agents, and operating patterns on Evoq"
+    } ],
+    "image" : {
+      "src" : "https://images.unsplash.com/photo-1765046255479-669cf07a0230?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGRhdGElMjB2aXN1YWxpemF0aW9ufGVufDF8fHx8MTc2OTQ5ODgwMnww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+      "alt" : "AI-native model"
+    },
+    "is_highlighted" : true
+  } ]
+} ]

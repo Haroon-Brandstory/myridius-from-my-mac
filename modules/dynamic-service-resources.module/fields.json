@@ -1,0 +1,120 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "dynamic-service-resources"
+}, {
+  "id" : "badge_text",
+  "name" : "badge_text",
+  "label" : "Badge Text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "RESOURCES"
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Featured: Ambition in Action"
+}, {
+  "id" : "hubdb_table",
+  "name" : "hubdb_table",
+  "label" : "HubDB table",
+  "help_text" : "Resources 2026 (ID 299710017). Latest rows are sorted by the order column, newest first.",
+  "required" : false,
+  "locked" : false,
+  "type" : "hubdbtable",
+  "display_width" : null,
+  "default" : {
+    "id" : null
+  }
+}, {
+  "id" : "resource_limit",
+  "name" : "resource_limit",
+  "label" : "Number of resources",
+  "help_text" : "How many latest resources to display (default 3).",
+  "required" : false,
+  "locked" : false,
+  "display" : "text",
+  "min" : 1,
+  "max" : 6,
+  "step" : 1,
+  "type" : "number",
+  "display_width" : null,
+  "default" : 3
+}, {
+  "id" : "col_title",
+  "name" : "col_title",
+  "label" : "Column: title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "resource_title"
+}, {
+  "id" : "col_url",
+  "name" : "col_url",
+  "label" : "Column: URL",
+  "help_text" : "External URL column, or hs_path for dynamic pages.",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "link"
+}, {
+  "id" : "col_image",
+  "name" : "col_image",
+  "label" : "Column: featured image",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "featured_image"
+}, {
+  "id" : "col_resource_type",
+  "name" : "col_resource_type",
+  "label" : "Column: resource type",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "type"
+}, {
+  "id" : "col_publish_date",
+  "name" : "col_publish_date",
+  "label" : "Column: sort by (publish date)",
+  "help_text" : "Column used to sort newest first. Default: order (Resources 2026 publish sort).",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "order"
+}, {
+  "id" : "empty_message",
+  "name" : "empty_message",
+  "label" : "Empty state message",
+  "help_text" : "Shown when no HubDB rows are returned.",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "No resources available at this time."
+} ]

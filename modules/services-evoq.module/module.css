@@ -1,0 +1,434 @@
+/* ═══════════════════════════════════════════════════════
+   Services – EVOQ Operating Layer
+   BEM block: svc-evoq
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Tokens ── */
+.svc-evoq {
+  --font-family: 'Montserrat', sans-serif;
+  --color-ink: #0C2226;
+  --color-brand-1: #194247;
+  --color-brand-2: #337077;
+  --color-accent: #52E081;
+}
+
+/* ── Section ── */
+.svc-evoq {
+  position: relative;
+  background: var(--color-ink);
+  color: #fff;
+  font-family: var(--font-family);
+  padding: 100px 32px 48px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* ── Container ── */
+.svc-evoq__wrap {
+  position: relative;
+  z-index: 1;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  margin-bottom: 40px;
+}
+
+@media (min-width: 1025px) {
+  .svc-evoq__wrap {
+    padding: 0 var(--gutter);
+  }
+}
+
+/* ── Badge ── */
+.svc-evoq__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+.svc-evoq__badge-line {
+  width: 24px;
+  height: 2px;
+  background: var(--color-accent);
+  border-radius: 2px;
+  flex: 0 0 auto;
+  flex-shrink: 0;
+}
+.svc-evoq__badge-text {
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-accent);
+}
+
+/* ── Title ── */
+.svc-evoq__title {
+  margin: 0 0 16px;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.05em;
+  color: #fff;
+}
+
+/* ── Subtitle ── */
+.svc-evoq__subtitle {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #fff;
+  max-width: 56rem;
+  margin-bottom: 48px;
+}
+.svc-evoq__subtitle p {
+  margin: 0;
+}
+
+/* ── CTA ── */
+.svc-evoq__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 40px;
+  background: var(--color-accent);
+  color: var(--color-ink);
+  font-family: var(--font-family);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  border-radius: 9999px;
+  margin-bottom: 40px;
+  transition: background 220ms ease, color 220ms ease;
+}
+.svc-evoq__cta:hover {
+  background: #fff;
+  color: #194247;
+}
+.svc-evoq__cta-icon {
+  flex-shrink: 0;
+  display: block;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+/* ═══════════════════════════════════════════════════════
+   Bento Grid
+   ═══════════════════════════════════════════════════════ */
+.svc-evoq__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 16px;
+  height: 550px;
+}
+
+/* ── Card Base ── */
+.svc-evoq__card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ═══════════════════════════════════════════════════════
+   Center Card – EVOQ
+   ═══════════════════════════════════════════════════════ */
+.svc-evoq__card--center {
+  grid-column: 2 / 4;
+  grid-row: 1 / 3;
+  box-shadow: 0 0 40px rgba(82, 224, 129, 0.1);
+}
+.svc-evoq__center-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom right, var(--color-brand-2), var(--color-brand-1), var(--color-ink));
+  background-size: 200% 200%;
+  animation: svc-evoq-gradient 6s ease-in-out infinite;
+}
+.svc-evoq__center-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: overlay;
+  opacity: 0.3;
+  pointer-events: none;
+}
+.svc-evoq__center-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  padding: 32px;
+}
+.svc-evoq__center-label {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4em;
+  color: var(--color-accent);
+  margin-bottom: 24px;
+}
+.svc-evoq__center-icon {
+  margin-bottom: 24px;
+  filter: drop-shadow(0 0 15px rgba(82, 224, 129, 0.4));
+}
+
+.svc-evoq__center-icon-img {
+  display: block;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+.svc-evoq__center-title {
+  display: block;
+  margin: 0 0 24px;
+  max-width: 100%;
+  object-fit: contain;
+}
+.svc-evoq__center-sub {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 320px;
+  line-height: 1.625;
+}
+
+/* ═══════════════════════════════════════════════════════
+   Surrounding Cards
+   ═══════════════════════════════════════════════════════ */
+.svc-evoq__card--item {
+  display: flex;
+  flex-direction: column;
+  transition: filter 300ms ease, box-shadow 300ms ease;
+}
+.svc-evoq__item-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom right, var(--color-brand-1), var(--color-ink));
+  transition: opacity 300ms ease;
+}
+
+/* Gradient variations per card position */
+.svc-evoq__grid > :nth-child(1) .svc-evoq__item-bg {
+  background: linear-gradient(to bottom right, #194247, #0C2226);
+}
+.svc-evoq__grid > :nth-child(3) .svc-evoq__item-bg {
+  background: linear-gradient(to bottom right, #194247, #337077);
+}
+.svc-evoq__grid > :nth-child(4) .svc-evoq__item-bg {
+  background: linear-gradient(to bottom right, #0C2226, #194247);
+}
+.svc-evoq__grid > :nth-child(5) .svc-evoq__item-bg {
+  background: linear-gradient(to bottom right, #337077, #0C2226);
+}
+
+.svc-evoq__item-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: overlay;
+  opacity: 0.1;
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+.svc-evoq__card--item:hover .svc-evoq__item-overlay {
+  opacity: 0.4;
+}
+
+.svc-evoq__item-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100%;
+  padding: 32px;
+}
+
+/* Icon */
+.svc-evoq__item-icon {
+  font-size: 28px;
+  line-height: 1;
+  color: var(--color-accent);
+  margin-bottom: 16px;
+  transition: transform 300ms ease;
+}
+.svc-evoq__item-icon-img {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+.svc-evoq__card--item:hover .svc-evoq__item-icon {
+  transform: scale(1.25);
+}
+
+/* Title */
+.svc-evoq__item-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 12px;
+  transition: color 300ms ease;
+}
+.svc-evoq__card--item:hover .svc-evoq__item-title {
+  color: var(--color-accent);
+}
+
+/* Subtitle swap */
+.svc-evoq__item-sub {
+  position: relative;
+  width: 100%;
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.svc-evoq__item-sub-default,
+.svc-evoq__item-sub-hover {
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+.svc-evoq__item-sub-default {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.5;
+}
+.svc-evoq__item-sub-hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  line-height: 1.5;
+  opacity: 0;
+  transform: translateY(16px);
+  padding: 0 8px;
+}
+.svc-evoq__card--item:hover .svc-evoq__item-sub-default {
+  opacity: 0;
+  transform: translateY(-16px);
+}
+.svc-evoq__card--item:hover .svc-evoq__item-sub-hover {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Glow on hover */
+.svc-evoq__card--item:hover {
+  filter: drop-shadow(0 0 20px rgba(82, 224, 129, 0.2));
+}
+
+/* ═══════════════════════════════════════════════════════
+   Animations
+   ═══════════════════════════════════════════════════════ */
+@keyframes svc-evoq-gradient {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ── Scroll Reveal ── */
+.svc-evoq [data-sr] {
+  opacity: 1;
+  transform: none;
+}
+.svc-evoq .is-sr-hidden {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.svc-evoq .is-sr-shown {
+  opacity: 1;
+  transform: none;
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+
+/* ═══════════════════════════════════════════════════════
+   Responsive – Tablet (≤ 1024px)
+   ═══════════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .svc-evoq {
+    padding: 80px 24px 40px;
+  }
+  .svc-evoq__subtitle {
+    font-size: 18px;
+    margin-bottom: 36px;
+  }
+  .svc-evoq__grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+    height: auto;
+  }
+  .svc-evoq__card--center {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    min-height: 320px;
+  }
+  .svc-evoq__card--item {
+    min-height: 240px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   Responsive – Mobile (≤ 640px)
+   ═══════════════════════════════════════════════════════ */
+@media (max-width: 640px) {
+  .svc-evoq {
+    padding: 64px 16px 32px;
+  }
+  .svc-evoq__title {
+    font-size: 32px;
+    letter-spacing: -0.03em;
+  }
+  .svc-evoq__subtitle {
+    font-size: 16px;
+    margin-bottom: 28px;
+  }
+  .svc-evoq__cta {
+    padding: 16px 28px;
+    font-size: 15px;
+    margin-bottom: 32px;
+  }
+  .svc-evoq__grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .svc-evoq__card--center {
+    grid-column: auto;
+    min-height: 300px;
+    order: -1;
+  }
+  .svc-evoq__card--item {
+    min-height: 200px;
+  }
+
+  /* Touch: disable hover on mobile, use tap class */
+  .svc-evoq__card--item:hover .svc-evoq__item-sub-default { opacity: 1; }
+  .svc-evoq__card--item:hover .svc-evoq__item-sub-hover   { opacity: 0; transform: translateY(8px); }
+  .svc-evoq__card--item:hover .svc-evoq__item-icon         { transform: none; }
+  .svc-evoq__card--item:hover .svc-evoq__item-title        { color: #fff; }
+  .svc-evoq__card--item:hover .svc-evoq__item-overlay      { opacity: 0.1; }
+  .svc-evoq__card--item:hover                              { filter: none; }
+
+  .svc-evoq__card--item.is-touched .svc-evoq__item-sub-default { opacity: 0; }
+  .svc-evoq__card--item.is-touched .svc-evoq__item-sub-hover   { opacity: 1; transform: translateY(0); }
+  .svc-evoq__card--item.is-touched .svc-evoq__item-icon        { transform: scale(1.25); }
+  .svc-evoq__card--item.is-touched .svc-evoq__item-title       { color: var(--color-accent); }
+  .svc-evoq__card--item.is-touched .svc-evoq__item-overlay     { opacity: 0.4; }
+  .svc-evoq__card--item.is-touched                             { filter: drop-shadow(0 0 20px rgba(82, 224, 129, 0.2)); }
+}

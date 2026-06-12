@@ -1,0 +1,169 @@
+{% macro about_us_video_play_icon() %}
+  <div class="about-us-video__play" aria-hidden="true">
+    <div class="about-us-video__playOuter">
+      <div class="about-us-video__playInner">
+        <svg width="34" height="34" viewBox="0 0 23.375 27.63" fill="none">
+          <path d="M23.375 13.8132C23.3759 14.1739 23.2834 14.5288 23.1065 14.8432C22.9296 15.1576 22.6744 15.4209 22.3656 15.6075L3.23 27.3136C2.90738 27.5111 2.53787 27.619 2.15963 27.626C1.7814 27.633 1.40815 27.5389 1.07844 27.3534C0.751865 27.1708 0.47982 26.9045 0.29028 26.5819C0.10074 26.2593 0.000545671 25.8921 0 25.5179V2.1084C0.000545671 1.73424 0.10074 1.36699 0.29028 1.0444C0.47982 0.721807 0.751865 0.455522 1.07844 0.272929C1.40815 0.0874539 1.7814 -0.00664 2.15963 0.000364366C2.53787 0.00736873 2.90738 0.115218 3.23 0.312772L22.3656 12.0189C22.6744 12.2054 22.9296 12.4687 23.1065 12.7831C23.2834 13.0976 23.3759 13.4524 23.375 13.8132Z" fill="#194247"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+{% endmacro %}
+
+<section id="{{ module.section_html_id }}" class="about-us-video" data-about-us-video>
+  {% set is_video = module.media_type|default('video') != 'image' %}
+  {% set video_source = module.video_source|default('file') %}
+  {% set video_aria = module.video_image_alt|default('Video') %}
+  {% set raw_url = module.video_url|default('')|trim %}
+  {% set embed_code = module.video_embed_code|default('')|trim %}
+  {% set yt_id = '' %}
+  {% set vimeo_id = '' %}
+  {% set direct_video_url = '' %}
+
+  {% if raw_url %}
+    {% set url_lower = raw_url|lower %}
+    {% if 'youtu.be/' in url_lower %}
+      {% set yt_id = raw_url.split('youtu.be/')[-1].split('?')[0].split('&')[0].split('/')[0] %}
+    {% elif 'youtube.com/shorts/' in url_lower %}
+      {% set yt_id = raw_url.split('youtube.com/shorts/')[-1].split('?')[0].split('&')[0].split('/')[0] %}
+    {% elif 'youtube.com/embed/' in url_lower %}
+      {% set yt_id = raw_url.split('youtube.com/embed/')[-1].split('?')[0].split('&')[0].split('/')[0] %}
+    {% elif 'youtube.com/watch' in url_lower and 'v=' in raw_url %}
+      {% set yt_id = raw_url.split('v=')[-1].split('&')[0].split('#')[0] %}
+    {% elif 'youtube.com/' in url_lower and 'v=' in raw_url %}
+      {% set yt_id = raw_url.split('v=')[-1].split('&')[0].split('#')[0] %}
+    {% elif 'vimeo.com/' in url_lower %}
+      {% set vimeo_part = raw_url.split('vimeo.com/')[-1].split('?')[0] %}
+      {% if 'video/' in vimeo_part %}
+        {% set vimeo_id = vimeo_part.split('video/')[-1].split('/')[0] %}
+      {% else %}
+        {% set vimeo_id = vimeo_part.split('/')[0] %}
+      {% endif %}
+    {% elif '.mp4' in url_lower or '.webm' in url_lower or '.ogg' in url_lower or '.m3u8' in url_lower %}
+      {% set direct_video_url = raw_url %}
+    {% else %}
+      {% set direct_video_url = raw_url %}
+    {% endif %}
+  {% endif %}
+
+  {% if module.mobile_bg_image.src %}
+    <div
+      class="about-us-video__bgTexture"
+      style="background-image: url('{{ module.mobile_bg_image.src }}');"
+      aria-hidden="true"
+    ></div>
+  {% endif %}
+  <div class="about-us-video__bgGradient" aria-hidden="true"></div>
+
+  <div class="about-us-video__inner">
+    <div class="about-us-video__header">
+      <div class="about-us-video__badge">
+        <span class="about-us-video__badgeLine" aria-hidden="true"></span>
+        <span class="about-us-video__badgeText">{{ module.badge_label }}</span>
+      </div>
+      <h2 class="about-us-video__heading">{{ module.heading }}</h2>
+    </div>
+
+    <div class="about-us-video__descriptionWrap">
+      <div class="about-us-video__description">{{ module.description }}</div>
+    </div>
+
+    {% if is_video and video_source == 'embed_iframe' and embed_code and '<iframe' in embed_code|lower %}
+      <div
+        class="about-us-video__videoFrame about-us-video__videoFrame--embed"
+        role="group"
+        aria-label="{{ video_aria }}"
+      >
+        <div class="about-us-video__embed">
+          {{ embed_code|safe }}
+        </div>
+      </div>
+    {% elif is_video and video_source == 'external_url' and yt_id %}
+      <div
+        class="about-us-video__videoFrame about-us-video__videoFrame--embed"
+        role="group"
+        aria-label="{{ video_aria }}"
+      >
+        <iframe
+          class="about-us-video__iframe"
+          src="https://www.youtube.com/embed/{{ yt_id }}?rel=0"
+          title="{{ video_aria }}"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+      </div>
+    {% elif is_video and video_source == 'external_url' and vimeo_id %}
+      <div
+        class="about-us-video__videoFrame about-us-video__videoFrame--embed"
+        role="group"
+        aria-label="{{ video_aria }}"
+      >
+        <iframe
+          class="about-us-video__iframe"
+          src="https://player.vimeo.com/video/{{ vimeo_id }}"
+          title="{{ video_aria }}"
+          allow="autoplay; fullscreen; picture-in-picture"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+      </div>
+    {% elif is_video and video_source == 'external_url' and direct_video_url %}
+      <div
+        class="about-us-video__videoFrame about-us-video__videoFrame--native"
+        role="group"
+        aria-label="{{ video_aria }}"
+      >
+        <video
+          class="about-us-video__videoEl"
+          controls
+          playsinline
+          preload="metadata"
+          {% if module.video_image.src %}poster="{{ module.video_image.src }}"{% endif %}
+        >
+          <source src="{{ direct_video_url }}" type="video/mp4">
+        </video>
+      </div>
+    {% elif is_video and video_source == 'file' and module.custom_video_file %}
+      <div
+        class="about-us-video__videoFrame about-us-video__videoFrame--native"
+        role="group"
+        aria-label="{{ video_aria }}"
+      >
+        <video
+          class="about-us-video__videoEl"
+          controls
+          playsinline
+          preload="metadata"
+          {% if module.video_image.src %}poster="{{ module.video_image.src }}"{% endif %}
+        >
+          <source src="{{ module.custom_video_file }}" type="video/mp4">
+        </video>
+      </div>
+    {% elif is_video and module.video_image.src %}
+      <div
+        class="about-us-video__videoFrame"
+        role="group"
+        aria-label="{{ video_aria }}"
+      >
+        <img class="about-us-video__videoImg" src="{{ module.video_image.src }}" alt="{{ module.video_image.alt|default('') }}" loading="lazy" decoding="async">
+        <div class="about-us-video__videoOverlay" aria-hidden="true"></div>
+        {{ about_us_video_play_icon() }}
+      </div>
+    {% elif not is_video %}
+      {% set section_img_src = module.section_image.src if module.section_image.src else module.video_image.src %}
+      {% set section_img_alt = module.section_image.alt|default(module.video_image.alt|default(module.video_image_alt|default(''))) if module.section_image.src else module.video_image.alt|default(module.video_image_alt|default('')) %}
+      {% if section_img_src %}
+        <div
+          class="about-us-video__videoFrame about-us-video__videoFrame--image"
+          role="img"
+          aria-label="{{ section_img_alt|default(module.heading) }}"
+        >
+          <img class="about-us-video__videoImg" src="{{ section_img_src }}" alt="{{ section_img_alt }}" loading="lazy" decoding="async">
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</section>

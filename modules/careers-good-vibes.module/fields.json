@@ -1,0 +1,202 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "careers-good-vibes"
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Good vibes"
+}, {
+  "id" : "description",
+  "name" : "description",
+  "label" : "Description",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "<p>Lorem ipsum dolor sit amet consectetur. Cras ultrices pharetra amet fringilla in. Et viverra sed ac eu at. Suspendisse scelerisque nulla ornare turpis sollicitudin scelerisque. Faucibus netus bibendum sed gravida.</p>"
+}, {
+  "id" : "cards",
+  "name" : "cards",
+  "label" : "Vibe cards",
+  "help_text" : "Click the front card in the stack to cycle topics; the detail panel updates to match.",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 2,
+    "max" : 6,
+    "sorting_label_field" : "cards.title",
+    "default" : 5
+  },
+  "children" : [ {
+    "id" : "cards.badge_label",
+    "name" : "badge_label",
+    "label" : "Badge label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Collaboration"
+  }, {
+    "id" : "cards.title",
+    "name" : "title",
+    "label" : "Card title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Work with diverse teams"
+  }, {
+    "id" : "cards.short_description",
+    "name" : "short_description",
+    "label" : "Card short description",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : true,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Lorem ipsum dolor sit amet consectetur. Phasellus sed morbi interdum in dui."
+  }, {
+    "id" : "cards.card_image",
+    "name" : "card_image",
+    "label" : "Card thumbnail image",
+    "help_text" : "Small image shown on the stack card.",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : ""
+    }
+  }, {
+    "id" : "cards.detail_image",
+    "name" : "detail_image",
+    "label" : "Detail panel image",
+    "help_text" : "Large image shown on the right when this card is active.",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : ""
+    }
+  }, {
+    "id" : "cards.detail_title",
+    "name" : "detail_title",
+    "label" : "Detail panel title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Work with diverse teams"
+  }, {
+    "id" : "cards.detail_description",
+    "name" : "detail_description",
+    "label" : "Detail panel description",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : true,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Lorem ipsum dolor sit amet consectetur. Phasellus sed morbi interdum in dui. Lectus malesuada tortor urna amet."
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "badge_label" : "Collaboration",
+    "title" : "Work with diverse teams",
+    "short_description" : "Lorem ipsum dolor sit amet consectetur. Phasellus sed morbi interdum in dui.",
+    "card_image" : {
+      "src" : "https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?auto=format&fit=crop&w=700&q=80",
+      "alt" : "Collaboration"
+    },
+    "detail_image" : {
+      "src" : "https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?auto=format&fit=crop&w=1100&q=80",
+      "alt" : "Diverse teams"
+    },
+    "detail_title" : "Work with diverse teams",
+    "detail_description" : "Lorem ipsum dolor sit amet consectetur. Phasellus sed morbi interdum in dui. Lectus malesuada tortor urna amet."
+  }, {
+    "badge_label" : "Regional meet",
+    "title" : "Leadership meet",
+    "short_description" : "Lorem ipsum dolor sit amet consectetur. Phasellus sed morbi interdum in dui.",
+    "card_image" : {
+      "src" : "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=700&q=80",
+      "alt" : "Leadership"
+    },
+    "detail_image" : {
+      "src" : "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1100&q=80",
+      "alt" : "Leadership meet"
+    },
+    "detail_title" : "Leadership meet",
+    "detail_description" : "Lorem ipsum dolor sit amet consectetur. Phasellus sed morbi interdum in dui. Lectus malesuada tortor urna amet."
+  }, {
+    "badge_label" : "New space possibilities",
+    "title" : "Regional Meetups",
+    "short_description" : "Lorem ipsum dolor sit amet consectetur. Phasellus sed morbi interdum in dui.",
+    "card_image" : {
+      "src" : "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=80",
+      "alt" : "Meetup"
+    },
+    "detail_image" : {
+      "src" : "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1100&q=80",
+      "alt" : "Regional meetups"
+    },
+    "detail_title" : "Regional Meetups",
+    "detail_description" : "Lorem ipsum dolor sit amet consectetur. Phasellus sed morbi interdum in dui. Lectus malesuada tortor urna amet."
+  }, {
+    "badge_label" : "Community Spotlight",
+    "title" : "Myridius Tam in Manila",
+    "short_description" : "Lorem ipsum dolor sit amet consectetur. Phasellus sed morbi interdum in dui.",
+    "card_image" : {
+      "src" : "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=700&q=80",
+      "alt" : "Community"
+    },
+    "detail_image" : {
+      "src" : "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1100&q=80",
+      "alt" : "Community spotlight"
+    },
+    "detail_title" : "Myridius Tam in Manila",
+    "detail_description" : "Lorem ipsum dolor sit amet consectetur. Phasellus sed morbi interdum in dui. Lectus malesuada tortor urna amet."
+  }, {
+    "badge_label" : "Wellness Bazaar 2023",
+    "title" : "CSR",
+    "short_description" : "Doing more through Myridius CARES",
+    "card_image" : {
+      "src" : "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=700&q=80",
+      "alt" : "CSR event"
+    },
+    "detail_image" : {
+      "src" : "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1100&q=80",
+      "alt" : "CSR"
+    },
+    "detail_title" : "Doing more through Myridius CARES",
+    "detail_description" : "Lorem ipsum dolor sit amet consectetur. Phasellus sed morbi interdum in dui. Lectus malesuada tortor urna amet."
+  } ]
+} ]

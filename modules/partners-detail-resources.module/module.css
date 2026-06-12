@@ -1,0 +1,226 @@
+.pd-resources {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.pd-resources__bgImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.pd-resources__overlay {
+  position: absolute;
+  inset: 0;
+  background: #0c2226;
+  background: linear-gradient(
+    139.88deg,
+    rgba(12, 34, 38, 0.95) 5%,
+    rgba(25, 66, 71, 0.88) 53.66%,
+    rgba(12, 34, 38, 0.95) 102.31%
+  );
+  pointer-events: none;
+}
+
+.pd-resources__wrap {
+  position: relative;
+  z-index: 1;
+  max-width: var(--container-max, 1200px);
+  margin: 0 auto;
+  padding: clamp(48px, 7vw, 100px) var(--gutter);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 3vw, 42px);
+}
+
+.pd-resources__header {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 6px;
+}
+
+.pd-resources__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pd-resources__badge-line {
+  width: 24px;
+  height: 2px;
+  background: #52e081;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.pd-resources__badge-text {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #52e081;
+}
+
+.pd-resources__heading {
+  margin: 0;
+  max-width: 766px;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.pd-resources__desc {
+  margin: 0;
+  max-width: 800px;
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: 400;
+  line-height: 1.62;
+  color: #e8eff0;
+}
+
+.pd-resources__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(16px, 3vw, 42px);
+}
+
+.pd-resources__card {
+  position: relative;
+  display: block;
+  min-height: 320px;
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.35s cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+
+.pd-resources__card:hover,
+.pd-resources__card:focus-visible {
+  transform: translateY(-8px);
+}
+
+.pd-resources__card:focus-visible {
+  outline: 2px solid #52e081;
+  outline-offset: 4px;
+}
+
+.pd-resources__card-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pd-resources__card-fallback {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    125.64deg,
+    rgba(12, 34, 38, 0.95) 3.67%,
+    rgba(25, 66, 71, 0.75) 50%,
+    rgba(82, 224, 129, 0.25) 96.33%
+  );
+}
+
+.pd-resources__card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    125.64deg,
+    rgba(12, 34, 38, 0.9) 3.67%,
+    rgba(25, 66, 71, 0.6) 50%,
+    rgba(82, 224, 129, 0.2) 96.33%
+  );
+}
+
+.pd-resources__card-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 320px;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.pd-resources__tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.pd-resources__card-title {
+  margin: 0;
+  margin-top: auto;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+  color: #fff;
+}
+
+@media (min-width: 768px) {
+  .pd-resources__heading {
+    font-size: 48px;
+  }
+
+  .pd-resources__card,
+  .pd-resources__card-content {
+    min-height: 400px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pd-resources__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pd-resources__card,
+  .pd-resources__card-content {
+    min-height: 440px;
+  }
+}
+
+@media (max-width: 767px) {
+  .pd-resources__heading {
+    line-height: 1.25;
+    letter-spacing: -2px;
+  }
+}
+
+.pd-resources [data-sr] {
+  opacity: 1;
+  transform: none;
+}
+
+.pd-resources .is-sr-hidden {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.pd-resources .is-sr-shown {
+  opacity: 1;
+  transform: none;
+  transition: opacity 600ms ease, transform 600ms ease;
+}

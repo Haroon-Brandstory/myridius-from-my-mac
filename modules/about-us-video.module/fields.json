@@ -1,0 +1,217 @@
+[ {
+  "id" : "section_html_id",
+  "name" : "section_html_id",
+  "label" : "Section HTML ID",
+  "help_text" : "Unique anchor ID. Lowercase letters, numbers, and hyphens only (e.g. about-us-bringing-genius-together).",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "about-us-video"
+}, {
+  "id" : "badge_label",
+  "name" : "badge_label",
+  "label" : "Badge Label",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Where Ideas Meet"
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Bringing Genius Together"
+}, {
+  "id" : "description",
+  "name" : "description",
+  "label" : "Description",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "<p>Replace this placeholder with your story. This block matches the Figma “Video” section between Industry/Proof and Values.</p>"
+}, {
+  "id" : "media_type",
+  "name" : "media_type",
+  "label" : "Media type",
+  "help_text" : "Choose whether this section shows a video player or a still image.",
+  "required" : false,
+  "locked" : false,
+  "display" : "radio",
+  "choices" : [ [ "video", "Video" ], [ "image", "Image" ] ],
+  "multiple" : false,
+  "reordering_enabled" : true,
+  "preset" : null,
+  "type" : "choice",
+  "display_width" : null,
+  "default" : "video"
+}, {
+  "id" : "video_source",
+  "name" : "video_source",
+  "label" : "Video source",
+  "help_text" : "Upload a file, paste a YouTube/Vimeo/direct video URL, or paste a full embed iframe from the video platform.",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "media_type",
+    "controlling_value_regex" : "video",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "display" : "select",
+  "choices" : [ [ "file", "Upload video file" ], [ "external_url", "Video URL (YouTube, Vimeo, or link)" ], [ "embed_iframe", "Embed iframe code" ] ],
+  "multiple" : false,
+  "reordering_enabled" : true,
+  "preset" : null,
+  "type" : "choice",
+  "display_width" : null,
+  "default" : "file"
+}, {
+  "picker" : "video",
+  "id" : "custom_video_file",
+  "name" : "custom_video_file",
+  "label" : "Video file",
+  "help_text" : "Upload an MP4 (or other supported format) from the File Manager.",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "video_source",
+    "controlling_value_regex" : "file",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "type" : "file",
+  "display_width" : null
+}, {
+  "id" : "video_url",
+  "name" : "video_url",
+  "label" : "Video URL",
+  "help_text" : "YouTube, Vimeo, or a direct link to an MP4/WebM file (e.g. https://www.youtube.com/watch?v=…, https://youtu.be/…, https://vimeo.com/123456, https://example.com/video.mp4).",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "video_source",
+    "controlling_value_regex" : "external_url",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : ""
+}, {
+  "id" : "video_embed_code",
+  "name" : "video_embed_code",
+  "label" : "Embed iframe code",
+  "help_text" : "Paste the full iframe HTML from YouTube (Share → Embed), Vimeo, or another host. Only iframe embeds are rendered.",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "video_source",
+    "controlling_value_regex" : "embed_iframe",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "allow_new_line" : true,
+  "type" : "text",
+  "display_width" : null,
+  "default" : ""
+}, {
+  "id" : "video_image",
+  "name" : "video_image",
+  "label" : "Video poster image",
+  "help_text" : "Optional poster for uploaded/MP4 videos, or a placeholder when no video URL/file is set.",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "media_type",
+    "controlling_value_regex" : "video",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "",
+    "alt" : ""
+  }
+}, {
+  "id" : "video_image_alt",
+  "name" : "video_image_alt",
+  "label" : "Video alt text / iframe title",
+  "help_text" : "Accessible label for the video area (also used as the iframe title when embedding).",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "media_type",
+    "controlling_value_regex" : "video",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Bringing Genius Together video"
+}, {
+  "id" : "section_image",
+  "name" : "section_image",
+  "label" : "Section image",
+  "help_text" : "Displayed when Media type is Image.",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "media_type",
+    "controlling_value_regex" : "image",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "",
+    "alt" : ""
+  }
+}, {
+  "id" : "mobile_bg_image",
+  "name" : "mobile_bg_image",
+  "label" : "Mobile Background Texture Image (Optional)",
+  "required" : false,
+  "locked" : false,
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "",
+    "alt" : ""
+  }
+} ]

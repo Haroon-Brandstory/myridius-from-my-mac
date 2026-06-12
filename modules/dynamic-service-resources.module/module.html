@@ -1,0 +1,139 @@
+{% set hubdb_table = module.hubdb_table|default(299710017) %}
+{% set col_title = module.col_title|default('resource_title')|trim %}
+{% set col_url = module.col_url|default('link') %}
+{% set col_image = module.col_image|default('featured_image')|trim %}
+{% if not col_image %}{% set col_image = 'featured_image' %}{% endif %}
+{% set col_type = module.col_resource_type|default('type') %}
+{% set sort_col = module.col_publish_date|default('order')|trim %}
+{% if sort_col == 'publish_date' %}{% set sort_col = 'order' %}{% endif %}
+{% set resource_limit = module.resource_limit|default(3)|int %}
+{% if resource_limit < 1 %}{% set resource_limit = 3 %}{% endif %}
+{% set section_id = module.section_id|default('dynamic-service-resources') %}
+{% set hubdb_query = 'orderBy=-' ~ sort_col ~ '&limit=' ~ resource_limit %}
+
+{% macro res_type_label(row) -%}
+  {%- set ns = namespace(out='') -%}
+  {%- for key in [col_type, 'type', 'resource_type'] -%}
+    {%- if not ns.out and key and row[key] is defined and row[key] is not none and row[key] != '' -%}
+      {%- set v = row[key] -%}
+      {%- if v.label is defined and v.label -%}
+        {%- set ns.out = v.label|string|trim|upper -%}
+      {%- elif v.name is defined and v.name -%}
+        {%- set ns.out = v.name|string|trim|upper -%}
+      {%- else -%}
+        {%- set ns.out = v|string|trim|upper -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {{- ns.out -}}
+{%- endmacro %}
+
+{% macro row_image_src(row) -%}
+  {%- set img = none -%}
+  {%- if col_image and row[col_image] is defined and row[col_image] -%}
+    {%- set img = row[col_image] -%}
+  {%- elif row['featured_image'] is defined and row['featured_image'] -%}
+    {%- set img = row['featured_image'] -%}
+  {%- endif -%}
+  {%- if img is string and img|trim -%}
+    {{- img|trim -}}
+  {%- elif img and img['url'] is defined and img['url'] -%}
+    {{- img['url']|string|trim -}}
+  {%- elif img and img.url is defined and img.url -%}
+    {{- img.url|string|trim -}}
+  {%- elif img and img['src'] is defined and img['src'] -%}
+    {{- img['src']|string|trim -}}
+  {%- elif img and img.src is defined and img.src -%}
+    {{- img.src|string|trim -}}
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro row_image_alt(row) -%}
+  {%- set img = none -%}
+  {%- if col_image and row[col_image] is defined and row[col_image] -%}
+    {%- set img = row[col_image] -%}
+  {%- elif row['featured_image'] is defined and row['featured_image'] -%}
+    {%- set img = row['featured_image'] -%}
+  {%- endif -%}
+  {%- if img and img['altText'] is defined and img['altText'] -%}
+    {{- img['altText']|string|trim -}}
+  {%- elif img and img.altText is defined and img.altText -%}
+    {{- img.altText|string|trim -}}
+  {%- elif img and img['alt'] is defined and img['alt'] -%}
+    {{- img['alt']|string|trim -}}
+  {%- elif img and img.alt is defined and img.alt -%}
+    {{- img.alt|string|trim -}}
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro row_href(row) -%}
+  {%- set raw = row[col_url] -%}
+  {%- if raw and raw != '#' -%}
+    {{- raw -}}
+  {%- elif row.hs_path -%}
+    {{- '/' ~ row.hs_path -}}
+  {%- else -%}
+    {{- '#' -}}
+  {%- endif -%}
+{%- endmacro %}
+
+{% set resources = hubdb_table_rows(hubdb_table, hubdb_query) %}
+
+<section id="{{ section_id }}" class="svc-res" data-animate>
+  <div class="svc-res__container">
+
+    <div class="svc-res__header">
+      <div class="svc-res__badge">
+        <span class="svc-res__badge-line"></span>
+        <span class="svc-res__badge-text">{{ module.badge_text }}</span>
+      </div>
+      <h2 class="svc-res__heading">{{ module.heading }}</h2>
+    </div>
+
+    {% if resources %}
+      <div class="svc-res__grid">
+        {% for row in resources %}
+          {% set card_title = row[col_title]|default('')|string|trim %}
+          {% set card_category = res_type_label(row) %}
+          {% set img_src = row_image_src(row)|trim %}
+          {% set img_alt = row_image_alt(row)|trim %}
+          {% if not img_alt %}{% set img_alt = card_title %}{% endif %}
+          {% set card_href = row_href(row)|trim %}
+
+          <a href="{{ card_href }}"
+             class="svc-res__card"
+             data-animate-item>
+
+            {% if img_src %}
+              <img src="{{ img_src }}"
+                   alt="{{ img_alt }}"
+                   class="svc-res__card-img"
+                   loading="lazy" />
+            {% endif %}
+
+            <div class="svc-res__card-overlay"></div>
+
+            {% if card_category %}
+              <span class="svc-res__card-category">{{ card_category }}</span>
+            {% endif %}
+
+            <span class="svc-res__card-arrow">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+
+            <div class="svc-res__card-content">
+              {% if card_title %}
+                <h3 class="svc-res__card-title">{{ card_title }}</h3>
+              {% endif %}
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    {% elif module.empty_message %}
+      <p class="svc-res__empty">{{ module.empty_message }}</p>
+    {% endif %}
+
+  </div>
+</section>

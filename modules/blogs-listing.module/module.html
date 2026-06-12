@@ -1,0 +1,246 @@
+{# Blogs listing — hybrid native blog listing.
+   Main index: blog_recent_posts() + manual ?page=&per_page= (default 9).
+   Tag/author archives: native contents (HubSpot pre-filters) when available,
+   otherwise blog_recent_tag_posts / blog_recent_author_posts + manual slice. #}
+
+{% set blog_id = group.id|default('default', true) %}
+{% set fetch_limit = module.max_posts|default('250')|int %}
+{% if fetch_limit < 1 %}{% set fetch_limit = 250 %}{% endif %}
+{% set is_native_listing = current_page_num is defined %}
+
+{# ── Resolve tag slug (HubSpot sets `topic` on /tag/* and /topic/* URLs) ── #}
+{% set tag_slug = topic|default('', true)|trim %}
+{% if not tag_slug and tag and tag.slug %}{% set tag_slug = tag.slug %}{% endif %}
+{% if not tag_slug and current_tag and current_tag.slug %}{% set tag_slug = current_tag.slug %}{% endif %}
+{% if not tag_slug %}
+  {% set q_filter_tag = request.query_dict.tag|default(request.query_dict.category|default('', true), true)|trim %}
+  {% if q_filter_tag %}{% set tag_slug = q_filter_tag %}{% endif %}
+{% endif %}
+
+{# ── Resolve author slug ── #}
+{% set author_slug = '' %}
+{% if author and author.slug %}{% set author_slug = author.slug %}{% endif %}
+{% if not author_slug and current_author and current_author.slug %}{% set author_slug = current_author.slug %}{% endif %}
+
+{% set is_tag_archive = tag_slug or topic or (tag and tag.slug) %}
+{% set is_author_archive = author_slug or (author and author.slug) %}
+{% set is_filtered_archive = is_tag_archive or is_author_archive %}
+{% set use_native_contents = is_native_listing and is_filtered_archive and contents is defined %}
+
+{% set per_page_choices = module.per_page_options|default('9,12,25')|replace(' ', '')|split(',') %}
+
+{% if use_native_contents %}
+  {# Tag/author archive — native contents (pre-filtered by HubSpot; worked before pagination change) #}
+  {% set page_posts = contents %}
+  {% set q_page = current_page_num|default(1)|int %}
+  {% set total_pages = contents.total_page_count|default(last_page_num|default(1)|int)|int %}
+  {% set q_per = group.public_posts_per_page|default(module.default_per_page|default('9')|int)|int %}
+  {% if q_per < 1 %}{% set q_per = 9 %}{% endif %}
+  {% if q_page < 1 %}{% set q_page = 1 %}{% endif %}
+  {% if tag and tag.live_posts is defined and tag.live_posts %}
+    {% set total = tag.live_posts %}
+  {% elif author and author.live_posts is defined and author.live_posts %}
+    {% set total = author.live_posts %}
+  {% elif total_pages > 1 and q_page == total_pages %}
+    {% set total = ((total_pages - 1) * q_per) + (page_posts|length) %}
+  {% elif total_pages > 1 %}
+    {% set total = total_pages * q_per %}
+  {% else %}
+    {% set total = page_posts|length %}
+  {% endif %}
+  {% set range_start = ((q_page - 1) * q_per) + 1 if page_posts|length > 0 else 0 %}
+  {% set range_end = range_start + page_posts|length - 1 if page_posts|length > 0 else 0 %}
+{% else %}
+  {# Main listing (or fallback) — fetch all posts, paginate manually #}
+  {% set q_page = request.query_dict.page|default('1', true)|int %}
+  {% set q_per = request.query_dict.per_page|default(module.default_per_page|default('9'), true)|int %}
+  {% if q_page < 1 %}{% set q_page = 1 %}{% endif %}
+  {% if q_per < 1 %}{% set q_per = 9 %}{% endif %}
+
+  {% if tag_slug %}
+    {% set tag_fetch_limit = fetch_limit if fetch_limit <= 100 else 100 %}
+    {% set all_posts = blog_recent_tag_posts(blog_id, tag_slug, tag_fetch_limit) %}
+    {% if all_posts|length == 0 %}
+      {# Fallback: filter full feed by tag_list slug match #}
+      {% set source_posts = blog_recent_posts(blog_id, fetch_limit) %}
+      {% set ns = namespace(items=[]) %}
+      {% for post in source_posts %}
+        {% set match_ns = namespace(found=false) %}
+        {% if post.tag_list %}
+          {% for t in post.tag_list %}
+            {% if t.slug == tag_slug %}{% set match_ns.found = true %}{% endif %}
+          {% endfor %}
+        {% endif %}
+        {% if match_ns.found %}{% set ns.items = ns.items + [post] %}{% endif %}
+      {% endfor %}
+      {% set all_posts = ns.items %}
+    {% endif %}  {% elif author_slug %}
+    {% set author_fetch_limit = fetch_limit if fetch_limit <= 200 else 200 %}
+    {% set all_posts = blog_recent_author_posts(blog_id, author_slug, author_fetch_limit) %}
+  {% else %}
+    {% set all_posts = blog_recent_posts(blog_id, fetch_limit) %}
+  {% endif %}
+
+  {% set total = all_posts|length %}
+  {% set total_pages = (total / q_per)|round(0, 'ceil')|int if total > 0 else 1 %}
+  {% if q_page > total_pages %}{% set q_page = total_pages %}{% endif %}
+  {% set offset = (q_page - 1) * q_per %}
+  {% set page_posts = all_posts[offset:offset + q_per] %}
+  {% set range_start = offset + 1 if total > 0 else 0 %}
+  {% set range_end = offset + page_posts|length %}
+{% endif %}
+{# REPLACED: HubDB row_image_src macro — use post.featured_image #}
+{% macro post_image_src(post) -%}
+  {%- if post.featured_image -%}{{ post.featured_image|trim }}{%- endif -%}
+{%- endmacro %}
+
+{# REPLACED: HubDB row_label macro — use first blog tag as card category #}
+{% macro post_category(post, fallback) -%}
+  {%- if post.tag_list and post.tag_list|length > 0 -%}
+    {{- post.tag_list[0].name|trim -}}
+  {%- else -%}
+    {{- fallback -}}
+  {%- endif -%}
+{%- endmacro %}
+
+{# Pagination URLs — native blog_page_link on tag/author archives, query string elsewhere #}
+{% macro query_url(page_num, per_num) -%}
+  {%- if use_native_contents -%}
+    {{- blog_page_link(page_num) -}}
+  {%- elif tag_slug and not is_native_listing -%}
+    {{- request.path -}}?tag={{ tag_slug|urlencode }}&page={{ page_num }}&per_page={{ per_num }}
+  {%- else -%}
+    {{- request.path -}}?page={{ page_num }}&per_page={{ per_num }}
+  {%- endif -%}
+{%- endmacro %}
+<section class="blogs-list" id="{{ module.section_id }}" data-blogs-list aria-label="{{ module.heading }}">
+  <div class="blogs-list__bg" aria-hidden="true"></div>
+
+  <div class="blogs-list__container">
+    <header class="blogs-list__header" data-blogs-sr>
+      <div class="blogs-list__badge">
+        <span class="blogs-list__badge-line" aria-hidden="true"></span>
+        <p class="blogs-list__badge-text">{{ module.badge_text }}</p>
+      </div>
+      <h2 class="blogs-list__heading">{{ module.heading }}</h2>
+    </header>
+
+    {% if page_posts|length %}
+      <div class="blogs-list__grid" data-blogs-grid>
+        {# REPLACED: {% for row in page_rows %} HubDB loop #}
+        {% for post in page_posts %}
+          {% set title = post.name|default('') %}
+          {% set category = post_category(post, module.default_category|default('Blog'))|trim %}
+          {% set img_src = post_image_src(post)|trim %}
+          {% set href = post.absolute_url|default('')|trim %}
+          {% set has_link = href and href != '#' %}
+
+          {% if has_link %}
+          <a class="blogs-list__card{% if img_src %} blogs-list__card--has-bg{% endif %}"
+             href="{{ href }}"
+             data-blogs-card
+             data-blogs-sr>
+          {% else %}
+          <article class="blogs-list__card blogs-list__card--no-link{% if img_src %} blogs-list__card--has-bg{% endif %}"
+                   data-blogs-card
+                   data-blogs-sr>
+          {% endif %}
+
+            {% if img_src %}
+              <span class="blogs-list__card-media" style="background-image: url('{{ img_src }}');" aria-hidden="true"></span>
+            {% else %}
+              <span class="blogs-list__card-media blogs-list__card-media--placeholder" aria-hidden="true"></span>
+            {% endif %}
+
+            <div class="blogs-list__card-overlay" aria-hidden="true"></div>
+
+            <span class="blogs-list__card-category">{{ category }}</span>
+
+            {% if has_link %}
+            <span class="blogs-list__card-arrow" aria-hidden="true">
+              <span class="blogs-list__card-arrow-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </span>
+            {% endif %}
+
+            {# post.name — was row[col_title] from HubDB #}
+            <h3 class="blogs-list__card-title">{{ title }}</h3>
+
+          {% if has_link %}</a>{% else %}</article>{% endif %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="blogs-list__empty" data-blogs-sr>{{ module.empty_message }}</p>
+    {% endif %}
+
+    {% if total > 0 %}
+      <nav class="blogs-list__pagination" aria-label="Blogs pagination" data-blogs-sr>
+        <div class="blogs-list__per">
+          <span class="blogs-list__per-label">Items per page</span>
+          <form class="blogs-list__per-form" method="get" action="{{ request.path }}">
+            <input type="hidden" name="page" value="1">
+            {% if tag_slug and not use_native_contents %}
+              <input type="hidden" name="tag" value="{{ tag_slug }}">
+            {% endif %}
+            <div class="blogs-list__per-select-wrap">
+              <select name="per_page" class="blogs-list__per-select" data-blogs-per-page aria-label="Items per page">
+                {% for n in per_page_choices %}
+                  {% set n_int = n|int %}
+                  {% if n_int > 0 %}
+                    <option value="{{ n_int }}"{% if q_per == n_int %} selected{% endif %}>{{ '%02d'|format(n_int) if n_int < 10 else n_int }}</option>
+                  {% endif %}
+                {% endfor %}
+              </select>              <span class="blogs-list__select-icon blogs-list__select-icon--per" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+          </form>
+          <span class="blogs-list__per-count">{{ range_start }}-{{ range_end }} of {{ total }} items</span>        </div>
+
+        <div class="blogs-list__pages">
+          {# REPLACED: query_url(q_page - 1, q_per) → blog_page_link() #}
+          {% if q_page > 1 %}
+            <a class="blogs-list__page-btn" href="{{ query_url(q_page - 1, q_per) }}">              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Back</span>
+            </a>
+          {% else %}
+            <span class="blogs-list__page-btn blogs-list__page-btn--disabled" aria-disabled="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Back</span>
+            </span>
+          {% endif %}
+
+          <div class="blogs-list__page-nums" role="list">
+            {% set window = 4 %}
+            {% set start_p = q_page - 1 %}
+            {% if start_p < 1 %}{% set start_p = 1 %}{% endif %}
+            {% if start_p + window - 1 > total_pages %}{% set start_p = total_pages - window + 1 %}{% endif %}
+            {% if start_p < 1 %}{% set start_p = 1 %}{% endif %}
+            {% for p in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] %}
+              {% if p >= start_p and p < start_p + window and p <= total_pages %}
+                <a class="blogs-list__page-num{% if p == q_page %} is-active{% endif %}"
+                   href="{{ query_url(p, q_per) }}"                   role="listitem"
+                   {% if p == q_page %}aria-current="page"{% endif %}>{{ p }}</a>
+              {% endif %}
+            {% endfor %}
+          </div>
+
+          {% if q_page < total_pages %}
+            <a class="blogs-list__page-btn blogs-list__page-btn--next" href="{{ query_url(q_page + 1, q_per) }}">              <span>Next</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          {% else %}
+            <span class="blogs-list__page-btn blogs-list__page-btn--next blogs-list__page-btn--disabled" aria-disabled="true">
+              <span>Next</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          {% endif %}
+        </div>
+      </nav>
+    {% endif %}
+  </div>
+</section>

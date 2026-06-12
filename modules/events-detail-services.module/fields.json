@@ -1,0 +1,213 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "salesforce-overview-services"
+}, {
+  "id" : "badge",
+  "name" : "badge",
+  "label" : "Badge",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "MYRIDIUS"
+}, {
+  "id" : "title",
+  "name" : "title",
+  "label" : "Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Salesforce Overview & Services"
+}, {
+  "id" : "description",
+  "name" : "description",
+  "label" : "Description",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "<p>Myridius is a Salesforce Summit Partner helping enterprises unlock the full power of Salesforce. With deep expertise across industry clouds and advanced Data + AI capabilities, we deliver faster time-to-value through proven accelerators, seamless integration, and outcome-driven strategy. We guide clients beyond implementation—empowering them to personalize journeys, automate operations, and scale growth with AI-driven transformation.</p>"
+}, {
+  "id" : "cards",
+  "name" : "cards",
+  "label" : "Service cards",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 8,
+    "sorting_label_field" : null,
+    "default" : 4
+  },
+  "children" : [ {
+    "id" : "cards.title",
+    "name" : "title",
+    "label" : "Card title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Sales Cloud"
+  }, {
+    "id" : "cards.line",
+    "name" : "line",
+    "label" : "Supporting line",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Accelerate pipeline velocity with intelligent selling workflows"
+  }, {
+    "id" : "cards.hover_title",
+    "name" : "hover_title",
+    "label" : "Hover panel title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Sales Cloud"
+  }, {
+    "id" : "cards.hover_items",
+    "name" : "hover_items",
+    "label" : "Hover bullet points",
+    "required" : false,
+    "locked" : false,
+    "occurrence" : {
+      "min" : 0,
+      "max" : 6,
+      "sorting_label_field" : null,
+      "default" : 3
+    },
+    "children" : [ {
+      "id" : "hover_items.text",
+      "name" : "text",
+      "label" : "Bullet text",
+      "required" : false,
+      "locked" : false,
+      "allow_new_line" : false,
+      "type" : "text",
+      "display_width" : null,
+      "default" : "Key capability"
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "display_width" : null,
+    "default" : [ {
+      "text" : "AI-guided selling and next-best-action"
+    }, {
+      "text" : "Revenue intelligence across the funnel"
+    }, {
+      "text" : "Seamless CPQ and contract workflows"
+    } ]
+  }, {
+    "id" : "cards.image_filename",
+    "name" : "image_filename",
+    "label" : "Image filename (File Manager)",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "sales-cloud.png"
+  }, {
+    "id" : "cards.image",
+    "name" : "image",
+    "label" : "Card image",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/event-detail-images/sales-cloud.png",
+      "alt" : "Sales Cloud"
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "title" : "Data and AI Services",
+    "line" : "Empowering enterprises to scale intelligence across the front office",
+    "hover_title" : "Data and AI Services",
+    "hover_items" : [ {
+      "text" : "AI Strategy & Roadmap"
+    }, {
+      "text" : "AI Enablement across core and industry clouds"
+    }, {
+      "text" : "Agentforce Solutions"
+    } ],
+    "image_filename" : "sales-cloud.png",
+    "image" : {
+      "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/event-detail-images/sales-cloud.png",
+      "alt" : "Data and AI Services"
+    }
+  }, {
+    "title" : "Service Cloud",
+    "line" : "Deliver proactive, personalized service at scale",
+    "hover_title" : "Data and AI Services",
+    "hover_items" : [ {
+      "text" : "AI Strategy & Roadmap"
+    }, {
+      "text" : "AI Enablement across core and industry clouds"
+    }, {
+      "text" : "Agentforce Solutions"
+    } ],
+    "image_filename" : "service-cloud.png",
+    "image" : {
+      "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/event-detail-images/service-cloud.png",
+      "alt" : "Data and AI Services"
+    }
+  }, {
+    "title" : "Marketing Cloud",
+    "line" : "Orchestrate journeys that convert and retain",
+    "hover_title" : "Data and AI Services",
+    "hover_items" : [ {
+      "text" : "AI Strategy & Roadmap"
+    }, {
+      "text" : "AI Enablement across core and industry clouds"
+    }, {
+      "text" : "Agentforce Solutions"
+    } ],
+    "image_filename" : "marketing-cloud.png",
+    "image" : {
+      "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/event-detail-images/marketing-cloud.png",
+      "alt" : "Data and AI Services"
+    }
+  }, {
+    "title" : "Data Cloud",
+    "line" : "Unify data for trusted AI and activation",
+    "hover_title" : "Data and AI Services",
+    "hover_items" : [ {
+      "text" : "AI Strategy & Roadmap"
+    }, {
+      "text" : "AI Enablement across core and industry clouds"
+    }, {
+      "text" : "Agentforce Solutions"
+    } ],
+    "image_filename" : "data-cloud.png",
+    "image" : {
+      "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/event-detail-images/data-cloud.png",
+      "alt" : "Data and AI Services"
+    }
+  } ]
+} ]

@@ -1,0 +1,182 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "careers-explore"
+}, {
+  "id" : "background_image",
+  "name" : "background_image",
+  "label" : "Section Background Image (Optional)",
+  "required" : false,
+  "locked" : false,
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "",
+    "alt" : ""
+  }
+}, {
+  "id" : "background_position",
+  "name" : "background_position",
+  "label" : "Section Background Position",
+  "required" : false,
+  "locked" : false,
+  "display" : "select",
+  "choices" : [ [ "center center", "Center" ], [ "center top", "Top" ], [ "center bottom", "Bottom" ] ],
+  "multiple" : false,
+  "reordering_enabled" : true,
+  "preset" : null,
+  "type" : "choice",
+  "display_width" : null,
+  "default" : "center center"
+}, {
+  "id" : "badge_text",
+  "name" : "badge_text",
+  "label" : "Badge Text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Careers"
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Let's build intelligent systems that move us forward"
+}, {
+  "id" : "description",
+  "name" : "description",
+  "label" : "Description",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "<p>Join a team of seasoned professionals committed to helping clients turn ambition into impact. At Myridius, we bring together digital strategy, modern engineering, and long-term sustainment to create smarter systems, better experiences, and measurable business outcomes.</p>"
+}, {
+  "id" : "link_text",
+  "name" : "link_text",
+  "label" : "CTA Text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Explore Careers"
+}, {
+  "id" : "link_url",
+  "name" : "link_url",
+  "label" : "CTA URL",
+  "required" : false,
+  "locked" : false,
+  "supported_types" : [ "EXTERNAL", "CONTENT" ],
+  "type" : "url",
+  "display_width" : null,
+  "default" : {
+    "href" : "#",
+    "type" : "EXTERNAL",
+    "content_id" : null
+  }
+}, {
+  "id" : "cards",
+  "name" : "cards",
+  "label" : "Practice Cards",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 6,
+    "sorting_label_field" : "cards.title",
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "cards.image",
+    "name" : "image",
+    "label" : "Background Image",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : ""
+    }
+  }, {
+    "id" : "cards.title",
+    "name" : "title",
+    "label" : "Card title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Practice area"
+  }, {
+    "id" : "cards.description",
+    "name" : "description",
+    "label" : "Card subtitle (default)",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Short description on the card."
+  }, {
+    "id" : "cards.hover_text",
+    "name" : "hover_text",
+    "label" : "Hover text",
+    "help_text" : "Shown when the visitor hovers the card (below the heading and divider).",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : true,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Additional detail shown on hover."
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "title" : "Intelligent Operations & Optimization",
+    "description" : "Deliver seamless omnichannel customer journeys powered by real-time intelligence.",
+    "hover_text" : "Work on systems that connect workflow, decisions, data, and agents instead of another isolated application.",
+    "image" : {
+      "src" : "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=800&q=80",
+      "alt" : "Operations"
+    }
+  }, {
+    "title" : "Customer Experience & Engagement",
+    "description" : "Design experiences that turn complexity into clarity for customers and teams.",
+    "hover_text" : "Shape journeys, interfaces, and service models that improve adoption and satisfaction at scale.",
+    "image" : {
+      "src" : "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80",
+      "alt" : "Customer experience"
+    }
+  }, {
+    "title" : "Platform Engineering & Cloud",
+    "description" : "Build secure, scalable platforms that accelerate delivery across the enterprise.",
+    "hover_text" : "Engineer cloud-native foundations, APIs, and automation that teams can trust and extend.",
+    "image" : {
+      "src" : "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80",
+      "alt" : "Platform engineering"
+    }
+  } ]
+} ]

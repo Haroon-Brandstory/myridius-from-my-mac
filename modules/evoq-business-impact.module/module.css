@@ -1,0 +1,1078 @@
+/* EVOQ Business Impact — EvoqBusiness_2.tsx */
+
+.evoq-bi {
+  --evoq-bi-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --evoq-bi-bg: #071417;
+  --evoq-bi-muted: #8ca1a3;
+  --evoq-bi-inactive: #337077;
+  --evoq-bi-green: #52e081;
+  --evoq-bi-mint: #d2f0c6;
+  --evoq-bi-divider: rgba(25, 66, 71, 0.3);
+  --evoq-bi-schematic-border: #194247;
+  --evoq-bi-schematic-line: rgba(25, 66, 71, 0.85);
+  /* Approximate fixed header clearance; override from theme if needed */
+  --evoq-bi-sticky-offset: 3.5rem;
+  box-sizing: border-box;
+  font-family: var(--font-family, "Montserrat", system-ui, sans-serif);
+  background: var(--evoq-bi-bg);
+  color: #fff;
+  padding: 100px 0;
+  overflow-x: clip;
+}
+
+.evoq-bi *,
+.evoq-bi *::before,
+.evoq-bi *::after {
+  box-sizing: border-box;
+}
+
+.evoq-bi__shell {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+  min-height: min(100vh, 880px);
+  min-height: min(100dvh, 880px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .evoq-bi__shell {
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+}
+
+/* Laptop — 90% / 100% zoom and screens up to 1440px */
+@media only screen and (max-width: 1440px) {
+  .evoq-bi__card {
+    width: 100%;
+    max-width: 100%;
+    height: clamp(28rem, 95dvh, 43.75rem) !important;
+    max-height: 700px;
+  }
+}
+
+@media only screen and (min-width: 768px) and (max-width: 1279px) {
+  .evoq-bi__shell {
+    min-height: min(100dvh, 880px);
+    align-items: center;
+  }
+
+  .evoq-bi__card {
+    height: clamp(28rem, 95dvh, 43.75rem) !important;
+  }
+
+  /* Match large-screen inset inside the card on laptop / tablet landscape */
+  .evoq-bi__cardInner {
+    padding-top: clamp(2.5rem, 4vh, 4rem);
+    padding-bottom: clamp(2.5rem, 4vh, 4rem);
+    padding-left: clamp(2rem, 3vw, 3rem);
+    padding-right: clamp(2rem, 3vw, 3rem);
+  }
+
+  .evoq-bi__scroll {
+    padding-top: clamp(1.5rem, 3vh, 2.5rem);
+    padding-bottom: clamp(1.5rem, 3vh, 2.5rem);
+  }
+}
+
+.evoq-bi__card {
+  width: 100%;
+  max-width: 100%;
+  height: clamp(28rem, 70dvh, 43.75rem);
+  max-height: 700px;
+  border-radius: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(8, 27, 30, 0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Section entrance — card + left column (EvoqBusiness_2 viewport reveal) */
+.evoq-bi:not(.evoq-bi--inview) .evoq-bi__card {
+  opacity: 0;
+  transform: translateY(24px) scale(0.98);
+}
+
+.evoq-bi:not(.evoq-bi--inview) .evoq-bi__headline,
+.evoq-bi:not(.evoq-bi--inview) .evoq-bi__intro,
+.evoq-bi:not(.evoq-bi--inview) .evoq-bi__schematic {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+@keyframes evoq-bi-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes evoq-bi-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.evoq-bi--inview .evoq-bi__card {
+  animation: evoq-bi-card-in 0.75s var(--evoq-bi-ease) both;
+}
+
+.evoq-bi--inview .evoq-bi__headline {
+  animation: evoq-bi-fade-up 0.7s var(--evoq-bi-ease) 0.12s both;
+}
+
+.evoq-bi--inview .evoq-bi__intro {
+  animation: evoq-bi-fade-up 0.7s var(--evoq-bi-ease) 0.22s both;
+}
+
+.evoq-bi--inview .evoq-bi__schematic {
+  animation: evoq-bi-fade-up 0.65s var(--evoq-bi-ease) 0.32s both;
+}
+
+@media only screen and (max-width: 767px) {
+  .evoq-bi {
+    scroll-margin-top: var(--evoq-bi-sticky-offset);
+  }
+
+  /* Avoid vertical centering pushing the card under a fixed header (e.g. iPhone SE). */
+  .evoq-bi__shell {
+    min-height: 0;
+    align-items: flex-start;
+    padding-top: calc(env(safe-area-inset-top, 0px) + var(--evoq-bi-sticky-offset));
+    padding-bottom: clamp(0.75rem, 3dvh, 1.5rem);
+  }
+
+}
+
+/* Extra-tight vertical viewports (SE-class ~667px height): smaller type and scroll budget */
+@media only screen and (max-width: 767px) and (max-height: 700px) {
+  .evoq-bi {
+    padding: 40px 0;
+  }
+
+  .evoq-bi__shell {
+    padding-top: calc(env(safe-area-inset-top, 0px) + var(--evoq-bi-sticky-offset));
+  }
+
+  .evoq-bi__cardInner {
+    gap: clamp(0.5rem, 2vw, 0.75rem);
+  }
+
+  .evoq-bi__left {
+    padding: clamp(0.75rem, 2.5vw, 1rem) clamp(0.75rem, 2.5vw, 1rem) clamp(0.5rem, 1.5vw, 0.75rem);
+  }
+
+  .evoq-bi__leftInner {
+    gap: clamp(0.5rem, 2vw, 0.75rem);
+  }
+
+  .evoq-bi__headline {
+    font-size: clamp(1.35rem, 1rem + 2.2vw, 2.25rem);
+    line-height: 1.06;
+  }
+
+  .evoq-bi__intro {
+    font-size: clamp(0.8125rem, 0.78rem + 0.2vw, 1rem);
+    line-height: 1.65;
+  }
+
+  .evoq-bi__schematic {
+    margin-top: 0;
+    transform: scale(0.82);
+    transform-origin: left center;
+  }
+
+  .evoq-bi__schematicPill {
+    padding: 0.375rem 0.625rem;
+    min-width: 4.75rem;
+  }
+
+  .evoq-bi__schematicOrb {
+    width: clamp(3rem, 8vw, 3.75rem);
+    height: clamp(3rem, 8vw, 3.75rem);
+    font-size: clamp(0.5rem, 1.2vw, 0.6875rem);
+  }
+
+  .evoq-bi__item {
+    padding: clamp(1.25rem, 4vw, 2rem) 0;
+  }
+
+  .evoq-bi__itemInner {
+    gap: 0.875rem;
+  }
+
+  .evoq-bi__iconBox {
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 0.75rem;
+  }
+
+  .evoq-bi__tag {
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+
+  .evoq-bi__title {
+    font-size: clamp(1rem, 0.92rem + 0.35vw, 1.25rem);
+  }
+
+  .evoq-bi__bulletText {
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+}
+
+/* Left = static; right = only scrollable column */
+.evoq-bi__cardInner {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 3vw, 1.5rem);
+}
+
+@media (min-width: 768px) {
+  .evoq-bi__cardInner {
+    flex-direction: row;
+    align-items: stretch;
+    gap: clamp(2rem, 3vw, 4rem);
+  }
+}
+
+@media (min-width: 1280px) {
+  .evoq-bi__cardInner {
+    padding: clamp(2.5rem, 3vw, 4rem) clamp(2.5rem, 4vw, 4rem);
+  }
+}
+
+.evoq-bi__scrollOuter {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  min-height: 0;
+}
+
+.evoq-bi__scroll {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: clamp(1rem, 3vw, 1.5rem) clamp(1rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2rem)
+    clamp(1rem, 3vw, 2rem);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 20px,
+    #000 calc(100% - 20px),
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 20px,
+    #000 calc(100% - 20px),
+    transparent
+  );
+}
+
+@media (min-width: 768px) {
+  .evoq-bi__scroll {
+    padding: clamp(1.5rem, 3vw, 2.5rem) 0;
+    padding-right: 1rem;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .evoq-bi__scrollOuter {
+    flex: 0 0 auto;
+    min-height: auto;
+    height: auto;
+    overflow: visible;
+  }
+
+  .evoq-bi__scroll {
+    flex: none;
+    width: 100%;
+    min-height: auto;
+    height: auto;
+    max-height: none;
+    padding: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    border-bottom: none;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .evoq-bi__scroll::-webkit-scrollbar,
+  .evoq-bi__scroll::-webkit-scrollbar-thumb,
+  .evoq-bi__scroll::-webkit-scrollbar-track {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    background: transparent !important;
+  }
+}
+
+@media only screen and (max-width: 767px) and (max-height: 700px) {
+  .evoq-bi__scroll {
+    min-height: 0;
+    max-height: none;
+  }
+}
+
+.evoq-bi__scroll::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Custom bar only — no native arrows (Windows classic scrollbar) */
+.evoq-bi__scrollBar {
+  display: none;
+  position: absolute;
+  top: clamp(1.5rem, 3vh, 2.5rem);
+  right: 0;
+  bottom: clamp(1.5rem, 3vh, 2.5rem);
+  width: 6px;
+  border-radius: 9999px;
+  background: rgba(25, 66, 71, 0.45);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.evoq-bi__scrollBar.is-visible {
+  opacity: 1;
+}
+
+.evoq-bi__scrollBarThumb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  min-height: 2rem;
+  border-radius: 9999px;
+  background: var(--evoq-bi-green);
+  box-shadow: 0 0 10px rgba(82, 224, 129, 0.45);
+  will-change: transform, height;
+}
+
+@media (min-width: 768px) {
+  .evoq-bi__scrollBar {
+    display: block;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .evoq-bi__scrollBar,
+  .evoq-bi__scrollBar.is-visible,
+  .evoq-bi__scrollBarThumb {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+  }
+}
+
+.evoq-bi__scroll:focus-visible {
+  outline: 2px solid var(--evoq-bi-green);
+  outline-offset: 2px;
+}
+
+/* Left column — fixed in card, does not move with pillar scroll */
+.evoq-bi__left {
+  flex-shrink: 0;
+  position: relative;
+  overflow: visible;
+  padding: clamp(1.25rem, 3vw, 1.75rem) clamp(1rem, 3vw, 1.5rem) clamp(0.75rem, 2vw, 1rem);
+}
+
+@media (min-width: 768px) {
+  .evoq-bi__left {
+    width: min(100%, 28.125rem);
+    padding: 0;
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+  }
+}
+
+.evoq-bi__leftInner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .evoq-bi__leftInner {
+    justify-content: center;
+  }
+}
+
+.evoq-bi__headline {
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-size: clamp(1.75rem, 1.1rem + 3vw, 3rem);
+  color: #fff;
+}
+
+.evoq-bi__headlineAccent {
+  color: var(--evoq-bi-green);
+}
+
+.evoq-bi__intro {
+  margin: 0;
+  max-width: 24rem;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.evoq-bi__schematic {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  margin-top: 0.25rem;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding-bottom: 0.25rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  transform: scale(0.9);
+  transform-origin: left center;
+}
+
+.evoq-bi__schematic::-webkit-scrollbar {
+  display: none;
+}
+
+@media only screen and (max-width: 767px) {
+  .evoq-bi__schematic {
+    transform: scale(1);
+  }
+}
+
+/* Left / right: stacked uppercase labels, neon green on dark fill, dark green border */
+.evoq-bi__schematicPill {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  row-gap: 0.125rem;
+  padding: 0.5rem 0.875rem;
+  min-width: 5.5rem;
+  border-radius: 0.625rem;
+  border: 1px solid var(--evoq-bi-schematic-border);
+  background: rgba(12, 34, 38, 0.55);
+  flex-shrink: 0;
+}
+
+.evoq-bi__schematicPillLine {
+  display: block;
+  font-size: clamp(0.625rem, 1.35vw, 0.8125rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--evoq-bi-green);
+}
+
+/* Connector segments (dark green) */
+.evoq-bi__schematicLine {
+  width: clamp(1rem, 3.5vw, 2rem);
+  height: 1px;
+  flex-shrink: 0;
+  background: var(--evoq-bi-schematic-line);
+  align-self: center;
+}
+
+/* Center: white wordmark in circle, dark green ring */
+.evoq-bi__schematicOrb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(3.75rem, 10vw, 4.75rem);
+  height: clamp(3.75rem, 10vw, 4.75rem);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  border: 1px solid var(--evoq-bi-schematic-border);
+  background: transparent;
+  font-size: clamp(0.625rem, 1.4vw, 0.8125rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+/* Right list */
+.evoq-bi__right {
+  flex: 1;
+  min-width: 0;
+}
+
+.evoq-bi__item {
+  --bi-accent: var(--evoq-bi-green);
+  padding: clamp(2rem, 6vw, 4rem) 0;
+  border-bottom: 1px solid var(--evoq-bi-divider);
+  transition: opacity 0.45s var(--evoq-bi-ease), transform 0.45s var(--evoq-bi-ease);
+}
+
+.evoq-bi__item:last-child {
+  border-bottom: none;
+}
+
+.evoq-bi__item--accent-green {
+  --bi-accent: #52e081;
+}
+
+.evoq-bi__item--accent-mint {
+  --bi-accent: #d2f0c6;
+}
+
+.evoq-bi__itemInner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  opacity: 0.35;
+  transform: translateX(12px);
+  transition:
+    opacity 0.5s var(--evoq-bi-ease),
+    transform 0.5s var(--evoq-bi-ease);
+}
+
+.evoq-bi__item.is-inview .evoq-bi__itemInner {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.evoq-bi__iconBox {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(25, 66, 71, 0.2);
+  background: rgba(25, 66, 71, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition:
+    background 0.45s var(--evoq-bi-ease),
+    border-color 0.45s var(--evoq-bi-ease);
+}
+
+.evoq-bi__item.is-inview .evoq-bi__iconBox {
+  background: color-mix(in srgb, var(--bi-accent) 12%, transparent);
+  border-color: color-mix(in srgb, var(--bi-accent) 31%, transparent);
+}
+
+@supports not (background: color-mix(in srgb, #fff 50%, #000)) {
+  .evoq-bi__item.is-inview .evoq-bi__iconBox {
+    background: rgba(82, 224, 129, 0.12);
+    border-color: rgba(82, 224, 129, 0.35);
+  }
+
+  .evoq-bi__item--accent-mint.is-inview .evoq-bi__iconBox {
+    background: rgba(210, 240, 198, 0.15);
+    border-color: rgba(210, 240, 198, 0.45);
+  }
+}
+
+.evoq-bi__iconImg {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  opacity: 1;
+  filter: none;
+  transition: opacity 0.35s;
+}
+
+.evoq-bi__item:not(.is-inview) .evoq-bi__iconImg {
+  opacity: 0.55;
+}
+
+.evoq-bi__tag {
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  font-size: 14px;
+  color: var(--evoq-bi-inactive);
+  transition: color 0.45s var(--evoq-bi-ease);
+}
+
+.evoq-bi__item.is-inview .evoq-bi__tag {
+  color: var(--bi-accent);
+}
+
+.evoq-bi__title {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+  line-height: 1.25;
+  color: #fff;
+}
+
+.evoq-bi__bullets {
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.evoq-bi__bullet {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin: 0;
+  transition: opacity 0.45s var(--evoq-bi-ease);
+}
+
+.evoq-bi__item:not(.is-inview) .evoq-bi__bullet {
+  opacity: 0.45;
+}
+
+.evoq-bi__item.is-inview .evoq-bi__bullet {
+  opacity: 1;
+}
+
+.evoq-bi__dot {
+  width: 6px;
+  height: 6px;
+  margin-top: 9px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: var(--evoq-bi-inactive);
+  transition: background 0.45s var(--evoq-bi-ease);
+}
+
+.evoq-bi__item.is-inview .evoq-bi__dot {
+  background: var(--bi-accent);
+}
+
+.evoq-bi__bulletText {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--evoq-bi-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .evoq-bi:not(.evoq-bi--inview) .evoq-bi__card,
+  .evoq-bi:not(.evoq-bi--inview) .evoq-bi__headline,
+  .evoq-bi:not(.evoq-bi--inview) .evoq-bi__intro,
+  .evoq-bi:not(.evoq-bi--inview) .evoq-bi__schematic {
+    opacity: 1;
+    transform: none;
+  }
+
+  .evoq-bi--inview .evoq-bi__card,
+  .evoq-bi--inview .evoq-bi__headline,
+  .evoq-bi--inview .evoq-bi__intro,
+  .evoq-bi--inview .evoq-bi__schematic {
+    animation: none !important;
+  }
+
+  .evoq-bi__itemInner,
+  .evoq-bi__iconBox,
+  .evoq-bi__tag,
+  .evoq-bi__bullet,
+  .evoq-bi__dot,
+  .evoq-bi__item {
+    transition: none !important;
+  }
+
+  .evoq-bi__itemInner {
+    opacity: 1;
+    transform: none;
+  }
+
+  .evoq-bi__item:not(.is-inview) .evoq-bi__bullet {
+    opacity: 1;
+  }
+
+  .evoq-bi__tag {
+    color: var(--bi-accent);
+  }
+
+  .evoq-bi__iconBox {
+    background: color-mix(in srgb, var(--bi-accent) 12%, transparent);
+    border-color: color-mix(in srgb, var(--bi-accent) 31%, transparent);
+  }
+
+  .evoq-bi__dot {
+    background: var(--bi-accent);
+  }
+
+  .evoq-bi__iconImg {
+    opacity: 1;
+  }
+}
+
+@supports not (background: color-mix(in srgb, #fff 50%, #000)) {
+  @media (prefers-reduced-motion: reduce) {
+    .evoq-bi__item--accent-green .evoq-bi__iconBox {
+      background: rgba(82, 224, 129, 0.12);
+      border-color: rgba(82, 224, 129, 0.35);
+    }
+
+    .evoq-bi__item--accent-mint .evoq-bi__iconBox {
+      background: rgba(210, 240, 198, 0.15);
+      border-color: rgba(210, 240, 198, 0.45);
+    }
+  }
+}
+
+/* Mobile pager — hidden on tablet/desktop */
+.evoq-bi__mobNav {
+  display: none;
+}
+
+/* ── Figma EvoqBusiness_2 mobile (≤767px): framed card, horizontal slides, pager ── */
+@media only screen and (max-width: 767px) {
+  .evoq-bi {
+    padding: 40px 0;
+  }
+
+  .evoq-bi__shell {
+    min-height: 0;
+    align-items: center;
+    justify-content: center;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+    padding-top: calc(env(safe-area-inset-top, 0px) + var(--evoq-bi-sticky-offset));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .evoq-bi__card {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    min-height: 800px;
+    overflow: visible;
+    border-radius: 10.74px;
+    border: 0.34px solid rgba(255, 255, 255, 0.06);
+    background: rgba(8, 27, 30, 0.1);
+    padding-bottom: 5.5rem;
+  }
+
+  .evoq-bi__cardInner {
+    flex: 1 1 auto;
+    min-height: 100%;
+    height: auto;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+    padding: 24px 0 0;
+  }
+
+  .evoq-bi__left {
+    width: 100%;
+    padding: 0 20px;
+    flex-shrink: 0;
+  }
+
+  .evoq-bi__leftInner {
+    gap: 24px;
+  }
+
+  .evoq-bi__headline {
+    font-size: 36px;
+    line-height: 42px;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+  }
+
+  .evoq-bi__intro {
+    max-width: none;
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 400;
+    color: #99a1af;
+  }
+
+  .evoq-bi__schematic {
+    margin-top: 0;
+    transform: none;
+    transform-origin: center center;
+    justify-content: center;
+    gap: 0;
+    opacity: 0.8;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+
+  .evoq-bi__schematicPill {
+    min-width: 0;
+    padding: 0.35rem 0.55rem;
+    border-radius: 7.1px;
+    border: 0.71px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    row-gap: 0;
+  }
+
+  .evoq-bi__schematicPillLine {
+    font-size: 9.94px;
+    line-height: 15px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--evoq-bi-green);
+  }
+
+  .evoq-bi__schematicLine {
+    width: 13px;
+    height: 0.71px;
+    min-height: 0.71px;
+    background: rgba(82, 224, 129, 0.3);
+    align-self: center;
+  }
+
+  .evoq-bi__schematicOrb {
+    width: 45.16px;
+    height: 45.16px;
+    min-width: 45.16px;
+    min-height: 45.16px;
+    border-radius: 9999px;
+    border: 0.71px solid rgba(82, 224, 129, 0.2);
+    background: transparent;
+    font-size: 9.94px;
+    line-height: 15px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: #fff;
+  }
+
+  .evoq-bi__right {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 24px;
+    width: max-content;
+    min-height: auto;
+    height: auto;
+    padding: 0 20px 24px;
+    box-sizing: border-box;
+  }
+
+  .evoq-bi__item {
+    flex: 0 0 311px;
+    width: 311px;
+    max-width: 311px;
+    height: auto;
+    align-self: flex-start;
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
+    padding: 10px;
+    box-sizing: border-box;
+    border-bottom: none;
+    overflow: visible;
+  }
+
+  .evoq-bi__item:last-child {
+    border-bottom: none;
+    padding-right: 4px;
+  }
+
+  .evoq-bi__itemInner {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 0;
+    height: auto;
+    overflow: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  .evoq-bi__bullets {
+    overflow: visible;
+  }
+
+  .evoq-bi__bulletText {
+    overflow: visible;
+  }
+
+  .evoq-bi__item:not(.is-inview) .evoq-bi__itemInner {
+    opacity: 0.55;
+  }
+
+  .evoq-bi__item.is-inview .evoq-bi__itemInner {
+    opacity: 1;
+  }
+
+  .evoq-bi__iconBox {
+    width: 52.55px;
+    height: 52.55px;
+    border-radius: 13.14px;
+  }
+
+  .evoq-bi__iconImg {
+    width: 21.35px;
+    height: 21.35px;
+  }
+
+  .evoq-bi__tag {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 2px;
+    font-weight: 500;
+  }
+
+  .evoq-bi__title {
+    font-size: 20px;
+    line-height: 24px;
+    font-weight: 500;
+  }
+
+  .evoq-bi__bullets {
+    gap: 9.85px;
+    margin-top: 0;
+  }
+
+  .evoq-bi__bullet {
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .evoq-bi__dot {
+    width: 4.93px;
+    height: 4.93px;
+    margin-top: 7px;
+  }
+
+  .evoq-bi__bulletText {
+    font-size: 14px;
+    line-height: 21px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .evoq-bi__mobNav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    width: 100%;
+    margin-top: 0;
+    padding: 16px 20px;
+    flex: 0 0 auto;
+    flex-shrink: 0;
+    position: absolute;
+    bottom: 30px;
+    left: 0;
+    right: 0;
+    z-index: 5;
+  }
+
+  .evoq-bi__mobBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--evoq-bi-muted);
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+
+  .evoq-bi__mobBtn:hover,
+  .evoq-bi__mobBtn:focus-visible {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+    outline: none;
+  }
+
+  .evoq-bi__mobBtn:focus-visible {
+    box-shadow: 0 0 0 2px var(--evoq-bi-green);
+  }
+
+  .evoq-bi__mobChev {
+    display: block;
+  }
+
+  .evoq-bi__mobPager {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin: 0;
+    font-family: var(--font-family, "Montserrat", system-ui, sans-serif);
+    font-size: 12px;
+    line-height: 24px;
+    font-weight: 700;
+  }
+
+  .evoq-bi__mobPagerCur {
+    min-width: 1.25em;
+    color: var(--evoq-bi-green);
+  }
+
+  .evoq-bi__mobPagerSep {
+    color: var(--evoq-bi-muted);
+    margin: 0 2px;
+  }
+
+  .evoq-bi__mobPagerTot {
+    color: var(--evoq-bi-muted);
+  }
+}
+
+@media only screen and (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .evoq-bi__scroll {
+    scroll-snap-type: none;
+  }
+
+  .evoq-bi__item:not(.is-inview) .evoq-bi__itemInner {
+    opacity: 1;
+  }
+}

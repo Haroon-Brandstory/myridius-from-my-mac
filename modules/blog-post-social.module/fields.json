@@ -1,0 +1,90 @@
+[ {
+  "id" : "share_text",
+  "name" : "share_text",
+  "label" : "Share text",
+  "required" : false,
+  "locked" : true,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Share"
+}, {
+  "id" : "social_links",
+  "name" : "social_links",
+  "label" : "Social links",
+  "required" : false,
+  "locked" : true,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 6,
+    "sorting_label_field" : null,
+    "default" : 4
+  },
+  "children" : [ {
+    "id" : "social_links.social_account",
+    "name" : "social_account",
+    "label" : "Social account",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "facebook-f", "Facebook" ], [ "twitter", "Twitter" ], [ "linkedin-in", "LinkedIn" ], [ "pinterest-p", "Pinterest" ], [ "envelope", "Email" ], [ "instagram", "Instagram" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "facebook-f"
+  }, {
+    "id" : "social_links.accessibility_options",
+    "name" : "accessibility_options",
+    "label" : "Accessibility options",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "social_links.accessibility_options.title",
+      "name" : "title",
+      "label" : "Title",
+      "help_text" : "Read by screen reader",
+      "required" : false,
+      "locked" : false,
+      "allow_new_line" : false,
+      "type" : "text",
+      "display_width" : null,
+      "default" : "Share this page"
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "display_width" : null,
+    "default" : {
+      "title" : "Share this page"
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "social_account" : "facebook-f",
+    "accessibility_options" : {
+      "title" : "Share on Facebook"
+    }
+  }, {
+    "social_account" : "twitter",
+    "accessibility_options" : {
+      "title" : "Share on Twitter"
+    }
+  }, {
+    "social_account" : "linkedin-in",
+    "accessibility_options" : {
+      "title" : "Share on LinkedIn"
+    }
+  }, {
+    "social_account" : "envelope",
+    "accessibility_options" : {
+      "title" : "Share by email"
+    }
+  } ]
+} ]

@@ -1,0 +1,65 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: Events - Detail Template
+-->
+{% extends "./layouts/base.html" %}
+
+{% block extra_head %}
+  <style>
+  @media (max-width: 768px) {
+    .events-detail-page h2 {
+      font-size: 32px;
+      line-height: 43.2px;
+      letter-spacing: -2px;
+      font-weight: 500;
+    }
+
+    .events-detail-page .dnd-section,
+    .events-detail-page .dnd-column,
+    .events-detail-page .dnd-row,
+    .events-detail-page .row-fluid-wrapper,
+    .events-detail-page .row-fluid {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+
+  .events-detail-page .evt-services__hoverList .evt-services__hoverBulletText {
+    color: hsla(0, 0%, 100%, 0.7) !important;
+    -webkit-text-fill-color: hsla(0, 0%, 100%, 0.7) !important;
+  }
+  </style>
+{% endblock extra_head %}
+
+{% block body %}
+  <main id="main-content" class="events-detail-page">
+    {% dnd_area "events_detail_content", label="Events Detail Content", class="events-detail-page__dnd" %}
+      {% dnd_section label="Events Detail - Hero" %}
+        {% dnd_column offset=0, width=12 %}
+          {% dnd_module path="/Myridius Theme V1/modules/events-detail-hero.module", label="Events - Detail Hero" %}{% end_dnd_module %}
+        {% end_dnd_column %}
+      {% end_dnd_section %}
+      {% dnd_section label="Events Detail - Overview" %}
+        {% dnd_column offset=0, width=12 %}
+          {% dnd_module path="/Myridius Theme V1/modules/events-detail-overview.module", label="Events - Detail Overview" %}{% end_dnd_module %}
+        {% end_dnd_column %}
+      {% end_dnd_section %}
+      {% dnd_section label="Events Detail - Registration Form" %}
+        {% dnd_column offset=0, width=12 %}
+          {% dnd_module path="/Myridius Theme V1/modules/events-detail-form.module", label="Events - Detail Form" %}{% end_dnd_module %}
+        {% end_dnd_column %}
+      {% end_dnd_section %}
+      {% dnd_section label="Events Detail - Why Myridius" %}
+        {% dnd_column offset=0, width=12 %}
+          {% dnd_module path="/Myridius Theme V1/modules/events-detail-why.module", label="Events - Detail Why Myridius" %}{% end_dnd_module %}
+        {% end_dnd_column %}
+      {% end_dnd_section %}
+      {% dnd_section label="Events Detail - Salesforce Services" %}
+        {% dnd_column offset=0, width=12 %}
+          {% dnd_module path="/Myridius Theme V1/modules/events-detail-services.module", label="Events - Detail Salesforce Services" %}{% end_dnd_module %}
+        {% end_dnd_column %}
+      {% end_dnd_section %}
+    {% end_dnd_area %}
+  </main>
+{% endblock body %}

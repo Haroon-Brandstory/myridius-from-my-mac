@@ -1,0 +1,55 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID (anchor)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "event-registration-form"
+}, {
+  "id" : "title_before",
+  "name" : "title_before",
+  "label" : "Heading (before accent)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Meet with Myridius, a "
+}, {
+  "id" : "title_accent",
+  "name" : "title_accent",
+  "label" : "Heading accent (green)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Salesforce Summit Partner"
+}, {
+  "id" : "description",
+  "name" : "description",
+  "label" : "Description",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "<p>Myridius brings deep Salesforce expertise as a member of the Partner Advisory Board, a 6X Salesforce award winner, and a trusted partner with a 5/5 CSAT score. We've also been named an ISG Rising Star for our innovation and impact across Salesforce engagements.</p>"
+}, {
+  "id" : "form_field",
+  "name" : "form_field",
+  "label" : "HubSpot Form",
+  "required" : false,
+  "locked" : false,
+  "embed_versions" : [ "v2", "v4" ],
+  "type" : "form",
+  "display_width" : null,
+  "default" : {
+    "form_id" : "",
+    "response_type" : "inline_message",
+    "message" : "Thanks for registering. We look forward to meeting you at the event.",
+    "form_type" : "HUBSPOT"
+  }
+} ]

@@ -1,0 +1,188 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "resources-listing"
+}, {
+  "id" : "hubdb_table_name",
+  "name" : "hubdb_table_name",
+  "label" : "HubDB table name",
+  "help_text" : "Immutable table name in HubDB (e.g. resources or resources_2025). Rows power the grid and filters.",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "resources_2026"
+}, {
+  "id" : "col_title",
+  "name" : "col_title",
+  "label" : "Column: title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "resource_title"
+}, {
+  "id" : "col_url",
+  "name" : "col_url",
+  "label" : "Column: URL",
+  "help_text" : "External URL column, or use hs_path for dynamic pages.",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "link"
+}, {
+  "id" : "col_image",
+  "name" : "col_image",
+  "label" : "Column: featured image",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "featured_image"
+}, {
+  "id" : "col_resource_type",
+  "name" : "col_resource_type",
+  "label" : "Column: resource type",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "type"
+}, {
+  "id" : "col_topic",
+  "name" : "col_topic",
+  "label" : "Column: topic",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "topic"
+}, {
+  "id" : "col_industry",
+  "name" : "col_industry",
+  "label" : "Column: industry",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "industry"
+}, {
+  "id" : "col_publish_date",
+  "name" : "col_publish_date",
+  "label" : "Column: publish date (sort)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "order"
+}, {
+  "id" : "badge_text",
+  "name" : "badge_text",
+  "label" : "Badge text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Start with what matters now"
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Section heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Resource Hub"
+}, {
+  "id" : "filter_topic_label",
+  "name" : "filter_topic_label",
+  "label" : "Filter label: topic",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "By Topic"
+}, {
+  "id" : "filter_industry_label",
+  "name" : "filter_industry_label",
+  "label" : "Filter label: industry",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "By Industry"
+}, {
+  "id" : "filter_resource_label",
+  "name" : "filter_resource_label",
+  "label" : "Filter label: resource type",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "By Resource"
+}, {
+  "id" : "filter_all_label",
+  "name" : "filter_all_label",
+  "label" : "Filter option: All",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "All"
+}, {
+  "id" : "default_per_page",
+  "name" : "default_per_page",
+  "label" : "Items per page (default)",
+  "required" : false,
+  "locked" : false,
+  "display" : "select",
+  "choices" : [ [ "9", "9" ], [ "6", "6" ], [ "12", "12" ] ],
+  "multiple" : false,
+  "reordering_enabled" : true,
+  "preset" : null,
+  "type" : "choice",
+  "display_width" : null,
+  "default" : "9"
+}, {
+  "id" : "per_page_options",
+  "name" : "per_page_options",
+  "label" : "Items per page options",
+  "help_text" : "Comma-separated values shown in the dropdown (e.g. 6,9,12).",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "6,9,12"
+}, {
+  "id" : "empty_message",
+  "name" : "empty_message",
+  "label" : "Empty state message",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "No resources match your filters. Try adjusting the filters above."
+} ]

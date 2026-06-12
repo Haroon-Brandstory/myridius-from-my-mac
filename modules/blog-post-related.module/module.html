@@ -1,0 +1,84 @@
+{# Related blog posts — HubSpot related_blog_posts (dynamic), 3 cards, mobile slider. #}
+{% set post_limit = 3 %}
+
+{% macro related_card(post, count, total) %}
+  {% if count == 1 %}
+    <section class="blog-related" data-blog-related aria-label="{{ module.heading }}">
+      <h2 class="blog-related__heading">{{ module.heading }}</h2>
+      <div class="blog-related__slider" data-blog-related-slider>
+        <div class="blog-related__track" data-blog-related-track>
+  {% endif %}
+
+  {% set tag_name = '' %}
+  {% if post.tag_list and post.tag_list|length %}
+    {% set tag_name = post.tag_list[0].name %}
+  {% endif %}
+  {% set img_src = post.featured_image|default('', true) %}
+
+  <article class="blog-related__slide" data-blog-related-slide aria-label="Related post: {{ post.name }}">
+    <a
+      class="blog-related__card{% if img_src %} blog-related__card--has-bg{% endif %}"
+      href="{{ post.absolute_url }}"
+    >
+      {% if img_src %}
+        <span class="blog-related__media" style="background-image: url('{{ img_src }}');" aria-hidden="true"></span>
+      {% else %}
+        <span class="blog-related__media blog-related__media--placeholder" aria-hidden="true"></span>
+      {% endif %}
+
+      <span class="blog-related__overlay" aria-hidden="true"></span>
+
+      {% if module.tags and tag_name %}
+        <span class="blog-related__category">{{ tag_name }}</span>
+      {% endif %}
+
+      <span class="blog-related__card-arrow" aria-hidden="true">
+        <span class="blog-related__card-arrow-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M5 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </span>
+
+      {% if module.title %}
+        <h3 class="blog-related__title">{{ post.name }}</h3>
+      {% endif %}
+    </a>
+
+    {% if module.date %}
+      <time class="blog-related__date" datetime="{{ post.publish_date }}">
+        {{ post.publish_date|datetimeformat('%B %e, %Y') }}
+      </time>
+    {% endif %}
+  </article>
+
+  {% if count == total %}
+        </div>
+        <div class="blog-related__controls" data-blog-related-controls aria-label="Related posts slider" hidden>
+          <button class="blog-related__nav-btn blog-related__nav-btn--prev" type="button" data-blog-related-prev aria-label="Previous related post">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="blog-related__indicator" aria-live="polite">
+            <span data-blog-related-current>1</span>
+            <span class="blog-related__indicator-sep" aria-hidden="true">/</span>
+            <span data-blog-related-total>{{ total }}</span>
+          </div>
+          <button class="blog-related__nav-btn blog-related__nav-btn--next" type="button" data-blog-related-next aria-label="Next related post">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  {% endif %}
+{% endmacro %}
+
+{% related_blog_posts
+  limit=post_limit,
+  post_formatter='related_card',
+  no_wrapper=True
+%}

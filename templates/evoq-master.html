@@ -1,0 +1,246 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: EVOQ Master Template
+-->
+{% extends "./layouts/base.html" %}
+
+{% block extra_head %}
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /*
+      EVOQ tokens live on .evoq-page only so they do not replace :root across the
+      whole portal stylesheet bundle (avoids fighting other templates / modules).
+    */
+    .evoq-page {
+      --evoq-font: 'Montserrat', sans-serif;
+      --evoq-mono: 'IBM Plex Mono', monospace;
+      --evoq-primary: #194247;
+      --evoq-dark: #0C2226;
+      --evoq-mid: #337077;
+      --evoq-deepest: #071417;
+      --evoq-accent: #5E2081;
+      --evoq-light: #F6F8F9;
+      --evoq-neutral: #8CA1A3;
+      --evoq-white: #FFFFFF;
+      --evoq-green: #52E081;
+      --evoq-white-80: rgba(255,255,255,0.80);
+      --evoq-white-60: rgba(255,255,255,0.60);
+      --evoq-white-40: rgba(255,255,255,0.40);
+      --evoq-white-20: rgba(255,255,255,0.20);
+      --evoq-white-10: rgba(255,255,255,0.10);
+      --evoq-white-05: rgba(255,255,255,0.05);
+      --evoq-neutral-60: rgba(140,161,163,0.60);
+      --evoq-neutral-30: rgba(140,161,163,0.30);
+      --evoq-mint-light: #D2F0C6;
+      --evoq-mint-pale: #ECFAE5;
+      --evoq-gradient-hero: linear-gradient(200deg, rgba(82,224,129,0.1) 6.43%, rgba(25,66,71,0.1) 26.12%, rgba(82,224,129,0.1) 66.33%, rgba(25,66,71,0.1) 93.56%), linear-gradient(90deg, #071417 0%, #071417 100%);
+      --evoq-gradient-section-dark: linear-gradient(180deg, rgba(12,34,38,0.6) 0%, rgba(12,34,38,0.9) 35.17%, #0C2226 60.15%, #0C2226 100%);
+      --evoq-gradient-card-accent: linear-gradient(180deg, rgba(12,34,38,0.7) 0%, rgba(25,66,71,0.7) 100%);
+      --evoq-radius-card: 12px;
+      --evoq-radius-lg: 20px;
+      --evoq-radius-cta: 20px;
+      --evoq-radius-pill: 9999px;
+      --evoq-section-pad-x: 32px;
+      --evoq-section-pad-y: 100px;
+      --evoq-content-max: 1280px;
+      --evoq-hero-size: 64px;
+      --evoq-hero-lh: 70px;
+      --evoq-title-size: 48px;
+      --evoq-title-lh: 56px;
+      --evoq-large-size: 20px;
+      --evoq-large-lh: 28px;
+      --evoq-medium-size: 18px;
+      --evoq-medium-lh: 28px;
+      --evoq-body-size: 16px;
+      --evoq-body-lh: 24px;
+      --evoq-small-size: 14px;
+      --evoq-small-lh: 20px;
+      --evoq-badge-size: 14px;
+      --evoq-badge-lh: 24px;
+
+      margin: 0;
+      padding: 0;
+      font-family: var(--evoq-font);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    @media (max-width: 767px) {
+      .evoq-page {
+        --evoq-hero-size: 40px;
+        --evoq-hero-lh: 48px;
+        --evoq-title-size: 32px;
+        --evoq-title-lh: 40px;
+        --evoq-large-size: 18px;
+        --evoq-large-lh: 26px;
+        --evoq-medium-size: 16px;
+        --evoq-medium-lh: 24px;
+        --evoq-body-size: 15px;
+        --evoq-body-lh: 22px;
+        --evoq-small-size: 13px;
+        --evoq-small-lh: 18px;
+        --evoq-badge-size: 12px;
+        --evoq-badge-lh: 20px;
+        --evoq-section-pad-x: 20px;
+        --evoq-section-pad-y: 56px;
+      }
+    }
+
+    @media (min-width: 768px) and (max-width: 1024px) {
+      .evoq-page {
+        --evoq-hero-size: 52px;
+        --evoq-hero-lh: 60px;
+        --evoq-title-size: 40px;
+        --evoq-title-lh: 52px;
+        --evoq-section-pad-x: 32px;
+        --evoq-section-pad-y: 80px;
+      }
+    }
+
+    @media (min-width: 1920px) {
+      .evoq-page {
+        --evoq-hero-size: 72px;
+        --evoq-hero-lh: 80px;
+        --evoq-title-size: 56px;
+        --evoq-title-lh: 64px;
+        --evoq-large-size: 24px;
+        --evoq-large-lh: 32px;
+        --evoq-section-pad-y: 120px;
+        --evoq-content-max: 1280px;
+      }
+    }
+
+    .evoq-page *, .evoq-page *::before, .evoq-page *::after {
+      box-sizing: border-box;
+    }
+    .evoq-page button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+  </style>
+{% endblock extra_head %}
+
+{% block body %}
+  <div class="evoq-page">
+    {% dnd_area "evoq_main_content", label="EVOQ Main Content", class="evoq-main-content" %}
+      {% dnd_section label="EVOQ - Hero" %}
+        {% dnd_column offset=0, width=12 %}
+          {% dnd_module path="/Myridius Theme V1/modules/evoq-hero.module", label="EVOQ - Hero" %}{% end_dnd_module %}
+        {% end_dnd_column %}
+      {% end_dnd_section %}
+      {% dnd_section label="EVOQ - Stats" %}
+        {% dnd_column offset=0, width=12 %}
+          {% dnd_module path="/Myridius Theme V1/modules/evoq-stats.module", label="EVOQ - Stats" %}{% end_dnd_module %}
+        {% end_dnd_column %}
+      {% end_dnd_section %}
+      {% dnd_section label="EVOQ - The Shift" %}
+        {% dnd_column offset=0, width=12 %}
+          {% dnd_module path="/Myridius Theme V1/modules/evoq-the-shift.module", label="EVOQ - The Shift" %}{% end_dnd_module %}
+        {% end_dnd_column %}
+      {% end_dnd_section %}
+      {% dnd_section label="EVOQ - Solution Catalog" %}
+        {% dnd_column offset=0, width=12 %}
+          {% dnd_module path="/Myridius Theme V1/modules/evoq-solution-catalog.module", label="EVOQ - Solution Catalog" %}{% end_dnd_module %}
+        {% end_dnd_column %}
+      {% end_dnd_section %}
+      {% dnd_section label="EVOQ - Client Impact" %}
+        {% dnd_column offset=0, width=12 %}
+          {% dnd_module path="/Myridius Theme V1/modules/evoq-client-impact.module", label="EVOQ - Client Impact" %}{% end_dnd_module %}
+        {% end_dnd_column %}
+      {% end_dnd_section %}
+      {% dnd_section label="EVOQ - Journey" %}
+        {% dnd_column offset=0, width=12 %}
+          {% dnd_module path="/Myridius Theme V1/modules/evoq-journey.module", label="EVOQ - Journey" %}{% end_dnd_module %}
+        {% end_dnd_column %}
+      {% end_dnd_section %}
+      {% dnd_section label="EVOQ - Applied Insights" %}
+        {% dnd_column offset=0, width=12 %}
+          {% dnd_module path="/Myridius Theme V1/modules/evoq-applied-insights.module", label="EVOQ - Applied Insights" %}{% end_dnd_module %}
+        {% end_dnd_column %}
+      {% end_dnd_section %}
+      {% dnd_section label="EVOQ - News Banner" %}
+        {% dnd_column offset=0, width=12 %}
+          {% dnd_module path="/Myridius Theme V1/modules/evoq-news-banner.module", label="EVOQ - News Banner" %}{% end_dnd_module %}
+        {% end_dnd_column %}
+      {% end_dnd_section %}
+      {% dnd_section label="EVOQ - In Action" %}
+        {% dnd_column offset=0, width=12 %}
+          {% dnd_module path="/Myridius Theme V1/modules/evoq-in-action.module", label="EVOQ - In Action" %}{% end_dnd_module %}
+        {% end_dnd_column %}
+      {% end_dnd_section %}
+      {% dnd_section label="EVOQ - Model" %}
+        {% dnd_column offset=0, width=12 %}
+          {% dnd_module path="/Myridius Theme V1/modules/evoq-model.module", label="EVOQ - Model" %}{% end_dnd_module %}
+        {% end_dnd_column %}
+      {% end_dnd_section %}
+      {% dnd_section label="EVOQ - CTA" %}
+        {% dnd_column offset=0, width=12 %}
+          {% dnd_module path="/Myridius Theme V1/modules/evoq-cta.module", label="EVOQ - CTA" %}{% end_dnd_module %}
+        {% end_dnd_column %}
+      {% end_dnd_section %}
+    {% end_dnd_area %}
+  </div>
+  {% require_js position="footer" %}
+  <script>
+    (function () {
+      var INVIEW = 'evoq-section--inview';
+      var SKIP = 'evoq-hero';
+
+      function boot() {
+        var page = document.querySelector('.evoq-page');
+        if (!page) return;
+
+        var sections = page.querySelectorAll('section[class^="evoq-"]');
+        if (!sections.length) return;
+
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (reduced) {
+          sections.forEach(function (section) {
+            section.classList.add(INVIEW);
+          });
+          return;
+        }
+
+        sections.forEach(function (section) {
+          if (section.classList.contains(SKIP)) {
+            section.classList.add(INVIEW);
+          }
+        });
+
+        if (!('IntersectionObserver' in window)) {
+          sections.forEach(function (section) {
+            section.classList.add(INVIEW);
+          });
+          return;
+        }
+
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add(INVIEW);
+              observer.unobserve(entry.target);
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -15% 0px' }
+        );
+
+        sections.forEach(function (section) {
+          if (section.classList.contains(SKIP) || section.classList.contains(INVIEW)) return;
+          observer.observe(section);
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+  {% end_require_js %}
+{% endblock body %}

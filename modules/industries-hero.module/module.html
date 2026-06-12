@@ -1,0 +1,59 @@
+<section class="hero" id="{{ module.section_id }}">
+  <div class="hero__wrap">
+    <div class="hero__grid">
+      <div class="hero__content" data-sr>
+        <h1 class="hero__title">
+          {{ module.title }}
+        </h1>
+        <div class="hero__desc">
+          {{ module.description }}
+        </div>
+
+        {% set primary_text = module.primary_button_text|default('')|striptags|trim %}
+        {% set primary_href = module.primary_button_url.href|default('')|trim %}
+        {% set show_primary = primary_text and primary_href and primary_href != '#' and '{{' not in primary_href %}
+
+        {% set secondary_text = module.secondary_button_text|default('')|striptags|trim %}
+        {% set secondary_href = module.secondary_button_url.href|default('')|trim %}
+        {% set show_secondary = secondary_text and secondary_href and secondary_href != '#' and '{{' not in secondary_href %}
+
+        {% if show_primary or show_secondary %}
+        <div class="hero__actions">
+          {% if show_primary %}
+            <a class="hero__btn hero__btn--primary" href="{{ primary_href }}" data-scroll>
+              <span class="hero__btnText">{{ primary_text }}</span>
+              <span class="hero__btnIcon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </a>
+          {% endif %}
+
+          {% if show_secondary %}
+            <a class="hero__btn hero__btn--secondary" href="{{ secondary_href }}" data-scroll>
+              {{ secondary_text }}
+            </a>
+          {% endif %}
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="hero__media" data-sr>
+        <div class="hero__card">
+          {% if module.image.src %}
+            <img
+              class="hero__image"
+              src="{{ module.image.src }}"
+              alt="{{ module.image.alt|default(module.image_alt_fallback) }}"
+              loading="eager"
+              decoding="async"
+            >
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

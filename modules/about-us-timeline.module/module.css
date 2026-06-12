@@ -1,0 +1,340 @@
+.about-us-timeline {
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  padding: 101px 0;
+}
+
+.about-us-timeline__bg,
+.about-us-timeline__bgGradient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.about-us-timeline__bg {
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+}
+
+.about-us-timeline__bgGradient {
+  background-image: linear-gradient(141deg, rgba(12, 34, 38, 0.95) 5%, rgba(25, 66, 71, 0.88) 53.66%, rgba(12, 34, 38, 0.95) 102.31%);
+}
+
+.about-us-timeline__inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  padding-left: var(--gutter, 64px);
+  padding-right: var(--gutter, 64px);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.about-us-timeline__header {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.about-us-timeline__heading {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: 36px;
+  line-height: 1.15;
+  letter-spacing: -0.72px;
+  font-weight: 500;
+}
+
+.about-us-timeline__description {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: 16px;
+  line-height: 1.46;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 768px;
+}
+
+.about-us-timeline__description p {
+  margin: 0 0 0.65em;
+}
+
+.about-us-timeline__description p:last-child {
+  margin-bottom: 0;
+}
+
+.about-us-timeline__mediaAndCards {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.about-us-timeline__videoFrame {
+  width: 100%;
+  height: 250px;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0px 29px 59px -14px rgba(0, 0, 0, 0.25);
+  transition: box-shadow 0.35s ease;
+}
+
+.about-us-timeline__videoFrame--native .about-us-timeline__videoOverlay,
+.about-us-timeline__videoFrame--native .about-us-timeline__play {
+  display: none;
+}
+
+.about-us-timeline__videoEl {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about-us-timeline__videoImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-us-timeline__videoOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 50%, rgba(0, 0, 0, 0) 100%);
+}
+
+.about-us-timeline__play {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+@keyframes about-us-timeline-play-beat-ring {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  18% {
+    transform: translate(-50%, -50%) scale(1.045);
+  }
+  36% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  54% {
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+  72% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes about-us-timeline-play-beat-core {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+.about-us-timeline__playOuter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 110px;
+  height: 110px;
+  border-radius: 9999px;
+  border: 1px solid rgba(82, 224, 129, 0.36);
+  background: rgba(82, 224, 129, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  animation: about-us-timeline-play-beat-ring 1.35s ease-in-out infinite;
+  will-change: transform;
+}
+
+.about-us-timeline__playInner {
+  width: 72px;
+  height: 72px;
+  border-radius: 9999px;
+  background: #52e081;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 18px;
+  padding-right: 10px;
+  transform-origin: center center;
+  animation: about-us-timeline-play-beat-core 1.35s ease-in-out infinite;
+  animation-delay: 0.12s;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-us-timeline__playOuter,
+  .about-us-timeline__playInner {
+    animation: none;
+  }
+
+  .about-us-timeline__playOuter {
+    transform: translate(-50%, -50%);
+  }
+}
+
+.about-us-timeline__playIcon {
+  width: 34px;
+  height: 34px;
+}
+
+.about-us-timeline__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.about-us-timeline__caresCard {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+  flex-shrink: 0;
+  position: relative;
+  box-sizing: border-box;
+  padding: 15px;
+  border-radius: 8px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-us-timeline__cardImgWrap {
+  height: 245px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.about-us-timeline__cardImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about-us-timeline__cardTitle {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: 24px;
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+.about-us-timeline__cardDescription {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+@media (min-width: 1024px) {
+  .about-us-timeline {
+    padding: 101px 0;
+  }
+
+  .about-us-timeline__inner {
+    gap: 54px;
+  }
+
+  .about-us-timeline__header {
+    gap: 32px;
+  }
+
+  .about-us-timeline__heading {
+    font-size: 48px;
+    letter-spacing: -0.96px;
+  }
+
+  .about-us-timeline__description {
+    font-size: 22px;
+    line-height: 1.46;
+  }
+
+  .about-us-timeline__mediaAndCards {
+    gap: 49px;
+  }
+
+  .about-us-timeline__videoFrame {
+    height: 566px;
+    max-width: 100%;
+  }
+
+  .about-us-timeline__cards {
+    flex-direction: row;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .about-us-timeline__caresCard {
+    width: 389px;
+    max-width: 100%;
+    flex-shrink: 0;
+    box-sizing: border-box;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-us-timeline__caresCard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+  }
+
+  .about-us-timeline__videoFrame:hover {
+    box-shadow: 0 32px 64px -12px rgba(0, 0, 0, 0.38);
+  }
+}
+
+/* Tablet: two-up cards, comfortable gutters */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .about-us-timeline {
+    padding: 80px 0;
+  }
+
+  .about-us-timeline__inner {
+    gap: 40px;
+  }
+
+  .about-us-timeline__mediaAndCards {
+    gap: 40px;
+    align-items: stretch;
+  }
+
+  .about-us-timeline__videoFrame {
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  .about-us-timeline__cards {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 20px;
+  }
+
+  .about-us-timeline__caresCard {
+    flex: 1 1 280px;
+    max-width: calc(50% - 10px);
+    min-width: 0;
+  }
+}

@@ -1,0 +1,14 @@
+<!--
+  templateType: none
+  label: Blog Post — Fixed related posts
+  isAvailableForNewContent: false
+-->
+{# Related posts — fixed module (include below article column). #}
+<div class="blog-post__related-wrap">
+  {% module "blog_related_posts"
+    path="/Myridius Theme V1/modules/blog-post-related.module",
+    label="Blog - Related Posts (fixed)"
+  %}
+</div>
+
+{{ require_js(get_asset_url("../../modules/blog-post-related.module/module.js")) }}

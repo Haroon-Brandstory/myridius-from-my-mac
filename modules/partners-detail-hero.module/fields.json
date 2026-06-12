@@ -1,0 +1,256 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "partner-detail-hero"
+}, {
+  "id" : "breadcrumb_items",
+  "name" : "breadcrumb_items",
+  "label" : "Breadcrumb Items",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 6,
+    "sorting_label_field" : null,
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "breadcrumb_items.crumb_text",
+    "name" : "crumb_text",
+    "label" : "Label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Myridius"
+  }, {
+    "id" : "breadcrumb_items.link",
+    "name" : "link",
+    "label" : "Link (optional)",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+    "type" : "url",
+    "display_width" : null,
+    "default" : {
+      "href" : "",
+      "type" : "EXTERNAL"
+    }
+  }, {
+    "id" : "breadcrumb_items.is_current",
+    "name" : "is_current",
+    "label" : "Current page",
+    "required" : false,
+    "locked" : false,
+    "display" : "checkbox",
+    "type" : "boolean",
+    "display_width" : null,
+    "default" : false
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "crumb_text" : "Myridius",
+    "is_current" : false
+  }, {
+    "crumb_text" : "Partners",
+    "is_current" : false
+  }, {
+    "crumb_text" : "Databricks",
+    "is_current" : true
+  } ]
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Partner name (heading)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Databricks"
+}, {
+  "id" : "heading_accent",
+  "name" : "heading_accent",
+  "label" : "Heading accent line (optional)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : ""
+}, {
+  "id" : "description",
+  "name" : "description",
+  "label" : "Description",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "<p>Myridius and Databricks is a game-changer for our clients, offering unparalleled benefits that drive business success. By harnessing Databricks' cutting-edge data and AI capabilities, we empower our clients to modernize their data ecosystems, make smarter and faster decisions, elevate data quality, and spearhead digital transformation.</p>"
+}, {
+  "id" : "partner_logo",
+  "name" : "partner_logo",
+  "label" : "Partner logo",
+  "help_text" : "Brand wordmark shown at the top of the content column.",
+  "required" : false,
+  "locked" : false,
+  "responsive" : false,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/partners-detail-images/partner-logo.png",
+    "alt" : "Databricks logo"
+  }
+}, {
+  "id" : "partner_logo_filename",
+  "name" : "partner_logo_filename",
+  "label" : "Partner logo filename (theme asset)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "partner-logo.png"
+}, {
+  "id" : "partner_badge",
+  "name" : "partner_badge",
+  "label" : "Partner certification badge",
+  "help_text" : "Consulting partner or certification badge, shown below the description.",
+  "required" : false,
+  "locked" : false,
+  "responsive" : false,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/partners-detail-images/partner-badge.png",
+    "alt" : "Databricks Consulting Partner"
+  }
+}, {
+  "id" : "partner_badge_filename",
+  "name" : "partner_badge_filename",
+  "label" : "Partner badge filename (theme asset)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "partner-badge.png"
+}, {
+  "id" : "stat_cards",
+  "name" : "stat_cards",
+  "label" : "Stat cards",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 0,
+    "max" : 4,
+    "sorting_label_field" : null,
+    "default" : 2
+  },
+  "children" : [ {
+    "id" : "stat_cards.stat_value",
+    "name" : "stat_value",
+    "label" : "Stat value",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "30+"
+  }, {
+    "id" : "stat_cards.stat_label",
+    "name" : "stat_label",
+    "label" : "Stat label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Total Certifications"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "stat_value" : "30+",
+    "stat_label" : "Total Certifications"
+  }, {
+    "stat_value" : "20+",
+    "stat_label" : "launched projects"
+  } ]
+}, {
+  "id" : "hero_image",
+  "name" : "hero_image",
+  "label" : "Hero image",
+  "required" : false,
+  "locked" : false,
+  "responsive" : false,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/partners-detail-images/partner-hero.png",
+    "alt" : "Databricks partnership"
+  }
+}, {
+  "id" : "hero_image_filename",
+  "name" : "hero_image_filename",
+  "label" : "Hero image filename (theme asset)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "partner-hero.png"
+}, {
+  "id" : "hero_image_width",
+  "name" : "hero_image_width",
+  "label" : "Hero image width (px)",
+  "required" : false,
+  "locked" : false,
+  "display" : "text",
+  "step" : 1,
+  "type" : "number",
+  "display_width" : null,
+  "default" : 456
+}, {
+  "id" : "hero_image_height",
+  "name" : "hero_image_height",
+  "label" : "Hero image height desktop (px)",
+  "required" : false,
+  "locked" : false,
+  "display" : "text",
+  "step" : 1,
+  "type" : "number",
+  "display_width" : null,
+  "default" : 285
+}, {
+  "id" : "hero_image_height_mobile",
+  "name" : "hero_image_height_mobile",
+  "label" : "Hero image height mobile (px)",
+  "required" : false,
+  "locked" : false,
+  "display" : "text",
+  "step" : 1,
+  "type" : "number",
+  "display_width" : null,
+  "default" : 180
+} ]

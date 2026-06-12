@@ -1,0 +1,255 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "services-hero-v2"
+}, {
+  "id" : "background_image",
+  "name" : "background_image",
+  "label" : "Background image",
+  "help_text" : "Full-bleed hero photo (shown right, luminosity blend).",
+  "required" : false,
+  "locked" : false,
+  "responsive" : false,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "https://images.unsplash.com/photo-1522071820081-009f0129c71c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920",
+    "alt" : "Business professionals collaborating"
+  }
+}, {
+  "id" : "breadcrumb_items",
+  "name" : "breadcrumb_items",
+  "label" : "Breadcrumb items",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 6,
+    "sorting_label_field" : null,
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "breadcrumb_items.text",
+    "name" : "text",
+    "label" : "Text",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Myridius"
+  }, {
+    "id" : "breadcrumb_items.url",
+    "name" : "url",
+    "label" : "Link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT" ],
+    "type" : "url",
+    "display_width" : null,
+    "default" : {
+      "content_id" : null,
+      "href" : "#",
+      "type" : "EXTERNAL"
+    }
+  }, {
+    "id" : "breadcrumb_items.is_active",
+    "name" : "is_active",
+    "label" : "Active (current page)",
+    "required" : false,
+    "locked" : false,
+    "display" : "checkbox",
+    "type" : "boolean",
+    "display_width" : null,
+    "default" : false
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "text" : "Myridius",
+    "url" : {
+      "content_id" : null,
+      "href" : "/",
+      "type" : "EXTERNAL"
+    },
+    "is_active" : false
+  }, {
+    "text" : "Services",
+    "url" : {
+      "content_id" : null,
+      "href" : "/services",
+      "type" : "EXTERNAL"
+    },
+    "is_active" : false
+  }, {
+    "text" : "Salesforce",
+    "url" : {
+      "content_id" : null,
+      "href" : "",
+      "type" : "EXTERNAL"
+    },
+    "is_active" : true
+  } ]
+}, {
+  "id" : "title",
+  "name" : "title",
+  "label" : "Heading",
+  "help_text" : "Rich text. Use class svc-hero-v2__gradient on a span for the accent gradient.",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "<p>Salesforce, Supercharged by <span class=\"svc-hero-v2__gradient\">Intelligence.</span><br><span class=\"svc-hero-v2__title-line\">Proven in Outcomes.</span></p>"
+}, {
+  "id" : "subtitle",
+  "name" : "subtitle",
+  "label" : "Subtitle",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "<p>We turn Salesforce into a smarter business engine, helping you win customers, deepen loyalty, and grow with greater predictability.</p>"
+}, {
+  "id" : "primary_button_text",
+  "name" : "primary_button_text",
+  "label" : "Primary button text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Explore Our Work"
+}, {
+  "id" : "primary_button_url",
+  "name" : "primary_button_url",
+  "label" : "Primary button link",
+  "required" : false,
+  "locked" : false,
+  "supported_types" : [ "EXTERNAL", "CONTENT" ],
+  "type" : "url",
+  "display_width" : null,
+  "default" : {
+    "content_id" : null,
+    "href" : "#cta",
+    "type" : "EXTERNAL"
+  }
+}, {
+  "id" : "secondary_button_text",
+  "name" : "secondary_button_text",
+  "label" : "Secondary button text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Get in Touch"
+}, {
+  "id" : "secondary_button_url",
+  "name" : "secondary_button_url",
+  "label" : "Secondary button link",
+  "required" : false,
+  "locked" : false,
+  "supported_types" : [ "EXTERNAL", "CONTENT" ],
+  "type" : "url",
+  "display_width" : null,
+  "default" : {
+    "content_id" : null,
+    "href" : "#contact",
+    "type" : "EXTERNAL"
+  }
+}, {
+  "id" : "show_stats",
+  "name" : "show_stats",
+  "label" : "Show stats row",
+  "required" : false,
+  "locked" : false,
+  "display" : "checkbox",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : true
+}, {
+  "id" : "stats_aria_label",
+  "name" : "stats_aria_label",
+  "label" : "Stats row — accessible name",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Partner highlights"
+}, {
+  "id" : "stats",
+  "name" : "stats",
+  "label" : "Stats",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 0,
+    "max" : 6,
+    "sorting_label_field" : "stats.stat_label",
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "stats.icon_image",
+    "name" : "icon_image",
+    "label" : "Badge image",
+    "help_text" : "Partner or certification badge (e.g. Microsoft Solutions Partner). Shown above the caption.",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : ""
+    }
+  }, {
+    "id" : "stats.stat_label",
+    "name" : "stat_label",
+    "label" : "Caption",
+    "help_text" : "Short line of text centered below the badge.",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : ""
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "icon_image" : {
+      "src" : "",
+      "alt" : ""
+    },
+    "stat_label" : "Microsoft Solutions Partner for Data & AI (Azure)"
+  }, {
+    "icon_image" : {
+      "src" : "",
+      "alt" : ""
+    },
+    "stat_label" : "Microsoft Solutions Partner for Digital & App Innovation (Azure)"
+  }, {
+    "icon_image" : {
+      "src" : "",
+      "alt" : ""
+    },
+    "stat_label" : "Microsoft Solutions Partner for Infrastructure (Azure)"
+  } ]
+} ]

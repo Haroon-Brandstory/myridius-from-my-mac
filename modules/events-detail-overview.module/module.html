@@ -1,0 +1,129 @@
+{% set evt_fm = 'https://myridius.co/hubfs/Myridius%20Theme%20V1/event-detail-images/' %}
+{% set bg_src = module.background_image.src|default('')|trim %}
+{% if (not bg_src) or ('{{' in bg_src) %}
+  {% if module.background_filename %}
+    {% set bg_src = evt_fm ~ module.background_filename %}
+  {% endif %}
+{% endif %}
+
+<section class="evt-overview" data-evt-overview {% if module.section_id %}id="{{ module.section_id }}"{% endif %}>
+  {% if bg_src %}
+    <img class="evt-overview__bgImg" src="{{ bg_src }}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  {% endif %}
+  <div class="evt-overview__overlay" aria-hidden="true"></div>
+
+  <div class="evt-overview__wrap">
+    <div class="evt-overview__intro" data-sr>
+      <header class="evt-overview__head">
+        <div class="evt-overview__badge">
+          <span class="evt-overview__badgeLine" aria-hidden="true"></span>
+          <span class="evt-overview__badgeText">{{ module.badge_text }}</span>
+        </div>
+        {% if module.title %}
+          <h2 class="evt-overview__title">{{ module.title }}</h2>
+        {% endif %}
+      </header>
+
+      {% if module.description %}
+        <div class="evt-overview__desc">{{ module.description }}</div>
+      {% endif %}
+    </div>
+
+    <div class="evt-overview__panel" data-sr>
+      <div class="evt-overview__schedule">
+        {% for session in module.sessions %}
+          {% set session_label = session.session_label|default('')|striptags|trim %}
+          {% set session_time = session.session_time|default('')|striptags|trim %}
+          {% if session_label or session_time %}
+            <div class="evt-overview__block">
+              {% if session_label %}
+                <div class="evt-overview__blockLabel">{{ session_label }}</div>
+              {% endif %}
+              {% if session_time %}
+                <div class="evt-overview__blockValue">{{ session_time }}</div>
+              {% endif %}
+            </div>
+          {% endif %}
+        {% endfor %}
+
+        {% set loc_label = module.location_label|default('')|striptags|trim %}
+        {% set loc_value = module.location_value|default('')|striptags|trim %}
+        {% if loc_label or loc_value %}
+          <div class="evt-overview__block">
+            {% if loc_label %}
+              <div class="evt-overview__blockLabel">{{ loc_label }}</div>
+            {% endif %}
+            {% if loc_value %}
+              <div class="evt-overview__blockValue evt-overview__blockValue--link">{{ loc_value }}</div>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="evt-overview__people">
+        <div class="evt-overview__peopleHead">
+          <span class="evt-overview__peopleIcon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M16 19v-1a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="10" cy="8" r="3" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M20 19v-1a3 3 0 0 0-2-2.83M16 4.17a3 3 0 0 1 0 5.66" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="evt-overview__peopleLabel">{{ module.attending_label }}</span>
+        </div>
+
+        {% if module.attendees %}
+          <div class="evt-overview__attendeeGrid">
+            {% for person in module.attendees %}
+              {% set person_name = person.attendee_name|default('')|striptags|trim %}
+              {% set person_role = person.attendee_role|default('')|striptags|trim %}
+              {% set avatar_src = person.avatar.src|default('')|trim %}
+              {% if (not avatar_src) or ('{{' in avatar_src) %}
+                {% if person.avatar_filename %}
+                  {% set avatar_src = evt_fm ~ person.avatar_filename %}
+                {% endif %}
+              {% endif %}
+              {% if person_name or person_role or avatar_src %}
+                <div class="evt-overview__attendee">
+                  {% if avatar_src %}
+                    <img
+                      class="evt-overview__avatar"
+                      src="{{ avatar_src }}"
+                      alt="{{ person.avatar.alt|default(person_name) }}"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                  {% else %}
+                    <span class="evt-overview__avatar evt-overview__avatar--placeholder" aria-hidden="true"></span>
+                  {% endif %}
+                  <div class="evt-overview__attendeeText">
+                    {% if person_name %}
+                      <span class="evt-overview__attendeeName">{{ person_name }}</span>
+                    {% endif %}
+                    {% if person_role %}
+                      <span class="evt-overview__attendeeRole">{{ person_role }}</span>
+                    {% endif %}
+                  </div>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    {% set cta_text = module.cta_text|default('')|striptags|trim %}
+    {% set cta_href = module.cta_url.href|default('')|trim %}
+    {% if cta_text and cta_href and cta_href != '#' and '{{' not in cta_href %}
+      <a class="evt-overview__cta" href="{{ cta_href }}" data-sr>
+        <span class="evt-overview__ctaText">{{ cta_text }}</span>
+        <span class="evt-overview__ctaIcon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M5 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+    {% endif %}
+  </div>
+</section>

@@ -1,0 +1,187 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "partners"
+}, {
+  "id" : "badge",
+  "name" : "badge",
+  "label" : "Badge",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "PARTNERS"
+}, {
+  "id" : "title",
+  "name" : "title",
+  "label" : "Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "A partner ecosystem aligned\nto your results"
+}, {
+  "id" : "description",
+  "name" : "description",
+  "label" : "Description",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "The best financial services outcomes aren’t built on single platforms. Our ecosystem ensures every partner works toward your business results."
+}, {
+  "id" : "link_text",
+  "name" : "link_text",
+  "label" : "Link text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Partner Approach"
+}, {
+  "id" : "link_url",
+  "name" : "link_url",
+  "label" : "Link",
+  "required" : false,
+  "locked" : false,
+  "supported_types" : [ "EXTERNAL", "CONTENT" ],
+  "type" : "url",
+  "display_width" : null,
+  "default" : {
+    "content_id" : null,
+    "href" : "#",
+    "type" : "EXTERNAL"
+  }
+}, {
+  "id" : "partners",
+  "name" : "partners",
+  "label" : "Partners",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 24,
+    "sorting_label_field" : null,
+    "default" : 9
+  },
+  "children" : [ {
+    "id" : "partners.partner_name",
+    "name" : "partner_name",
+    "label" : "Name",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "AWS"
+  }, {
+    "id" : "partners.logo",
+    "name" : "logo",
+    "label" : "Logo",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : false,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : null,
+      "size_type" : "auto",
+      "loading" : "disabled"
+    }
+  }, {
+    "id" : "partners.logo_width",
+    "name" : "logo_width",
+    "label" : "Logo width (px)",
+    "help_text" : "Optional. Set a pixel width for this logo. Leave empty for natural width.",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : ""
+  }, {
+    "id" : "partners.logo_height",
+    "name" : "logo_height",
+    "label" : "Logo height (px)",
+    "help_text" : "Optional. Set a pixel height for this logo. Leave empty for natural height.",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : ""
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "partner_name" : "Prove",
+    "logo" : {
+      "src" : "https://www.logggos.club/_next/image?url=%2Flogos%2Fprove.png&w=1080&q=75",
+      "alt" : "Prove"
+    }
+  }, {
+    "partner_name" : "Alloy",
+    "logo" : {
+      "src" : "https://cdn.brandfetch.io/idZhW64Twu/theme/dark/logo.svg?c=1dxbfHSJFAPEGdCLU4o5B",
+      "alt" : "Alloy"
+    }
+  }, {
+    "partner_name" : "AWS",
+    "logo" : {
+      "src" : "https://cdn.brandfetch.io/idVoqFQ-78/theme/dark/logo.svg?c=1dxbfHSJFAPEGdCLU4o5B",
+      "alt" : "AWS"
+    }
+  }, {
+    "partner_name" : "Salesforce",
+    "logo" : {
+      "src" : "https://cdn.brandfetch.io/idVE84WdIN/theme/dark/logo.svg?c=1dxbfHSJFAPEGdCLU4o5B",
+      "alt" : "Salesforce"
+    }
+  }, {
+    "partner_name" : "Microsoft",
+    "logo" : {
+      "src" : "https://cdn.brandfetch.io/idchmboHEZ/theme/dark/logo.svg?c=1dxbfHSJFAPEGdCLU4o5B",
+      "alt" : "Microsoft"
+    }
+  }, {
+    "partner_name" : "Adobe",
+    "logo" : {
+      "src" : "https://cdn.brandfetch.io/id_KsyK7J9/theme/dark/logo.svg?c=1dxbfHSJFAPEGdCLU4o5B",
+      "alt" : "Adobe"
+    }
+  }, {
+    "partner_name" : "ServiceNow",
+    "logo" : {
+      "src" : "https://cdn.brandfetch.io/idgONjBNKe/theme/dark/logo.svg?c=1dxbfHSJFAPEGdCLU4o5B",
+      "alt" : "ServiceNow"
+    }
+  }, {
+    "partner_name" : "Snowflake",
+    "logo" : {
+      "src" : "https://cdn.brandfetch.io/idJz-fGD_q/theme/dark/logo.svg?c=1dxbfHSJFAPEGdCLU4o5B",
+      "alt" : "Snowflake"
+    }
+  }, {
+    "partner_name" : "Databricks",
+    "logo" : {
+      "src" : "https://cdn.brandfetch.io/idSUrLOWbH/theme/dark/logo.svg?c=1dxbfHSJFAPEGdCLU4o5B",
+      "alt" : "Databricks"
+    }
+  } ]
+} ]

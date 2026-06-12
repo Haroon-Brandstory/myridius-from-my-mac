@@ -1,0 +1,1487 @@
+/* EVOQ Runtime — cloned for Home + Evoq pages (new module) */
+
+.evoq-runtime {
+  --evoq-runtime-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --evoq-green: #52e081;
+  --evoq-bg: #071417;
+  --evoq-card: #0c2226;
+  --evoq-border: #194247;
+  --evoq-muted: #8ca1a3;
+  box-sizing: border-box;
+  font-family: var(--font-family, "Montserrat", system-ui, sans-serif);
+  background: var(--evoq-bg);
+  padding: 100px 24px;
+  padding-left: max(24px, env(safe-area-inset-left));
+  padding-right: max(24px, env(safe-area-inset-right));
+  overflow-x: clip;
+  overflow-y: visible;
+  position: relative;
+}
+
+@media only screen and (max-width: 767px) {
+  .evoq-runtime {
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+}
+
+@media (min-width: 768px) {
+  .evoq-runtime {
+    padding-left: max(40px, env(safe-area-inset-left));
+    padding-right: max(40px, env(safe-area-inset-right));
+  }
+}
+
+.evoq-runtime__inner {
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.evoq-runtime__header {
+  text-align: center;
+  margin-bottom: 5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 1.5rem);
+  width: 100%;
+}
+
+.evoq-runtime__eyebrowRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.evoq-runtime__eyebrowDash {
+  width: 16px;
+  height: 1.5px;
+  background: var(--evoq-green);
+}
+
+.evoq-runtime__eyebrow {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--evoq-green);
+}
+
+.evoq-runtime__heading {
+  margin: 0;
+  width: 100%;
+  max-width: 800px;
+  font-size: clamp(1.75rem, 1.1rem + 3.2vw, 3rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #fff;
+  text-wrap: balance;
+}
+
+.evoq-runtime__headingAccent {
+  color: var(--evoq-green);
+}
+
+.evoq-runtime__intro {
+  margin: 0;
+  width: 100%;
+  max-width: 900px;
+  font-size: clamp(0.9375rem, 0.85rem + 0.35vw, 1.125rem);
+  font-weight: 500;
+  color: var(--evoq-muted);
+  line-height: 1.625;
+  white-space: pre-line;
+  text-wrap: pretty;
+}
+
+.evoq-runtime__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  align-items: stretch;
+  width: 100%;
+}
+
+@media only screen and (max-width: 767px) {
+  .evoq-runtime__grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
+  }
+
+  .evoq-runtime__center {
+    order: 0;
+    width: 100%;
+    max-width: none;
+  }
+}
+
+@media (min-width: 1280px) {
+  .evoq-runtime__grid {
+    grid-template-columns: 320px minmax(0, 1fr) 320px;
+    gap: 1.25rem;
+    justify-content: center;
+  }
+}
+
+.evoq-runtime__col {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: clamp(1rem, 3vw, 1.5rem);
+  width: 100%;
+  max-width: 320px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-width: 1280px) {
+  .evoq-runtime__sideCard {
+    width: 320px;
+    height: 220px;
+    min-height: 220px;
+  }
+
+  .evoq-runtime__col {
+    justify-content: space-between;
+    gap: 0;
+    width: 320px;
+    max-width: 320px;
+  }
+
+  .evoq-runtime__col--left {
+    margin-left: 0;
+    margin-right: 0;
+    justify-self: end;
+  }
+
+  .evoq-runtime__col--right {
+    margin-left: 0;
+    margin-right: 0;
+    justify-self: start;
+  }
+
+  .evoq-runtime__center {
+    justify-self: stretch;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .evoq-runtime__inner {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .evoq-runtime__col {
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+/* Side cards */
+.evoq-runtime__sideCard--left {
+  margin-left: var(--evoq-card-offset, 0px);
+}
+
+.evoq-runtime__sideCard--right {
+  margin-right: var(--evoq-card-offset, 0px);
+}
+
+@media only screen and (max-width: 767px) {
+  .evoq-runtime__sideCard--left,
+  .evoq-runtime__sideCard--right {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+.evoq-runtime__sideCard {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  min-height: 220px;
+  box-sizing: border-box;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  background: var(--evoq-card);
+  border: 1px solid var(--evoq-border);
+  border-radius: 16px;
+  cursor: default;
+  transition: border-color 0.24s var(--evoq-runtime-ease);
+}
+
+@media only screen and (max-width: 767px) {
+  .evoq-runtime__sideCard {
+    max-width: 100%;
+    cursor: pointer;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .evoq-runtime__sideCard:hover {
+    border-color: rgba(82, 224, 129, 0.4);
+  }
+
+  .evoq-runtime__sideCard:hover .evoq-runtime__sidePane--default {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  .evoq-runtime__sideCard:hover .evoq-runtime__sidePane--hover {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+}
+
+.evoq-runtime__sideCard.is-expanded {
+  border-color: rgba(82, 224, 129, 0.4);
+}
+
+.evoq-runtime__sideCard.is-expanded .evoq-runtime__sidePane--default {
+  opacity: 0;
+  transform: translateY(-5px);
+}
+
+.evoq-runtime__sideCard.is-expanded .evoq-runtime__sidePane--hover {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.evoq-runtime__sidePattern {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.1;
+}
+
+.evoq-runtime__sideTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  position: relative;
+  z-index: 10;
+  margin-bottom: 16px;
+}
+
+.evoq-runtime__sideTag {
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--evoq-muted);
+  font-size: 12px;
+}
+
+.evoq-runtime__sideIconWrap {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(82, 224, 129, 0.2);
+  background: rgba(82, 224, 129, 0.1);
+}
+
+.evoq-runtime__sideIconImg {
+  display: block;
+  width: 12px;
+  height: 12px;
+  object-fit: contain;
+}
+
+.evoq-runtime__sideIconSvg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  color: var(--evoq-green);
+}
+
+.evoq-runtime__sideIconSvg svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+}
+
+.evoq-runtime__sideBody {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.evoq-runtime__sidePane {
+  transition: opacity 0.24s var(--evoq-runtime-ease), transform 0.24s var(--evoq-runtime-ease);
+}
+
+.evoq-runtime__sidePane--default {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.evoq-runtime__sidePane--hover {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  opacity: 0;
+  transform: translateY(5px);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.evoq-runtime__sideTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #fff;
+}
+
+.evoq-runtime__sideSub {
+  margin: 0;
+  font-size: clamp(0.8125rem, 0.78rem + 0.2vw, 0.875rem);
+  line-height: 1.625;
+  color: var(--evoq-muted);
+}
+
+.evoq-runtime__sideHoverEyebrow {
+  font-weight: 500;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--evoq-green);
+}
+
+.evoq-runtime__sideBullets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.evoq-runtime__sideBullets li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.evoq-runtime__bulletDot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--evoq-green);
+  flex-shrink: 0;
+}
+
+.evoq-runtime__sideFoot {
+  margin-top: auto;
+  margin-bottom: -10px;
+  padding-top: 2px;
+  border-top: 1px solid var(--evoq-border);
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.evoq-runtime__sideCode {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  color: rgba(82, 224, 129, 0.3);
+}
+
+@media (min-width: 1280px) {
+  .evoq-runtime:not(.evoq-runtime--inview) .evoq-runtime__sideCard--left {
+    opacity: 0;
+    transform: translate3d(-20px, 0, 0);
+  }
+
+  .evoq-runtime:not(.evoq-runtime--inview) .evoq-runtime__sideCard--right {
+    opacity: 0;
+    transform: translate3d(20px, 0, 0);
+  }
+
+  .evoq-runtime--inview .evoq-runtime__sideCard--left {
+    animation: evoqRuntimeSlideInLeft 600ms var(--evoq-runtime-ease) both;
+  }
+
+  .evoq-runtime--inview .evoq-runtime__sideCard--right {
+    animation: evoqRuntimeSlideInRight 600ms var(--evoq-runtime-ease) both;
+  }
+
+  .evoq-runtime--inview .evoq-runtime__sideCard--left.evoq-runtime__sideCard--in-0 {
+    animation-delay: 300ms;
+  }
+
+  .evoq-runtime--inview .evoq-runtime__sideCard--left.evoq-runtime__sideCard--in-1 {
+    animation-delay: 450ms;
+  }
+
+  .evoq-runtime--inview .evoq-runtime__sideCard--right.evoq-runtime__sideCard--in-0 {
+    animation-delay: 300ms;
+  }
+
+  .evoq-runtime--inview .evoq-runtime__sideCard--right.evoq-runtime__sideCard--in-1 {
+    animation-delay: 450ms;
+  }
+}
+
+.evoq-runtime__sideCard--entered {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes evoqRuntimeSlideInLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-20px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes evoqRuntimeSlideInRight {
+  from {
+    opacity: 0;
+    transform: translate3d(20px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Center — matches Figma Make DOM */
+.evoq-runtime__center {
+  position: relative;
+  z-index: 10;
+  border-radius: 24px;
+  background: var(--evoq-card);
+  border: 1px solid rgba(82, 224, 129, 0.3);
+  padding: 16px;
+  min-height: 580px;
+  width: 100%;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+  box-shadow: 0 0 60px rgba(82, 224, 129, 0.1);
+}
+
+@media (min-width: 768px) {
+  .evoq-runtime__center {
+    min-height: 540px;
+    flex-direction: row;
+    justify-content: center;
+  }
+}
+
+.evoq-runtime__circleArea {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .evoq-runtime__circleArea {
+    height: 400px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .evoq-runtime__circleArea {
+    height: auto;
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.evoq-runtime__centerGlow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(82, 224, 129, 0.12), transparent 58%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.evoq-runtime__ringSvg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 10;
+  width: 280px;
+  height: 280px;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .evoq-runtime__ringSvg {
+    width: 420px;
+    height: 420px;
+  }
+}
+
+.evoq-runtime__ringOuter {
+  fill: none;
+  stroke: #52e081;
+  stroke-width: 1.4;
+  stroke-dasharray: 6 10;
+  opacity: 0.45;
+  transform-origin: 50% 50%;
+  transform-box: fill-box;
+}
+
+.evoq-runtime--inview .evoq-runtime__ringOuter {
+  animation: evoqRuntimeRingSpin 38s linear infinite;
+  /* Promote to its own layer so the continuous rotation stays smooth and does
+     not trigger repaints of the surrounding card on Safari / iOS. */
+  will-change: transform;
+}
+
+@keyframes evoqRuntimeRingSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.evoq-runtime__ringInner {
+  fill: none;
+  stroke: #52e081;
+  stroke-width: 6;
+  opacity: 0.14;
+}
+
+/* pathLength="1" makes the draw resolution-independent and identical across
+   Chrome / Safari / Firefox. Matches Figma Make: pathLength [0, 1, 1] —
+   draw across the first half, hold across the second half. Opacity is constant
+   (0.38) exactly like the Figma reference. */
+.evoq-runtime__ringLine {
+  stroke: #52e081;
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0.38;
+}
+
+.evoq-runtime--inview .evoq-runtime__ringLine {
+  animation: evoqRuntimeLineDraw 2.6s ease-in-out infinite;
+}
+
+.evoq-runtime--inview .evoq-runtime__ringLine--0 {
+  animation-delay: 0ms;
+}
+
+.evoq-runtime--inview .evoq-runtime__ringLine--1 {
+  animation-delay: 250ms;
+}
+
+.evoq-runtime--inview .evoq-runtime__ringLine--2 {
+  animation-delay: 500ms;
+}
+
+.evoq-runtime--inview .evoq-runtime__ringLine--3 {
+  animation-delay: 750ms;
+}
+
+.evoq-runtime--inview .evoq-runtime__ringLine--4 {
+  animation-delay: 1000ms;
+}
+
+@keyframes evoqRuntimeLineDraw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  50%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Desktop overlay pill positions must match Figma Make */
+@media (min-width: 1280px) {
+  .evoq-runtime__element--0 { left: 50%; top: 10%; transform: translate(-50%, 18px) scale(0.94); }
+  .evoq-runtime--inview .evoq-runtime__element--0 { transform: translate(-50%, 0) scale(1); }
+  .evoq-runtime__element--1 { right: 4%; top: 35%; left: auto; }
+  .evoq-runtime__element--2 { right: 8%; top: 68%; left: auto; }
+  .evoq-runtime__element--3 { left: 8%; top: 68%; right: auto; }
+  .evoq-runtime__element--4 { left: 4%; top: 35%; right: auto; }
+}
+
+/* Hub — z-40 above ring */
+.evoq-runtime__centerCircle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 40;
+  width: 170px;
+  height: 170px;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  border: 1px solid rgba(82, 224, 129, 0.35);
+  background: rgba(7, 20, 23, 0.95);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  padding: 8px;
+  box-sizing: border-box;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.evoq-runtime--inview .evoq-runtime__centerCircle {
+  animation: evoqRuntimeHubPulse 3.5s ease-in-out infinite;
+}
+
+@keyframes evoqRuntimeHubPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(82, 224, 129, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 0 18px rgba(82, 224, 129, 0);
+  }
+}
+
+.evoq-runtime__centerCircleInner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.evoq-runtime__centerCircleTitle {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.evoq-runtime__centerCircleBody {
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 1.625;
+  color: var(--evoq-muted);
+  max-width: 140px;
+}
+
+/* Five runtime pills — positioned relative to center card (Figma: right/top %) */
+.evoq-runtime__elements {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.evoq-runtime__elements--desktop {
+  display: none;
+}
+
+.evoq-runtime__ringIcons {
+  display: block;
+}
+
+.evoq-runtime__ringIcon {
+  position: absolute;
+  z-index: 30;
+  display: flex;
+  height: 36px;
+  width: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--evoq-green);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transform: translate3d(-50%, -50%, 0);
+  pointer-events: none;
+}
+
+.evoq-runtime__ringIcon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.evoq-runtime__mobileGrid {
+  width: 100%;
+  margin-top: 32px;
+  padding: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  z-index: 20;
+}
+
+.evoq-runtime__mobileCard {
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 12px;
+  transition: border-color 0.24s var(--evoq-runtime-ease), background-color 0.24s var(--evoq-runtime-ease);
+}
+
+.evoq-runtime__mobileCard--wide {
+  grid-column: 1 / -1;
+}
+
+.evoq-runtime__mobileCard.is-active {
+  border-color: rgba(82, 224, 129, 0.6);
+  background: rgba(82, 224, 129, 0.1);
+}
+
+.evoq-runtime__mobileRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.evoq-runtime__mobileIcon {
+  display: flex;
+  height: 24px;
+  width: 24px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1px solid rgba(82, 224, 129, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--evoq-green);
+}
+
+.evoq-runtime__mobileLabel {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.evoq-runtime__mobileDetailWrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    grid-template-rows 0.28s var(--evoq-runtime-ease),
+    opacity 0.28s var(--evoq-runtime-ease);
+}
+
+.evoq-runtime__mobileDetailWrap > .evoq-runtime__mobileDetail {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.evoq-runtime__mobileCard.is-active .evoq-runtime__mobileDetailWrap {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.evoq-runtime__mobileDetail {
+  margin: 8px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 11px;
+  line-height: 1.625;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+@media (min-width: 1280px) {
+  .evoq-runtime__elements--desktop {
+    display: block;
+  }
+
+  .evoq-runtime__ringIcons {
+    display: none;
+  }
+
+  .evoq-runtime__mobileGrid {
+    display: none !important;
+  }
+
+  .evoq-runtime__col--left,
+  .evoq-runtime__col--right {
+    display: flex;
+  }
+}
+
+.evoq-runtime__element {
+  position: absolute;
+  width: 185px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.075);
+  padding: 12px;
+  box-sizing: border-box;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  overflow: hidden;
+  transform-origin: top center;
+  cursor: default;
+  transition:
+    opacity 0.55s var(--evoq-runtime-ease),
+    transform 0.55s var(--evoq-runtime-ease),
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(18px) scale(0.94);
+}
+
+.evoq-runtime--inview .evoq-runtime__element {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Force exact Figma final alignment on desktop:
+   allow enter animation, but remove lingering transform after it finishes. */
+@media (min-width: 1280px) {
+  .evoq-runtime--inview .evoq-runtime__element {
+    transform: none;
+  }
+
+  .evoq-runtime--inview .evoq-runtime__element--0 {
+    transform: translateX(-50%);
+  }
+}
+
+.evoq-runtime--inview .evoq-runtime__element--0 { transition-delay: 0.35s; }
+.evoq-runtime--inview .evoq-runtime__element--1 { transition-delay: 0.45s; }
+.evoq-runtime--inview .evoq-runtime__element--2 { transition-delay: 0.55s; }
+.evoq-runtime--inview .evoq-runtime__element--3 { transition-delay: 0.65s; }
+.evoq-runtime--inview .evoq-runtime__element--4 { transition-delay: 0.75s; }
+
+.evoq-runtime__element.is-active {
+  border-color: rgba(82, 224, 129, 0.6);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.evoq-runtime__elementRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.evoq-runtime__elementIcon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(82, 224, 129, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--evoq-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.evoq-runtime__elementIcon svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+.evoq-runtime__elementLabel {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.375;
+  color: #fff;
+  text-align: left;
+}
+
+.evoq-runtime__elementDetailWrap {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    max-height 0.25s var(--evoq-runtime-ease),
+    opacity 0.25s var(--evoq-runtime-ease);
+}
+
+.evoq-runtime__element.is-active .evoq-runtime__elementDetailWrap {
+  max-height: 120px;
+  opacity: 1;
+}
+
+.evoq-runtime__elementDetail {
+  margin: 8px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 11px;
+  line-height: 1.625;
+  color: rgba(255, 255, 255, 0.65);
+  text-align: left;
+}
+
+/* NOTE: Desktop pill placement is defined below in the 1024px+ media query
+   to match Figma Make's percent-based positions. */
+
+@media (max-width: 767px) {
+  .evoq-runtime__center {
+    min-height: auto;
+    padding: 16px;
+  }
+
+  .evoq-runtime__ringSvg {
+    display: block;
+  }
+
+  .evoq-runtime__centerCircle {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    margin: 0 auto;
+    pointer-events: auto;
+  }
+
+  .evoq-runtime__elements--desktop {
+    display: none;
+  }
+}
+
+.evoq-runtime__orbitArc {
+  fill: none;
+  stroke: #52e081;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  filter: drop-shadow(0 0 3px rgba(82, 224, 129, 0.95)) drop-shadow(0 0 10px rgba(82, 224, 129, 0.45));
+}
+
+.evoq-runtime--inview .evoq-runtime__orbitArc {
+  will-change: stroke-dashoffset, opacity;
+}
+
+.evoq-runtime__centerHead {
+  position: absolute;
+  top: clamp(0.875rem, 2.5vw, 2rem);
+  left: 50%;
+  z-index: 30;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.5rem, 1.5vw, 0.75rem);
+  width: min(100%, calc(100% - 2rem));
+  max-width: 20rem;
+  padding: 0 0.5rem;
+  box-sizing: border-box;
+}
+
+.evoq-runtime__logoPulse {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  border: 1px solid rgba(82, 224, 129, 0.3);
+  background: rgba(7, 20, 23, 0.95);
+  backdrop-filter: blur(12px);
+}
+
+.evoq-runtime--inview .evoq-runtime__logoPulse {
+  animation: evoqRuntimeLogoRing 3s ease-in-out infinite;
+}
+
+@keyframes evoqRuntimeLogoRing {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(82, 224, 129, 0.22);
+  }
+  38% {
+    box-shadow: 0 0 0 14px rgba(82, 224, 129, 0);
+  }
+  39%,
+  99% {
+    box-shadow: 0 0 0 0 rgba(82, 224, 129, 0);
+  }
+}
+
+.evoq-runtime__logoImg {
+  max-width: 36px;
+  max-height: 36px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.evoq-runtime__logoMark {
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--evoq-green);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.evoq-runtime__centerTitle {
+  font-size: clamp(0.8125rem, 0.75rem + 0.4vw, 1rem);
+  font-weight: 500;
+  color: #fff;
+  text-align: center;
+  line-height: 1.35;
+  white-space: normal;
+  max-width: 100%;
+}
+
+/* Pills */
+.evoq-runtime__pill {
+  position: absolute;
+  z-index: 30;
+  width: min(150px, 46vw);
+  box-sizing: border-box;
+  border-radius: 12px;
+  border: 1px solid rgba(82, 224, 129, 0.25);
+  background: var(--evoq-bg);
+  padding: 8px 12px;
+  cursor: default;
+  opacity: 0;
+  transition:
+    opacity 0.55s var(--evoq-runtime-ease),
+    transform 0.55s var(--evoq-runtime-ease),
+    box-shadow 0.24s var(--evoq-runtime-ease);
+}
+
+.evoq-runtime__pill:focus {
+  outline: 1px solid rgba(82, 224, 129, 0.5);
+  outline-offset: 0;
+}
+
+.evoq-runtime__pill--0 {
+  left: 50%;
+  top: 38%;
+  transform: translate(-50%, 18px) scale(0.94);
+  max-width: min(200px, calc(100% - 1.5rem));
+}
+
+.evoq-runtime__pill--1 {
+  right: 12%;
+  bottom: 16%;
+  left: auto;
+  top: auto;
+  transform: translateY(18px) scale(0.94);
+  max-width: calc(50% - 0.35rem);
+}
+
+.evoq-runtime__pill--2 {
+  left: 12%;
+  bottom: 12%;
+  top: auto;
+  transform: translateY(18px) scale(0.94);
+  max-width: calc(50% - 0.35rem);
+}
+
+.evoq-runtime__pillRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.evoq-runtime__pillLabel {
+  margin: 0;
+  text-align: left;
+  font-size: clamp(0.625rem, 0.55rem + 0.35vw, 0.75rem);
+  font-weight: 500;
+  line-height: 1.35;
+  color: #fff;
+  min-width: 0;
+  flex: 1;
+}
+
+.evoq-runtime__microWrap {
+  flex-shrink: 0;
+  transform: scale(0.65);
+  transform-origin: center right;
+}
+
+.evoq-runtime__pillExpand {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.24s var(--evoq-runtime-ease), opacity 0.24s var(--evoq-runtime-ease);
+  opacity: 0;
+}
+
+.evoq-runtime__pillExpandInner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.evoq-runtime__pill:hover .evoq-runtime__pillExpand,
+.evoq-runtime__pill:focus-within .evoq-runtime__pillExpand {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.evoq-runtime__pillDetail {
+  margin: 12px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--evoq-border);
+  text-align: left;
+  font-size: 11px;
+  line-height: 1.625;
+  color: var(--evoq-muted);
+}
+
+.evoq-runtime--inview .evoq-runtime__pill {
+  opacity: 1;
+}
+
+.evoq-runtime--inview .evoq-runtime__pill--0 {
+  transform: translate(-50%, 0) scale(1);
+  transition-delay: 0.35s;
+}
+
+.evoq-runtime--inview .evoq-runtime__pill--1 {
+  transform: translateY(0) scale(1);
+  transition-delay: 0.47s;
+}
+
+.evoq-runtime--inview .evoq-runtime__pill--2 {
+  transform: translateY(0) scale(1);
+  transition-delay: 0.59s;
+}
+
+.evoq-runtime--inview .evoq-runtime__pill--in-3 {
+  transform: translateY(0) scale(1);
+  transition-delay: 0.71s;
+}
+.evoq-runtime--inview .evoq-runtime__pill--in-4 {
+  transform: translateY(0) scale(1);
+  transition-delay: 0.83s;
+}
+.evoq-runtime--inview .evoq-runtime__pill--in-5 {
+  transform: translateY(0) scale(1);
+  transition-delay: 0.95s;
+}
+
+.evoq-runtime--inview .evoq-runtime__decDot {
+  transform-origin: center;
+  animation: evoqRuntimeDecDot 1.5s ease-in-out infinite;
+}
+
+.evoq-runtime__decDot:nth-child(1) {
+  animation-delay: 0s;
+}
+.evoq-runtime__decDot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.evoq-runtime__decDot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+.evoq-runtime__decDot:nth-child(4) {
+  animation-delay: 0.6s;
+}
+
+@keyframes evoqRuntimeDecDot {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.evoq-runtime--inview .evoq-runtime__wfRect {
+  animation: evoqRuntimeWfDash 2s linear infinite;
+}
+
+@keyframes evoqRuntimeWfDash {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+
+.evoq-runtime--inview .evoq-runtime__waveShift {
+  animation: evoqRuntimeWaveX 10s linear infinite;
+}
+
+@keyframes evoqRuntimeWaveX {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-20px);
+  }
+}
+
+/* Tablet + mobile: stacked layout (no side columns) */
+@media only screen and (max-width: 1279px) {
+  /* Side cards stay visible at every breakpoint, stacked in DOM order
+     (left cards → center → right cards) to match the Figma Make layout. */
+  .evoq-runtime__col--left,
+  .evoq-runtime__col--right {
+    display: flex;
+  }
+
+  .evoq-runtime__grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
+  }
+
+  .evoq-runtime__center {
+    order: 0;
+    width: 100%;
+    max-width: none;
+    min-height: auto;
+    padding: 16px;
+    /* Tablet + mobile use the mobile stack (circle on top, grid below) instead
+       of the desktop flex-row. Without this, the min-width:768 row layout leaks
+       into tablet and puts the circle and grid side-by-side. */
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .evoq-runtime__circleArea {
+    height: 320px;
+  }
+
+  .evoq-runtime__centerCircle {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    margin: 0 auto;
+    pointer-events: auto;
+  }
+
+  .evoq-runtime__elements--desktop {
+    display: none;
+  }
+
+  .evoq-runtime__ringIcons {
+    display: block;
+  }
+
+  .evoq-runtime__mobileGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+    margin-top: 32px;
+    padding: 8px;
+  }
+
+  .evoq-runtime:not(.evoq-runtime--inview) .evoq-runtime__sideCard--left,
+  .evoq-runtime:not(.evoq-runtime--inview) .evoq-runtime__sideCard--right {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Lighter motion on touch devices (iOS Safari) */
+  .evoq-runtime--inview .evoq-runtime__ringOuter {
+    animation-duration: 52s;
+  }
+
+  .evoq-runtime--inview .evoq-runtime__ringLine {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 0.38;
+  }
+
+  .evoq-runtime--inview .evoq-runtime__centerCircle {
+    animation: evoqRuntimeHubPulse 3.5s ease-in-out infinite;
+  }
+}
+
+/* Tablet / small-desktop (768–1279): iPad portrait + landscape and narrow
+   laptops. The 3-column desktop layout is built for ~1280px+ and congests
+   below that, so this range uses the comfortable centered stack instead. */
+@media only screen and (min-width: 768px) and (max-width: 1279px) {
+  .evoq-runtime {
+    padding-top: clamp(3.5rem, 5vw, 5rem);
+    padding-bottom: clamp(3.5rem, 5vw, 5rem);
+  }
+
+  .evoq-runtime__header {
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  /* Tablet: each column shows its 2 cards side-by-side in one row (left row
+     above the center, right row below). */
+  .evoq-runtime__col--left,
+  .evoq-runtime__col--right {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    width: 100%;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+    gap: clamp(0.875rem, 2vw, 1.25rem);
+  }
+
+  /* Neutralise the desktop stagger offset so the row aligns cleanly. */
+  .evoq-runtime__sideCard--left,
+  .evoq-runtime__sideCard--right {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .evoq-runtime__sideCard {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+    height: auto;
+    min-height: 200px;
+  }
+
+  .evoq-runtime__center {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: clamp(16px, 3vw, 28px);
+  }
+
+  /* Tall enough that the ring icons (radius = ringSize/2 = 210px) never clip
+     against the top/bottom of the circle area. */
+  .evoq-runtime__circleArea {
+    height: clamp(440px, 56vw, 480px);
+  }
+
+  .evoq-runtime__mobileGrid {
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+    gap: 16px;
+  }
+
+  .evoq-runtime__mobileCard {
+    padding: 14px;
+  }
+
+  /* Match the mobile layout: keep the 3rd card in its column and let the last
+     ("--wide") card span the full row instead. */
+  .evoq-runtime__mobileCard:nth-child(3) {
+    grid-column: auto;
+  }
+
+  .evoq-runtime__mobileCard--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .evoq-runtime__mobileCard:nth-child(3) {
+    grid-column: auto;
+  }
+
+  .evoq-runtime__mobileCard--wide {
+    grid-column: 1 / -1;
+  }
+
+  .evoq-runtime__pill--0 {
+    top: 41%;
+  }
+
+  .evoq-runtime__pill--1 {
+    right: 3%;
+    bottom: 10%;
+  }
+
+  .evoq-runtime__pill--2 {
+    left: 3%;
+    bottom: 8%;
+  }
+
+  .evoq-runtime__orbitSvg {
+    top: 72%;
+    width: min(240px, 78vw);
+    height: min(240px, 78vw);
+  }
+
+  .evoq-runtime__center {
+    min-height: clamp(320px, 88vw, 400px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .evoq-runtime__sideCard,
+  .evoq-runtime__sideCard--entered,
+  .evoq-runtime__element,
+  .evoq-runtime__ringSpin,
+  .evoq-runtime__ringLine,
+  .evoq-runtime__centerCircle,
+  .evoq-runtime__wheelScale,
+  .evoq-runtime__ringOuter {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(var(--wheel-scale, 1));
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .evoq-runtime--inview .evoq-runtime__ringLine {
+    stroke-dashoffset: 0;
+    opacity: 0.38;
+  }
+
+  .evoq-runtime--inview .evoq-runtime__element--0 {
+    transform: translate(-50%, 0) scale(1);
+  }
+
+  .evoq-runtime__ringLine {
+    stroke-dashoffset: 0;
+  }
+
+  .evoq-runtime:not(.evoq-runtime--inview) .evoq-runtime__sideCard--left,
+  .evoq-runtime:not(.evoq-runtime--inview) .evoq-runtime__sideCard--right {
+    opacity: 1;
+    transform: none;
+  }
+
+  .evoq-runtime__sidePane,
+  .evoq-runtime__elementDetailWrap {
+    transition: none !important;
+  }
+}
+

@@ -1,0 +1,10 @@
+{
+  "global" : true,
+  "content_types" : [ "BLOG_POST" ],
+  "smart_type" : "NOT_SMART",
+  "categories" : [ "BODY_CONTENT" ],
+  "host_template_types" : [ "BLOG_POST" ],
+  "module_id" : 213599738742,
+  "label" : "Blog - Social Sharing (fixed)",
+  "is_available_for_new_content" : false
+}

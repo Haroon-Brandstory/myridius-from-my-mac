@@ -1,0 +1,175 @@
+<section class="applied-ins-detail-content">
+
+  {# ── Band 1: In Brief ── #}
+  <div class="applied-ins-detail-content__brief">
+    <div class="applied-ins-detail-content__container">
+      <h2 class="applied-ins-detail-content__briefHeading">{{ module.brief_heading }}</h2>
+      <div class="applied-ins-detail-content__briefBlocks">
+        <div class="applied-ins-detail-content__briefBlock">
+          <h3 class="applied-ins-detail-content__briefLabel">{{ module.brief_context_label }}</h3>
+          <div class="applied-ins-detail-content__briefText">{{ module.brief_context }}</div>
+        </div>
+        <div class="applied-ins-detail-content__briefBlock">
+          <h3 class="applied-ins-detail-content__briefLabel">{{ module.brief_core_label }}</h3>
+          <div class="applied-ins-detail-content__briefText">{{ module.brief_core_idea }}</div>
+        </div>
+        <div class="applied-ins-detail-content__briefBlock">
+          <h3 class="applied-ins-detail-content__briefLabel">{{ module.brief_takeaway_label }}</h3>
+          <div class="applied-ins-detail-content__briefText">{{ module.brief_takeaway }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {# ── Band 2: Accordion Sections ── #}
+  <div class="applied-ins-detail-content__sections">
+    <div class="applied-ins-detail-content__container">
+      {% for section in module.detail_sections %}
+        <article class="applied-ins-detail-content__accordion" data-applied-ins-accordion>
+          <button class="applied-ins-detail-content__trigger" type="button" data-applied-ins-toggle aria-expanded="false">
+            <div class="applied-ins-detail-content__triggerText">
+              <span class="applied-ins-detail-content__sectionTitle">{{ section.section_heading }}</span>
+              <span class="applied-ins-detail-content__sectionDesc">{{ section.section_desc }}</span>
+            </div>
+            <span class="applied-ins-detail-content__chevron" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="applied-ins-detail-content__panel" hidden data-applied-ins-panel>
+            <div class="applied-ins-detail-content__panelInner">
+              {% if section.content_blocks|length %}
+                {% for block in section.content_blocks %}
+                  {% if block.block_type == "heading" and block.block_heading_text %}
+                    <h4 class="applied-ins-detail-content__blockHeading">{{ block.block_heading_text }}</h4>
+                  {% elif block.block_type == "paragraph" and block.block_paragraph_text %}
+                    <p class="applied-ins-detail-content__blockParagraph">{{ block.block_paragraph_text }}</p>
+                  {% elif block.block_type == "list" and block.list_items|length %}
+                    <ul class="applied-ins-detail-content__blockList">
+                      {% for item in block.list_items %}
+                        {% if item.list_item_text %}
+                          <li>{{ item.list_item_text }}</li>
+                        {% endif %}
+                      {% endfor %}
+                    </ul>
+                  {% elif block.block_type == "table" and block.table_columns|length %}
+                    <div class="applied-ins-detail-content__tableWrap">
+                      <div class="applied-ins-detail-content__tableCard">
+                        <table class="applied-ins-detail-content__table">
+                          <thead>
+                            <tr>
+                              {% for th in block.table_columns %}
+                                {% if th.table_col_title %}
+                                  <th>{{ th.table_col_title }}</th>
+                                {% endif %}
+                              {% endfor %}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {% for row in block.table_rows %}
+                              {% if row.table_row_text %}
+                                <tr>
+                                  {% for cell in row.table_row_text|split("|") %}
+                                    <td>{{ cell|trim }}</td>
+                                  {% endfor %}
+                                </tr>
+                              {% endif %}
+                            {% endfor %}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  {% elif block.block_type == "impact_cards" and block.impact_items|length %}
+                    <div class="applied-ins-detail-content__impact">
+                      {% if block.impact_title %}
+                        <h4 class="applied-ins-detail-content__blockHeading">{{ block.impact_title }}</h4>
+                      {% endif %}
+                      <div class="applied-ins-detail-content__impactGrid applied-ins-detail-content__impactGrid--{{ block.impact_items|length }}">
+                        {% for impact in block.impact_items %}
+                          <div class="applied-ins-detail-content__impactItem">
+                            {% if impact.impact_metric %}<div class="applied-ins-detail-content__impactMetric">{{ impact.impact_metric }}</div>{% endif %}
+                            {% if impact.impact_label_text %}<div class="applied-ins-detail-content__impactLabel">{{ impact.impact_label_text }}</div>{% endif %}
+                            {% if impact.impact_desc_text %}<p class="applied-ins-detail-content__impactDesc">{{ impact.impact_desc_text }}</p>{% endif %}
+                          </div>
+                        {% endfor %}
+                      </div>
+                    </div>
+                  {% elif block.block_type == "code_box" and block.code_line_items|length %}
+                    <div class="applied-ins-detail-content__codeWrap">
+                      <div class="applied-ins-detail-content__codeCard">
+                        <pre>{% for line in block.code_line_items %}{{ line.code_line_text }}{% if not loop.last %}{{ "\n" }}{% endif %}{% endfor %}</pre>
+                      </div>
+                      {% if block.code_caption %}
+                        <p class="applied-ins-detail-content__codeCaption">{{ block.code_caption }}</p>
+                      {% endif %}
+                    </div>
+                  {% elif block.block_type == "three_column" %}
+                    {% if block.columns|length %}
+                      {% set cols_count = block.columns|length %}
+                      {% if cols_count == 1 %}
+                        {% set col_class = "applied-ins-detail-content__columns--1" %}
+                      {% elif cols_count == 2 %}
+                        {% set col_class = "applied-ins-detail-content__columns--2" %}
+                      {% else %}
+                        {% set col_class = "applied-ins-detail-content__columns--3" %}
+                      {% endif %}
+                      <div class="applied-ins-detail-content__columns {{ col_class }}">
+                        {% for col in block.columns %}
+                          <div class="applied-ins-detail-content__colItem">
+                            {% if col.col_title %}<h4 class="applied-ins-detail-content__colTitle">{{ col.col_title }}</h4>{% endif %}
+                            {% if col.col_desc %}<p class="applied-ins-detail-content__colDesc">{{ col.col_desc }}</p>{% endif %}
+                            {% if col.col_bullets_text %}
+                              <div class="applied-ins-detail-content__colBullets">
+                                {% for line in col.col_bullets_text|split(";") %}
+                                  {% if line|trim %}
+                                    <div class="applied-ins-detail-content__colBullet"><span></span><p>{{ line|trim }}</p></div>
+                                  {% endif %}
+                                {% endfor %}
+                              </div>
+                            {% endif %}
+                          </div>
+                        {% endfor %}
+                      </div>
+                    {% else %}
+                      {{ block.block_richtext }}
+                    {% endif %}
+                  {% elif block.block_type == "diagram" %}
+                    <div class="applied-ins-detail-content__diagramWrap">
+                      <div class="applied-ins-detail-content__diagramCard">
+                        {% if block.diagram_bulk_text %}
+                          <pre>{{ block.diagram_bulk_text }}</pre>
+                        {% elif block.diagram_image.src %}
+                          <img src="{{ block.diagram_image.src }}" alt="{{ block.diagram_image.alt|default(block.diagram_variant) }}" loading="lazy">
+                        {% else %}
+                          <p class="applied-ins-detail-content__diagramPlaceholder">Set a diagram image for variant: {{ block.diagram_variant }}</p>
+                        {% endif %}
+                      </div>
+                      {% if block.diagram_caption %}
+                        <p class="applied-ins-detail-content__codeCaption">{{ block.diagram_caption }}</p>
+                      {% elif block.diagram_notes %}
+                        <p class="applied-ins-detail-content__codeCaption">{{ block.diagram_notes|striptags }}</p>
+                      {% endif %}
+                    </div>
+                  {% elif block.block_type == "image" and block.content_image.src %}
+                    <div class="applied-ins-detail-content__imageWrap">
+                      <div class="applied-ins-detail-content__imageCard">
+                        <img src="{{ block.content_image.src }}" alt="{{ block.content_image.alt|default('') }}" loading="lazy">
+                      </div>
+                      {% if block.image_caption %}
+                        <p class="applied-ins-detail-content__codeCaption">{{ block.image_caption }}</p>
+                      {% endif %}
+                    </div>
+                  {% else %}
+                    {{ block.block_richtext }}
+                  {% endif %}
+                {% endfor %}
+              {% else %}
+                {{ section.section_content }}
+              {% endif %}
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+
+</section>

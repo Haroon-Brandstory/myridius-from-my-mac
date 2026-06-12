@@ -1,0 +1,169 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "careers-open-roles"
+}, {
+  "id" : "badge_text",
+  "name" : "badge_text",
+  "label" : "Section title",
+  "help_text" : "Rich text — use spans to style words (e.g. color).",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "<p>Open roles</p>"
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Heading",
+  "help_text" : "Rich text for the full headline. Use spans to set highlight colors (e.g. green accent text).",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "<p>If you want to work on the systems that will define how enterprises run, <span style=\"color: #52e081;\">this is where you do it.</span></p>"
+}, {
+  "id" : "description",
+  "name" : "description",
+  "label" : "Description",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "<p>Explore a few example roles below, or browse the full list. The highest-fit talent for this page is not looking for routine delivery — they are looking for the next serious build.</p>"
+}, {
+  "id" : "primary_cta_text",
+  "name" : "primary_cta_text",
+  "label" : "Primary CTA Text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Browse all open roles"
+}, {
+  "id" : "primary_cta_url",
+  "name" : "primary_cta_url",
+  "label" : "Primary CTA URL",
+  "required" : false,
+  "locked" : false,
+  "supported_types" : [ "EXTERNAL", "CONTENT" ],
+  "type" : "url",
+  "display_width" : null,
+  "default" : {
+    "href" : "#",
+    "type" : "EXTERNAL",
+    "content_id" : null
+  }
+}, {
+  "id" : "secondary_cta_text",
+  "name" : "secondary_cta_text",
+  "label" : "Secondary CTA Text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Talk to recruiting"
+}, {
+  "id" : "secondary_cta_url",
+  "name" : "secondary_cta_url",
+  "label" : "Secondary CTA URL",
+  "required" : false,
+  "locked" : false,
+  "supported_types" : [ "EXTERNAL", "CONTENT" ],
+  "type" : "url",
+  "display_width" : null,
+  "default" : {
+    "href" : "#",
+    "type" : "EXTERNAL",
+    "content_id" : null
+  }
+}, {
+  "id" : "roles",
+  "name" : "roles",
+  "label" : "Job Openings",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 12,
+    "sorting_label_field" : "roles.title",
+    "default" : 4
+  },
+  "children" : [ {
+    "id" : "roles.title",
+    "name" : "title",
+    "label" : "Job Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Role title"
+  }, {
+    "id" : "roles.meta",
+    "name" : "meta",
+    "label" : "Location / Type",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "India / Hybrid"
+  }, {
+    "id" : "roles.url",
+    "name" : "url",
+    "label" : "Job URL",
+    "help_text" : "Link for this role (entire card is clickable).",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT" ],
+    "type" : "url",
+    "display_width" : null,
+    "default" : {
+      "href" : "#",
+      "type" : "EXTERNAL",
+      "content_id" : null
+    }
+  }, {
+    "id" : "roles.link_text",
+    "name" : "link_text",
+    "label" : "Accessible link label (optional)",
+    "help_text" : "Used for screen readers only, e.g. View role.",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "View role"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "title" : "Agentic Systems Engineer — LLM / RAG",
+    "meta" : "India / Hybrid",
+    "link_text" : "View role"
+  }, {
+    "title" : "Senior Data Engineer — Snowflake / Azure ADF",
+    "meta" : "India / USA",
+    "link_text" : "View role"
+  }, {
+    "title" : "Solution Architect — Enterprise Cloud",
+    "meta" : "USA / India",
+    "link_text" : "View role"
+  }, {
+    "title" : "Solution Architect — Enterprise Cloud",
+    "meta" : "Philippines / India",
+    "link_text" : "View role"
+  } ]
+} ]

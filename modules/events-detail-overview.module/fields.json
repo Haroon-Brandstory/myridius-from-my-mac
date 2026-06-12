@@ -1,0 +1,262 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "event-overview"
+}, {
+  "id" : "badge_text",
+  "name" : "badge_text",
+  "label" : "Badge text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "SESSION"
+}, {
+  "id" : "title",
+  "name" : "title",
+  "label" : "Heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Built to Scale: Agentforce Quality via Testing Center"
+}, {
+  "id" : "description",
+  "name" : "description",
+  "label" : "Description",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "<p>Learn how to leverage batch testing, AI-generated synthetic scenarios, monitoring and observability capabilities to ensure accuracy and trust before Agentforce agent deployment.</p>"
+}, {
+  "id" : "sessions",
+  "name" : "sessions",
+  "label" : "Sessions",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 0,
+    "max" : 6,
+    "sorting_label_field" : "session_label",
+    "default" : 2
+  },
+  "children" : [ {
+    "id" : "sessions.session_label",
+    "name" : "session_label",
+    "label" : "Label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Session #1"
+  }, {
+    "id" : "sessions.session_time",
+    "name" : "session_time",
+    "label" : "Date & time",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Tuesday, Oct 14 | 1:30 PM - 1:50 PM PDT"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "session_label" : "Session #1",
+    "session_time" : "Tuesday, Oct 14 | 1:30 PM - 1:50 PM PDT"
+  }, {
+    "session_label" : "Session #2",
+    "session_time" : "Wednesday, Oct 15 | 4:00 PM - 4:20 PM PDT"
+  } ]
+}, {
+  "id" : "location_label",
+  "name" : "location_label",
+  "label" : "Location label",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Location"
+}, {
+  "id" : "location_value",
+  "name" : "location_value",
+  "label" : "Location",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Moscone West, L1 Forest, Redwood Theater"
+}, {
+  "id" : "attending_label",
+  "name" : "attending_label",
+  "label" : "Attendees heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Attending from Myridius"
+}, {
+  "id" : "attendees",
+  "name" : "attendees",
+  "label" : "Attendees",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 0,
+    "max" : 8,
+    "sorting_label_field" : "attendee_name",
+    "default" : 4
+  },
+  "children" : [ {
+    "id" : "attendees.attendee_name",
+    "name" : "attendee_name",
+    "label" : "Name",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Jane Cooper"
+  }, {
+    "id" : "attendees.attendee_role",
+    "name" : "attendee_role",
+    "label" : "Role",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "VP, Salesforce"
+  }, {
+    "id" : "attendees.avatar_filename",
+    "name" : "avatar_filename",
+    "label" : "Avatar filename (File Manager)",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : ""
+  }, {
+    "id" : "attendees.avatar",
+    "name" : "avatar",
+    "label" : "Avatar",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : null
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "attendee_name" : "Jane Cooper",
+    "attendee_role" : "VP, Salesforce",
+    "avatar_filename" : "attendees/jane-cooper.png",
+    "avatar" : {
+      "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/event-detail-images/attendees/jane-cooper.png",
+      "alt" : "Jane Cooper"
+    }
+  }, {
+    "attendee_name" : "Wade Warren",
+    "attendee_role" : "Director, Salesforce",
+    "avatar_filename" : "attendees/wade-warren.png",
+    "avatar" : {
+      "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/event-detail-images/attendees/wade-warren.png",
+      "alt" : "Wade Warren"
+    }
+  }, {
+    "attendee_name" : "Robert Fox",
+    "attendee_role" : "Director, Salesforce",
+    "avatar_filename" : "attendees/robert-fox.png",
+    "avatar" : {
+      "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/event-detail-images/attendees/robert-fox.png",
+      "alt" : "Robert Fox"
+    }
+  }, {
+    "attendee_name" : "Esther Howard",
+    "attendee_role" : "Director, Salesforce",
+    "avatar_filename" : "attendees/esther-howard.png",
+    "avatar" : {
+      "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/event-detail-images/attendees/esther-howard.png",
+      "alt" : "Esther Howard"
+    }
+  } ]
+}, {
+  "id" : "cta_text",
+  "name" : "cta_text",
+  "label" : "Button text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Learn More"
+}, {
+  "id" : "cta_url",
+  "name" : "cta_url",
+  "label" : "Button link",
+  "help_text" : "Use #event-registration-form to scroll to the registration form.",
+  "required" : false,
+  "locked" : false,
+  "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+  "type" : "url",
+  "display_width" : null,
+  "default" : {
+    "href" : "#event-registration-form",
+    "type" : "EXTERNAL"
+  }
+}, {
+  "id" : "background_image",
+  "name" : "background_image",
+  "label" : "Background image",
+  "help_text" : "Use a texture or photo only — not a full-page screenshot. CSS adds the dark gradient overlay.",
+  "required" : false,
+  "locked" : false,
+  "responsive" : false,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/event-detail-images/event-overview-bg.png",
+    "alt" : ""
+  }
+}, {
+  "id" : "background_filename",
+  "name" : "background_filename",
+  "label" : "Background filename (File Manager)",
+  "help_text" : "Texture asset only (e.g. event-overview-bg.png). Do not upload Frame/export screenshots.",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "event-overview-bg.png"
+} ]

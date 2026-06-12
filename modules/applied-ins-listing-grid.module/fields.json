@@ -1,0 +1,129 @@
+[ {
+  "id" : "insight_cards",
+  "name" : "insight_cards",
+  "label" : "Insight Cards",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 30,
+    "sorting_label_field" : null,
+    "default" : 5
+  },
+  "children" : [ {
+    "id" : "insight_cards.card_image",
+    "name" : "card_image",
+    "label" : "Card Image",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : ""
+    }
+  }, {
+    "id" : "insight_cards.card_title",
+    "name" : "card_title",
+    "label" : "Card Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Insight title"
+  }, {
+    "id" : "insight_cards.card_subtitle",
+    "name" : "card_subtitle",
+    "label" : "Card Subtitle",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Short insight description for hover state."
+  }, {
+    "id" : "insight_cards.card_link",
+    "name" : "card_link",
+    "label" : "Card Link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT" ],
+    "type" : "url",
+    "display_width" : null,
+    "default" : {
+      "content_id" : null,
+      "href" : "",
+      "type" : "EXTERNAL"
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "card_image" : {
+      "src" : "",
+      "alt" : ""
+    },
+    "card_title" : "Unlock Timeshare Points Value with Agentic AI",
+    "card_subtitle" : "AI-powered autonomous agents transform timeshare exchanges into dynamic, frictionless marketplaces.",
+    "card_link" : {
+      "content_id" : null,
+      "href" : "/applied-insights/unlock-timeshare-points-value-with-agentic-ai",
+      "type" : "EXTERNAL"
+    }
+  }, {
+    "card_image" : {
+      "src" : "",
+      "alt" : ""
+    },
+    "card_title" : "Proactive Customer Churn Detection via Agentforce",
+    "card_subtitle" : "Salesforce-native AI agent detects churn risk and delivers explainable mitigation strategies.",
+    "card_link" : {
+      "content_id" : null,
+      "href" : "/applied-insights/proactive-customer-churn-detection-via-agentforce",
+      "type" : "EXTERNAL"
+    }
+  }, {
+    "card_image" : {
+      "src" : "",
+      "alt" : ""
+    },
+    "card_title" : "Dynamic Agent Factory For Evolving Requirements",
+    "card_subtitle" : "Dynamic Agent Factory creates specialized AI agents on demand from configuration, removing hardcoded systems and enabling rapid adaptation as requirements evolve.",
+    "card_link" : {
+      "content_id" : null,
+      "href" : "/applied-insights/dynamic-agent-factory-for-evolving-requirements",
+      "type" : "EXTERNAL"
+    }
+  }, {
+    "card_image" : {
+      "src" : "",
+      "alt" : ""
+    },
+    "card_title" : "MCP: One Protocol for All AI Connections",
+    "card_subtitle" : "MCP is a standard client–server architecture that lets AI applications connect to external systems to perform actions, access data, and reuse prompt templates.",
+    "card_link" : {
+      "content_id" : null,
+      "href" : "/applied-insights/mcp-one-protocol-for-all-ai-connections",
+      "type" : "EXTERNAL"
+    }
+  }, {
+    "card_image" : {
+      "src" : "",
+      "alt" : ""
+    },
+    "card_title" : "True Forecast: AI-Driven Scoring for Sales Pipeline",
+    "card_subtitle" : "Salesforce add-on combining deterministic math and AI to eliminate forecast bias.",
+    "card_link" : {
+      "content_id" : null,
+      "href" : "/applied-insights/true-forecast-ai-driven-scoring-for-sales-pipeline",
+      "type" : "EXTERNAL"
+    }
+  } ]
+} ]

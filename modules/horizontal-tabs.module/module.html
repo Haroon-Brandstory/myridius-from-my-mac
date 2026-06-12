@@ -1,0 +1,58 @@
+{% set tabs = module.tabs %}
+{% set settings = module.section_settings %}
+{% set active_index = settings.default_active_index|default(1, true) %}
+{% if active_index < 1 %}{% set active_index = 1 %}{% endif %}
+{% if active_index > tabs|length %}{% set active_index = 1 %}{% endif %}
+{% set text_color = settings.text_color.color|default('#1a2b3c') %}
+{% set max_width = settings.max_width|default(1200, true) %}
+
+<section
+  class="hs-horizontal-tabs"
+  data-hs-horizontal-tabs
+  data-default-index="{{ active_index - 1 }}"
+  style="--hs-tabs-color: {{ text_color }}; --hs-tabs-max-width: {{ max_width }}px;"
+  aria-label="Tabbed content"
+>
+  <div class="hs-horizontal-tabs__inner">
+    <div class="hs-horizontal-tabs__nav-wrap" data-tabs-nav-wrap>
+      <ul class="hs-horizontal-tabs__nav" role="tablist" data-tabs-nav>
+        {% for tab in tabs %}
+          {% set is_active = loop.index == active_index %}
+          <li class="hs-horizontal-tabs__nav-item" role="presentation">
+            <button
+              type="button"
+              class="hs-horizontal-tabs__tab{% if is_active %} is-active{% endif %}"
+              role="tab"
+              id="hs-tab-{{ name }}-{{ loop.index }}"
+              aria-selected="{{ 'true' if is_active else 'false' }}"
+              aria-controls="hs-tabpanel-{{ name }}-{{ loop.index }}"
+              tabindex="{{ '0' if is_active else '-1' }}"
+              data-tab-index="{{ loop.index0 }}"
+            >
+              {{ tab.tab_label }}
+            </button>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="hs-horizontal-tabs__panels" data-tabs-panels>
+      {% for tab in tabs %}
+        {% set is_active = loop.index == active_index %}
+        <div
+          class="hs-horizontal-tabs__panel{% if is_active %} is-active{% endif %}"
+          role="tabpanel"
+          id="hs-tabpanel-{{ name }}-{{ loop.index }}"
+          aria-labelledby="hs-tab-{{ name }}-{{ loop.index }}"
+          tabindex="0"
+          {% if not is_active %}hidden{% endif %}
+          data-tab-panel="{{ loop.index0 }}"
+        >
+          <div class="hs-horizontal-tabs__panel-inner">
+            {{ tab.tab_content }}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

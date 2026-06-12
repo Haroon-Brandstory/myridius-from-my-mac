@@ -1,0 +1,133 @@
+{# Blogs Hero — title + breadcrumb + slider (latest native blog posts) #}
+{% set blog_id = group.id|default(module.blog_id|default('default', true), true) %}
+{% set slides_count = module.slides_count|default(5)|int %}
+{% if slides_count < 1 %}{% set slides_count = 5 %}{% endif %}
+{% if slides_count > 10 %}{% set slides_count = 10 %}{% endif %}
+{% set hero_posts = blog_recent_posts(blog_id, slides_count) %}
+{% set slide_count = hero_posts|length %}
+
+<section
+  class="blogs-hero"
+  id="{{ module.section_id }}"
+  data-blogs-hero
+  data-autoplay="{{ module.autoplay_interval|default(8000) }}"
+  data-slide-count="{{ slide_count }}"
+>
+  <div class="blogs-hero__container">
+
+    {# ── Breadcrumb ── #}
+    <div class="blogs-hero__breadcrumb" aria-label="Breadcrumb">
+      <span class="blogs-hero__crumbPrimary">{{ module.breadcrumb_primary }}</span>
+      <span class="blogs-hero__crumbSep" aria-hidden="true">{{ module.breadcrumb_separator }}</span>
+      <span class="blogs-hero__crumbSecondary">{{ module.breadcrumb_secondary }}</span>
+    </div>
+
+    {# ── Heading + Subtitle ── #}
+    <header class="blogs-hero__header">
+      <h1 class="blogs-hero__heading">
+        <span class="blogs-hero__headingLine1">{{ module.heading_line1 }}</span>
+        <span class="blogs-hero__headingHighlight">{{ module.heading_highlight }}</span>
+      </h1>
+      {% if module.subtitle %}
+        <p class="blogs-hero__subtitle">{{ module.subtitle }}</p>
+      {% endif %}
+    </header>
+
+    {# ── Slider ── #}
+    {% if slide_count > 0 %}
+    <div class="blogs-hero__slider" data-blogs-slider>
+
+      {# Slide stack (each slide is a full-bleed image with overlay + title + CTA) #}
+      <div class="blogs-hero__slides">
+        {% for post in hero_posts %}
+          {% set href = post.absolute_url|default('#', true)|trim %}
+          {% if not href %}{% set href = '#' %}{% endif %}
+          <article
+            class="blogs-hero__slide{% if loop.first %} is-active{% endif %}"
+            data-blogs-slide="{{ loop.index0 }}"
+            aria-hidden="{{ 'false' if loop.first else 'true' }}"
+          >
+            <div class="blogs-hero__slideMedia" aria-hidden="true">
+              {% if post.featured_image %}
+                <img
+                  class="blogs-hero__slideImg"
+                  src="{{ post.featured_image }}"
+                  alt="{{ post.featured_image_alt_text|default(post.name, true) }}"
+                  loading="{{ 'eager' if loop.first else 'lazy' }}"
+                  decoding="async"
+                />
+              {% endif %}
+              <span class="blogs-hero__slideOverlay"></span>
+            </div>
+
+            <h2 class="blogs-hero__slideTitle">{{ post.name }}</h2>
+
+            <a class="blogs-hero__slideCta" href="{{ href }}"{% if href == '#' %} aria-disabled="true" tabindex="-1"{% endif %}>
+              <span>{{ module.cta_text|default('Read More', true) }}</span>
+              <svg class="blogs-hero__slideCtaArrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </article>
+        {% endfor %}
+      </div>
+
+      {# ── Desktop controls: pause/play + numbered tabs ── #}
+      <div class="blogs-hero__controls blogs-hero__controls--desktop" aria-label="Slide controls">
+        <button
+          class="blogs-hero__pauseBtn"
+          type="button"
+          aria-label="Pause slideshow"
+          data-blogs-pause
+        >
+          <svg class="blogs-hero__iconPause" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16" fill="currentColor"/>
+            <rect x="14" y="4" width="4" height="16" fill="currentColor"/>
+          </svg>
+          <svg class="blogs-hero__iconPlay" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M8 5v14l11-7L8 5z" fill="currentColor"/>
+          </svg>
+        </button>
+
+        <div class="blogs-hero__nums" role="tablist" aria-label="Select a slide">
+          {% for post in hero_posts %}
+            <button
+              class="blogs-hero__num{% if loop.first %} is-active{% endif %}"
+              type="button"
+              role="tab"
+              aria-selected="{{ 'true' if loop.first else 'false' }}"
+              data-blogs-go="{{ loop.index0 }}"
+            >
+              {{ "%02d"|format(loop.index) }}
+            </button>
+          {% endfor %}
+        </div>
+      </div>
+
+      {# ── Mobile controls: prev / index / next ── #}
+      <div class="blogs-hero__controls blogs-hero__controls--mobile" aria-label="Slide controls">
+        <button class="blogs-hero__arrow blogs-hero__arrow--prev" type="button" aria-label="Previous slide" data-blogs-prev>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="blogs-hero__indicator" aria-live="polite">
+          <span class="blogs-hero__indicatorCurrent" data-blogs-current>1</span>
+          <span class="blogs-hero__indicatorSep" aria-hidden="true">/</span>
+          <span class="blogs-hero__indicatorTotal">{{ slide_count }}</span>
+        </div>
+
+        <button class="blogs-hero__arrow blogs-hero__arrow--next" type="button" aria-label="Next slide" data-blogs-next>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+    {% endif %}
+
+  </div>
+</section>

@@ -1,0 +1,673 @@
+.careers-vibes {
+  --vibes-bg: #0c2226;
+  --vibes-accent: #52e081;
+  --vibes-muted: #d1d5db;
+  --vibes-body: #e8eff0;
+  --vibes-card-from: #194247;
+  --vibes-card-to: #0c2226;
+
+  background: var(--vibes-bg);
+  color: #fff;
+  padding: 64px 0;
+  overflow-x: clip;
+}
+
+.careers-vibes__wrap {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.careers-vibes__header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  width: 100%;
+  max-width: 882px;
+  flex-shrink: 0;
+}
+
+.careers-vibes__heading {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 115%;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.careers-vibes__description,
+.careers-vibes__description p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 28px;
+  color: var(--vibes-body);
+}
+
+.careers-vibes__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  align-items: flex-start;
+  width: 100%;
+  isolation: isolate;
+}
+
+.careers-vibes__col-stack {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  overflow: visible;
+  /* Reserve space for fanned cards that extend above the stack box (<1024px). */
+  padding-top: 64px;
+  box-sizing: border-box;
+}
+
+.careers-vibes__stack-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  height: 420px;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.careers-vibes__stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.careers-vibes__stack.is-animating .careers-vibes__card {
+  will-change: transform;
+}
+
+.careers-vibes__card {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  box-shadow: 0 29px 59px -14px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  text-align: left;
+  transform-origin: 50% 100%;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.careers-vibes__card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 0;
+  background: linear-gradient(147.98deg, var(--vibes-card-from) 2.49%, var(--vibes-card-to) 100%);
+  pointer-events: none;
+}
+
+.careers-vibes__card-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 24px;
+  width: 100%;
+  height: 100%;
+  padding: 32px 20px 20px;
+  box-sizing: border-box;
+}
+
+/* Active-card look: photo fills the card behind a teal gradient (Figma). */
+.careers-vibes__card-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    0deg,
+    #194247 0%,
+    rgba(25, 66, 71, 0.74) 68.38%,
+    rgba(25, 66, 71, 0.3) 121.31%
+  );
+}
+
+.careers-vibes__card-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* Progressive blur on back cards — deeper in stack = stronger blur (single pass on content). */
+.careers-vibes__card-top,
+.careers-vibes__card-img {
+  transition: filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.careers-vibes__card[data-position='0'] .careers-vibes__card-top,
+.careers-vibes__card[data-position='0'] .careers-vibes__card-img {
+  filter: none;
+}
+
+.careers-vibes__card[data-position='1'] .careers-vibes__card-top,
+.careers-vibes__card[data-position='1'] .careers-vibes__card-img {
+  filter: blur(2px);
+}
+
+.careers-vibes__card[data-position='2'] .careers-vibes__card-top,
+.careers-vibes__card[data-position='2'] .careers-vibes__card-img {
+  filter: blur(4px);
+}
+
+.careers-vibes__card[data-position='3'] .careers-vibes__card-top,
+.careers-vibes__card[data-position='3'] .careers-vibes__card-img {
+  filter: blur(6px);
+}
+
+.careers-vibes__card[data-position='4'] .careers-vibes__card-top,
+.careers-vibes__card[data-position='4'] .careers-vibes__card-img {
+  filter: blur(8px);
+}
+
+.careers-vibes__card[data-position='5'] .careers-vibes__card-top,
+.careers-vibes__card[data-position='5'] .careers-vibes__card-img {
+  filter: blur(10px);
+}
+
+.careers-vibes__card:not([data-position='0']):not([data-position='1']):not([data-position='2']) .careers-vibes__card-img:not([src]) {
+  display: none;
+}
+
+.careers-vibes__card-badge {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--vibes-accent);
+}
+
+.careers-vibes__card-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 115%;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.careers-vibes__card-desc {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--vibes-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.careers-vibes__card-img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.careers-vibes__card[data-position='0'] {
+  z-index: 6;
+  transform: scale(1) translate3d(0, 0, 0) rotate(0deg);
+  cursor: pointer;
+}
+
+.careers-vibes__card[data-position='0']:active {
+  transform: scale(1.02) translate3d(0, -12px, 0) rotate(2deg);
+  transition-duration: 0.18s;
+}
+
+.careers-vibes__card[data-position='1'] {
+  z-index: 5;
+  transform: scale(0.98) translate3d(-12px, -10px, 0) rotate(-4deg);
+  pointer-events: none;
+  cursor: default;
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.45);
+}
+
+.careers-vibes__card[data-position='2'] {
+  z-index: 4;
+  transform: scale(0.96) translate3d(-24px, -18px, 0) rotate(-8deg);
+  pointer-events: none;
+  box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.4);
+}
+
+.careers-vibes__card[data-position='3'] {
+  z-index: 3;
+  transform: scale(0.94) translate3d(-36px, -26px, 0) rotate(-12deg);
+  pointer-events: none;
+  box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.35);
+}
+
+.careers-vibes__card[data-position='4'] {
+  z-index: 2;
+  transform: scale(0.92) translate3d(-48px, -32px, 0) rotate(-15deg);
+  pointer-events: none;
+  box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.3);
+}
+
+.careers-vibes__card[data-position='5'] {
+  z-index: 1;
+  transform: scale(0.9) translate3d(-58px, -38px, 0) rotate(-17deg);
+  pointer-events: none;
+  box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.28);
+}
+
+.careers-vibes__col-detail {
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 28px;
+  width: 100%;
+  padding-top: 20px;
+}
+
+.careers-vibes__detail-media {
+  position: relative;
+  width: 100%;
+  border-radius: 9px;
+  overflow: hidden;
+  aspect-ratio: 555 / 373;
+  contain: layout paint;
+}
+
+.careers-vibes__detail-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+  z-index: 1;
+}
+
+.careers-vibes__detail-img--hidden {
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .careers-vibes__col-detail {
+    display: flex;
+  }
+
+  .careers-vibes {
+    padding: 80px 0;
+  }
+
+  .careers-vibes__wrap {
+    gap: 40px;
+  }
+
+  .careers-vibes__col-stack {
+    padding-top: 80px;
+  }
+
+  .careers-vibes__heading {
+    font-size: 42px;
+  }
+
+  .careers-vibes__description,
+  .careers-vibes__description p {
+    font-size: 20px;
+    line-height: 32px;
+  }
+
+  .careers-vibes__stack-wrap {
+    max-width: 380px;
+    height: 480px;
+  }
+
+  .careers-vibes__card-inner {
+    padding: 38px 22px 22px;
+  }
+
+  .careers-vibes__card-title {
+    font-size: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .careers-vibes {
+    padding: 101px 0;
+  }
+
+  .careers-vibes__wrap {
+    gap: 49px;
+  }
+
+  .careers-vibes__heading {
+    font-size: 48px;
+  }
+
+  .careers-vibes__description,
+  .careers-vibes__description p {
+    font-size: 22px;
+    line-height: 36px;
+  }
+
+  .careers-vibes__grid {
+    grid-template-columns: minmax(280px, 541px) minmax(0, 555px);
+    justify-content: space-between;
+    gap: 60px;
+    align-items: flex-start;
+    margin-top: 50px;
+  }
+
+  .careers-vibes__col-stack {
+    justify-content: flex-start;
+    padding-top: 0;
+    min-height: 578px;
+  }
+
+  .careers-vibes__stack-wrap {
+    max-width: 541px;
+    width: 100%;
+    height: 578px;
+    margin-left: auto;
+    margin-right: 0;
+  }
+
+  /* Figma: cards positioned inside the stack frame (no upward bleed into header). */
+  .careers-vibes__card {
+    inset: auto;
+    width: 72%;
+    height: 84%;
+    right: auto;
+    bottom: auto;
+    transform-origin: 50% 50%;
+  }
+
+  .careers-vibes__card[data-position='0'] {
+    left: 28%;
+    top: 12%;
+    transform: rotate(0deg);
+  }
+
+  .careers-vibes__card[data-position='0']:active {
+    transform: scale(1.02) rotate(2deg);
+  }
+
+  .careers-vibes__card[data-position='1'] {
+    left: 21.5%;
+    top: 7.5%;
+    transform: rotate(-3.7deg);
+  }
+
+  .careers-vibes__card[data-position='2'] {
+    left: 14.7%;
+    top: 4.8%;
+    transform: rotate(-7.5deg);
+  }
+
+  .careers-vibes__card[data-position='3'] {
+    left: 7%;
+    top: 1.6%;
+    transform: rotate(-12.8deg);
+  }
+
+  .careers-vibes__card[data-position='4'] {
+    left: 0;
+    top: 0;
+    transform: rotate(-17deg);
+  }
+
+  .careers-vibes__card[data-position='5'] {
+    left: 0;
+    top: 0;
+    transform: rotate(-17deg) scale(0.98);
+  }
+
+  .careers-vibes__card-inner {
+    padding: 42px 24px 24px;
+    gap: 46px;
+  }
+
+  .careers-vibes__card-top {
+    gap: 8px;
+  }
+
+  .careers-vibes__card-title {
+    font-size: 30px;
+  }
+
+  .careers-vibes__col-detail {
+    max-width: 555px;
+    padding-top: 0;
+    justify-content: center;
+    align-self: stretch;
+  }
+}
+
+/* Mobile — full-width stack, header + cards only (matches Figma 393) */
+@media only screen and (max-width: 767px) {
+  .careers-vibes {
+    padding: 64px 0;
+    overflow-x: visible;
+  }
+
+  .careers-vibes__wrap {
+    width: 100%;
+    gap: 0;
+  }
+
+  .careers-vibes__header {
+    gap: 24px;
+    max-width: none;
+    margin-bottom: 0;
+  }
+
+  .careers-vibes__wrap {
+    gap: 48px;
+  }
+
+  .careers-vibes__col-stack {
+    padding: 84px 0 0 4px;
+    box-sizing: border-box;
+  }
+
+  .careers-vibes__heading {
+    font-size: 36px;
+    line-height: 42px;
+    letter-spacing: 0;
+    width: 100%;
+  }
+
+  .careers-vibes__description,
+  .careers-vibes__description p {
+    font-size: 18px;
+    line-height: 24px;
+    color: #d1d5db;
+    width: 100%;
+  }
+
+  .careers-vibes__grid {
+    gap: 0;
+    width: 100%;
+    margin-top: 50px;
+  }
+
+  /* Detail panel is desktop-only; mobile content lives on the stack cards */
+  .careers-vibes__col-detail {
+    display: none;
+  }
+
+  .careers-vibes__col-stack {
+    height: auto;
+    min-height: 520px;
+    width: 100%;
+    justify-content: flex-start;
+    align-items: stretch;
+    overflow: visible;
+  }
+
+  .careers-vibes__stack-wrap {
+    width: 100%;
+    max-width: none;
+    height: 472px;
+    margin: 0;
+    align-self: stretch;
+    overflow: visible;
+  }
+
+  .careers-vibes__stack {
+    --vibes-stack-step: 16px;
+  }
+
+  /* Figma mobile: same-size cards, uniform up-left stair-step from bottom-right anchor */
+  .careers-vibes__card {
+    border-radius: 24px;
+    transform-origin: 100% 100%;
+    box-shadow:
+      0 24px 48px -10px rgba(0, 0, 0, 0.55),
+      0 0 0 1px rgba(255, 255, 255, 0.04);
+  }
+
+  .careers-vibes__card::before {
+    background: linear-gradient(
+      135deg,
+      #194247 0%,
+      #183f44 8.33%,
+      #173c41 16.67%,
+      #163a3e 25%,
+      #15373c 33.33%,
+      #143439 41.67%,
+      #123236 50%,
+      #112f33 58.33%,
+      #102c31 66.67%,
+      #0f2a2e 75%,
+      #0e272b 83.33%,
+      #0d2529 91.67%,
+      #0c2226 100%
+    );
+  }
+
+  .careers-vibes__card-inner {
+    padding: 24px;
+    gap: 24px;
+  }
+
+  .careers-vibes__card-top {
+    gap: 12px;
+  }
+
+  .careers-vibes__card-badge {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 2px;
+  }
+
+  .careers-vibes__card-title {
+    font-size: 30px;
+    line-height: 36px;
+    letter-spacing: -0.02em;
+  }
+
+  .careers-vibes__card-desc {
+    font-size: 16px;
+    line-height: 20px;
+    -webkit-line-clamp: 4;
+  }
+
+  .careers-vibes__card[data-position='0'] {
+    z-index: 6;
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    box-shadow:
+      0 28px 56px -8px rgba(0, 0, 0, 0.6),
+      0 8px 24px -6px rgba(0, 0, 0, 0.35),
+      0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+
+  .careers-vibes__card[data-position='1'] {
+    z-index: 5;
+    opacity: 1;
+    transform: translate3d(-16px, -16px, 0) rotate(-2.5deg);
+    box-shadow: 0 22px 44px -10px rgba(0, 0, 0, 0.5);
+  }
+
+  .careers-vibes__card[data-position='2'] {
+    z-index: 4;
+    opacity: 1;
+    transform: translate3d(-32px, -32px, 0) rotate(-5deg);
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.48);
+  }
+
+  .careers-vibes__card[data-position='3'] {
+    z-index: 3;
+    opacity: 0.98;
+    transform: translate3d(-48px, -48px, 0) rotate(-7.5deg);
+    box-shadow: 0 18px 36px -10px rgba(0, 0, 0, 0.45);
+  }
+
+  .careers-vibes__card[data-position='4'] {
+    z-index: 2;
+    opacity: 0.95;
+    transform: translate3d(-64px, -64px, 0) rotate(-10deg);
+    box-shadow: 0 16px 32px -10px rgba(0, 0, 0, 0.42);
+  }
+
+  .careers-vibes__card[data-position='5'] {
+    z-index: 1;
+    opacity: 0.92;
+    transform: translate3d(-80px, -80px, 0) rotate(-12deg);
+    box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.4);
+  }
+
+  .careers-vibes__card[data-position='0']:active {
+    transform: translate3d(0, -10px, 0) rotate(1.5deg);
+  }
+}
+
+/* Skip expensive blur when section is off-screen or user prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .careers-vibes__card:not([data-position='0']) .careers-vibes__card-top,
+  .careers-vibes__card:not([data-position='0']) .careers-vibes__card-img {
+    filter: none !important;
+    opacity: 0.72;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .careers-vibes__card {
+    transition: none;
+  }
+
+  .careers-vibes__stack.is-animating .careers-vibes__card {
+    will-change: auto;
+  }
+}

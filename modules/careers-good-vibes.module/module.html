@@ -1,0 +1,83 @@
+<section class="careers-vibes"{% if module.section_id %} id="{{ module.section_id }}"{% endif %} data-careers-vibes>
+  <div class="careers-vibes__wrap">
+    <header class="careers-vibes__header">
+      <h2 class="careers-vibes__heading">{{ module.heading }}</h2>
+      <div class="careers-vibes__description">{{ module.description }}</div>
+    </header>
+
+    <div class="careers-vibes__grid">
+      <div class="careers-vibes__col-stack">
+        <div class="careers-vibes__stack-wrap">
+          <div class="careers-vibes__stack" data-vibes-stack>
+            {% for card in module.cards %}
+              <button
+                type="button"
+                class="careers-vibes__card"
+                data-vibes-card
+                data-index="{{ loop.index0 }}"
+                data-position="{{ loop.index0 }}"
+                aria-label="{{ card.title }}"
+              >
+                {% if card.card_image.src %}
+                  <img
+                    class="careers-vibes__card-img"
+                    {% if loop.index0 == 0 %}
+                      src="{{ card.card_image.src }}"
+                      fetchpriority="low"
+                    {% else %}
+                      data-src="{{ card.card_image.src }}"
+                    {% endif %}
+                    alt="{{ card.card_image.alt|default(card.title) }}"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <span class="careers-vibes__card-overlay" aria-hidden="true"></span>
+                {% endif %}
+                <div class="careers-vibes__card-inner">
+                  <div class="careers-vibes__card-top">
+                    {% if card.badge_label %}
+                      <span class="careers-vibes__card-badge">{{ card.badge_label }}</span>
+                    {% endif %}
+                    <h3 class="careers-vibes__card-title">{{ card.title }}</h3>
+                    {% if card.short_description %}
+                      <p class="careers-vibes__card-desc">{{ card.short_description }}</p>
+                    {% endif %}
+                  </div>
+                </div>
+              </button>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <div class="careers-vibes__col-detail" data-vibes-detail>
+        <div class="careers-vibes__detail-media" data-vibes-detail-media>
+          {% for card in module.cards %}
+            {% if card.detail_image.src %}
+              <img
+                class="careers-vibes__detail-img{% if loop.index0 != 0 %} careers-vibes__detail-img--hidden{% endif %}"
+                src="{{ card.detail_image.src }}"
+                alt="{{ card.detail_image.alt|default(card.detail_title) }}"
+                loading="lazy"
+                decoding="async"
+                data-vibes-detail-img
+                data-panel-index="{{ loop.index0 }}"
+              >
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" data-vibes-panels>
+  [
+  {% for card in module.cards %}
+    {
+      "title": {{ card.detail_title|tojson }},
+      "body": {{ card.detail_description|tojson }}
+    }{% if not loop.last %},{% endif %}
+  {% endfor %}
+  ]
+  </script>
+</section>

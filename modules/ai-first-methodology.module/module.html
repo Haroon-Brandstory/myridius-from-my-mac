@@ -1,0 +1,49 @@
+{% set styles = module.styles %}
+{% set banner = module.banner %}
+
+<section
+  class="aifm"
+  id="{{ module.section_id|escape_attr }}"
+  style="
+    --aifm-box-bg: {{ styles.box_background.color|default('#D4EDC9') }};
+    --aifm-banner-bg: {{ styles.banner_background.color|default('#194247') }};
+    --aifm-title: {{ styles.card_title_color.color|default('#0C2226') }};
+    --aifm-body: {{ styles.card_body_color.color|default('#556467') }};
+    --aifm-banner-text: {{ styles.banner_text_color.color|default('#FFFFFF') }};
+  "
+>
+  <div class="aifm__wrap">
+    <div class="aifm__grid">
+      {% for card in module.top_cards %}
+        <article class="aifm__card">
+          {% if card.card_title %}
+            <h3 class="aifm__card-title">{{ card.card_title }}</h3>
+          {% endif %}
+          {% if card.card_body %}
+            <div class="aifm__card-body">{{ card.card_body|sanitize_html }}</div>
+          {% endif %}
+        </article>
+      {% endfor %}
+
+      <div class="aifm__banner" role="region" aria-label="{{ banner.heading|default('Methodology', true)|escape_attr }}">
+        {% if banner.heading %}
+          <p class="aifm__banner-heading">{{ banner.heading }}</p>
+        {% endif %}
+        {% if banner.subheading %}
+          <p class="aifm__banner-sub">{{ banner.subheading }}</p>
+        {% endif %}
+      </div>
+
+      {% for card in module.bottom_cards %}
+        <article class="aifm__card">
+          {% if card.card_title %}
+            <h3 class="aifm__card-title">{{ card.card_title }}</h3>
+          {% endif %}
+          {% if card.card_body %}
+            <div class="aifm__card-body">{{ card.card_body|sanitize_html }}</div>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

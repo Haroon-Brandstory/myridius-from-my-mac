@@ -1,0 +1,140 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "careers-collective-genius"
+}, {
+  "id" : "badge_text",
+  "name" : "badge_text",
+  "label" : "Badge Text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Collective Genius"
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "All Geniuses Welcome"
+}, {
+  "id" : "description",
+  "name" : "description",
+  "label" : "Description",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "<p>From AI innovators to creative problem solvers, we're building a team where every kind of genius can thrive.</p>"
+}, {
+  "id" : "media_type",
+  "name" : "media_type",
+  "label" : "Media type",
+  "help_text" : "Choose whether this section shows a video player or a still image.",
+  "required" : false,
+  "locked" : false,
+  "display" : "radio",
+  "choices" : [ [ "video", "Video" ], [ "image", "Image" ] ],
+  "multiple" : false,
+  "reordering_enabled" : true,
+  "preset" : null,
+  "type" : "choice",
+  "display_width" : null,
+  "default" : "video"
+}, {
+  "picker" : "video",
+  "id" : "video_file",
+  "name" : "video_file",
+  "label" : "Video file",
+  "help_text" : "Upload an MP4 from the File Manager. Takes priority over Video URL when both are set.",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "media_type",
+    "controlling_value_regex" : "video",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "type" : "file",
+  "display_width" : null
+}, {
+  "id" : "video_url",
+  "name" : "video_url",
+  "label" : "Video URL",
+  "help_text" : "Direct link to an MP4 (or other browser-supported video). Used when no file is uploaded.",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "media_type",
+    "controlling_value_regex" : "video",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : ""
+}, {
+  "id" : "video_poster",
+  "name" : "video_poster",
+  "label" : "Video poster image",
+  "help_text" : "Thumbnail shown before the video plays. Required for the play-button layout.",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "media_type",
+    "controlling_value_regex" : "video",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "https://images.unsplash.com/photo-1515187029095-18f2528b1c35?auto=format&fit=crop&w=1200&q=80",
+    "alt" : "Team presentation"
+  }
+}, {
+  "id" : "section_image",
+  "name" : "section_image",
+  "label" : "Section image",
+  "help_text" : "Displayed when Media type is Image (no play button).",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "media_type",
+    "controlling_value_regex" : "image",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "https://images.unsplash.com/photo-1515187029095-18f2528b1c35?auto=format&fit=crop&w=1200&q=80",
+    "alt" : "Team at Myridius"
+  }
+} ]

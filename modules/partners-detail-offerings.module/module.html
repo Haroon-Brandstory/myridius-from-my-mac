@@ -1,0 +1,34 @@
+{% set pd_fm = 'https://myridius.co/hubfs/Myridius%20Theme%20V1/partners-detail-images/' %}
+<section class="pd-services" data-pd-services {% if module.section_id %}id="{{ module.section_id }}"{% endif %}>
+  <div class="pd-services__wrap">
+    {% if module.title %}
+      <header class="pd-services__header">
+        <h2 class="pd-services__title" data-sr>{{ module.title }}</h2>
+      </header>
+    {% endif %}
+
+    <div class="pd-services__grid">
+      {% for item in module.services %}
+        {% set icon_src = item.icon.src|default('')|trim %}
+        {% if ((not icon_src) or ('{{' in icon_src)) and item.icon_filename %}
+          {% set icon_src = pd_fm ~ item.icon_filename %}
+        {% endif %}
+        <article class="pd-services__card" data-sr style="--pd-svc-index: {{ loop.index0 }};">
+          {% if icon_src %}
+            <div class="pd-services__icon" aria-hidden="true">
+              <img src="{{ icon_src }}" alt="" loading="lazy" decoding="async">
+            </div>
+          {% endif %}
+          <div class="pd-services__body">
+            {% if item.title %}
+              <h3 class="pd-services__cardTitle">{{ item.title }}</h3>
+            {% endif %}
+            {% if item.description %}
+              <p class="pd-services__cardDesc">{{ item.description }}</p>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

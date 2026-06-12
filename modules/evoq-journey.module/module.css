@@ -1,0 +1,942 @@
+.evoq-journey {
+  background-color: var(--evoq-deepest, #071417);
+  padding: var(--evoq-section-pad-y, 100px) var(--evoq-section-pad-x, 24px);
+  font-family: var(--evoq-font, system-ui, -apple-system, sans-serif);
+  overflow-x: clip;
+}
+
+.evoq-journey__container {
+  max-width: var(--evoq-content-max);
+  margin: 0 auto;
+}
+
+@media (min-width: 1025px) {
+  .evoq-journey__container {
+    max-width: var(--container-max);
+    padding: 0 var(--gutter);
+  }
+}
+
+/* Header */
+.evoq-journey__header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.evoq-journey__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.evoq-journey__badge-dash {
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--evoq-green, #52e081);
+  flex: 0 0 auto;
+  flex-shrink: 0;
+}
+
+.evoq-journey__badge-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--evoq-green, #52e081);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.evoq-journey__title {
+  font-size: clamp(40px, 5vw, 48px);
+  font-weight: 500;
+  color: var(--evoq-white, #ffffff);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0 0 24px;
+}
+
+.evoq-journey__title-highlight {
+  color: var(--evoq-green, #52E081);
+}
+
+.evoq-journey__description {
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--evoq-mint-pale, #ECFAE5);
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.55;
+}
+
+/* Journey Stages Bar */
+.evoq-journey__stages-bar {
+  display: flex;
+  flex-direction: row;
+  gap: 32px;
+  background: linear-gradient(99deg, #0C2226 24%, #194247 96%);
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 60px;
+}
+
+.evoq-journey__stage {
+  flex: 1;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.evoq-journey__stage-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--evoq-white, #ffffff);
+  margin: 0 0 6px;
+  transition: color 0.3s ease;
+}
+
+.evoq-journey__stage-desc {
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0 0 12px;
+  line-height: 1.4;
+  transition: color 0.3s ease;
+}
+
+.evoq-journey__stage-progress {
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.evoq-journey__stage-progress-fill {
+  height: 100%;
+  width: 40%;
+  background-color: var(--evoq-green, #52E081);
+  border-radius: 2px;
+  transition: width 0.5s ease;
+}
+
+.evoq-journey__stage:hover .evoq-journey__stage-title,
+.evoq-journey__stage--active .evoq-journey__stage-title {
+  color: var(--evoq-green, #52E081);
+}
+
+.evoq-journey__stage:hover .evoq-journey__stage-desc,
+.evoq-journey__stage--active .evoq-journey__stage-desc {
+  color: var(--evoq-mint-pale, #ECFAE5);
+}
+
+.evoq-journey__stage:hover .evoq-journey__stage-progress-fill,
+.evoq-journey__stage--active .evoq-journey__stage-progress-fill {
+  width: 100%;
+}
+
+/* Sub-header */
+.evoq-journey__subheader {
+  margin-bottom: 48px;
+}
+
+.evoq-journey__sub-title {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--evoq-green, #52E081);
+  margin: 0 0 12px;
+}
+
+.evoq-journey__sub-description {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--evoq-white, #ffffff);
+  max-width: 700px;
+  line-height: 1.55;
+}
+
+.evoq-journey__cards-slider {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden;
+}
+
+.evoq-journey__cards-viewport {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  width: 100%;
+}
+
+.evoq-journey__cards-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+/* Accordion cards — single horizontal row, bottom-aligned (Figma Journey Card Matrix) */
+.evoq-journey__cards {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 24px;
+  align-items: flex-end;
+  justify-content: flex-start;
+  width: max-content;
+  max-width: none;
+  min-height: 480px;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@media (min-width: 1025px) {
+  .evoq-journey__cards-viewport {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+    scroll-padding-inline: 16px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .evoq-journey__cards-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .evoq-journey__cards-slider {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .evoq-journey__cards {
+    width: max-content;
+    max-width: none;
+    justify-content: flex-start;
+    gap: 24px;
+    padding-inline: 2px;
+    box-sizing: border-box;
+  }
+
+  /* Center the row only when everything fits without scrolling */
+  .evoq-journey__cards-viewport--fits .evoq-journey__cards {
+    margin-inline: auto;
+  }
+
+  .evoq-journey__card {
+    flex: 0 0 180px;
+    width: 180px;
+    cursor: pointer;
+    will-change: width, flex-basis, height;
+  }
+
+  .evoq-journey__card[data-expanded='true'] {
+    flex: 0 0 384px;
+    width: 384px;
+    min-width: 384px;
+    max-width: 384px;
+    z-index: 2;
+    box-shadow: 0 8px 32px 0 rgba(7, 20, 23, 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .evoq-journey__card,
+  .evoq-journey__card-content,
+  .evoq-journey__card-description,
+  .evoq-journey__card-orbit {
+    transition: none;
+  }
+}
+
+.evoq-journey__card {
+  position: relative;
+  border-radius: var(--evoq-radius-card, 12px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px;
+  cursor: default;
+  outline: none;
+  width: 220px;
+  height: 340px;
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  box-shadow: 0 4px 20px 0 rgba(7, 20, 23, 0.2);
+  background-color: #0c2226;
+  background-image: var(--journey-card-gradient, linear-gradient(186deg, #0c2226 0%, #194247 100%));
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  transition:
+    width 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    flex-basis 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.evoq-journey__card:focus-visible {
+  box-shadow: 0 4px 20px 0 rgba(7, 20, 23, 0.2), 0 0 0 2px var(--evoq-green, #52e081);
+}
+
+.evoq-journey__card[data-expanded='true'] {
+  width: 384px;
+  height: 480px;
+}
+
+/* Optional CMS photo — visible only when expanded (hover / active) */
+.evoq-journey__card--has-bg {
+  background-color: #0c2226;
+  background-image: var(--journey-card-gradient, linear-gradient(186deg, #0c2226 0%, #194247 100%));
+}
+
+.evoq-journey__card--has-bg[data-expanded='true'] {
+  background-image: var(--journey-card-bg), var(--journey-card-gradient, linear-gradient(186deg, #0c2226 0%, #194247 100%));
+}
+
+.evoq-journey__card--has-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(7, 20, 23, 0.15) 0%, rgba(7, 20, 23, 0.82) 100%);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.evoq-journey__card--has-bg[data-expanded='true']::before {
+  opacity: 1;
+  visibility: visible;
+}
+
+.evoq-journey__card--has-bg .evoq-journey__card-orbit,
+.evoq-journey__card--has-bg .evoq-journey__card-content {
+  position: relative;
+  z-index: 1;
+}
+
+.evoq-journey__card-orbit {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.evoq-journey__card[data-expanded='true'] .evoq-journey__card-orbit {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+
+.evoq-journey__card-orbit svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 130%;
+  min-width: 420px;
+  height: auto;
+  transform: translate(-50%, -48%);
+  opacity: 0.85;
+}
+
+.evoq-journey__card-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto 0fr;
+  gap: 8px;
+  transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+}
+
+.evoq-journey__card[data-expanded='true'] .evoq-journey__card-content {
+  grid-template-rows: auto auto 1fr;
+}
+
+.evoq-journey__card-subtitle {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--evoq-white, #ffffff);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.85;
+  line-height: 1.25;
+}
+
+.evoq-journey__card-title {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--evoq-mint-pale, #ECFAE5);
+  margin: 0;
+  line-height: 1.75rem;
+  transition: color 0.45s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.evoq-journey__card[data-expanded='true'] .evoq-journey__card-title {
+  color: var(--evoq-green, #52E081);
+}
+
+.evoq-journey__card-description {
+  font-size: 16px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.95);
+  line-height: 24px;
+  margin: 0;
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+}
+
+.evoq-journey__card[data-expanded='true'] .evoq-journey__card-description {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+}
+
+.evoq-journey__cards-toolbar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 22rem;
+  margin: 1.5rem auto 0;
+  gap: 1.25rem;
+  pointer-events: none;
+}
+
+.evoq-journey__cards-slider--enabled .evoq-journey__cards-toolbar {
+  display: flex;
+}
+
+.evoq-journey__cards-toolbar .evoq-journey__cards-nav,
+.evoq-journey__cards-toolbar .evoq-journey__cards-index {
+  pointer-events: auto;
+}
+
+.evoq-journey__cards-index {
+  margin: 0;
+  flex: 1;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.evoq-journey__cards-index-current {
+  color: var(--evoq-green, #52e081);
+}
+
+.evoq-journey__cards-index-muted {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.evoq-journey__cards-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  z-index: 2;
+  transition: color 0.2s ease;
+}
+
+.evoq-journey__cards-nav:hover,
+.evoq-journey__cards-nav:focus-visible {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.evoq-journey__cards-nav:focus-visible {
+  outline: 2px solid var(--evoq-green, #52e081);
+  outline-offset: 3px;
+}
+
+.evoq-journey__cards-nav-icon {
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* Responsive - Tablet */
+@media only screen and (min-width: 768px) and (max-width: 1024px) {
+  .evoq-journey__stages-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .evoq-journey__cards-viewport {
+    overflow-x: auto;
+  }
+
+  .evoq-journey__cards {
+    scroll-snap-type: x proximity;
+    align-items: flex-end;
+    justify-content: flex-start;
+    width: max-content;
+    min-height: 480px;
+    padding-bottom: 16px;
+  }
+
+  .evoq-journey__card {
+    scroll-snap-align: start;
+    width: 180px;
+    height: 340px;
+  }
+
+  .evoq-journey__card[data-expanded='true'] {
+    width: 384px;
+    height: 480px;
+  }
+
+  /* Slider nav — circular prev/next on card track (mobile carousel pattern) */
+  .evoq-journey__cards-viewport {
+    margin: 0 -24px;
+    padding: 0 24px;
+    width: auto;
+    scroll-padding-left: 24px;
+    scroll-padding-right: 24px;
+    scroll-snap-type: x mandatory;
+  }
+
+  .evoq-journey__cards {
+    gap: 15px;
+  }
+
+  .evoq-journey__card {
+    flex-shrink: 0;
+  }
+
+  .evoq-journey__cards-toolbar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    max-width: none;
+    margin: 0;
+    padding: 0 0.5rem;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .evoq-journey__cards-index {
+    display: none;
+  }
+
+  .evoq-journey__cards-slider--enabled .evoq-journey__cards-nav {
+    display: inline-flex;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid rgba(82, 224, 129, 0.45);
+    background: rgba(7, 20, 23, 0.9);
+    color: #52e081;
+  }
+
+  .evoq-journey__cards-slider--enabled .evoq-journey__cards-nav:hover,
+  .evoq-journey__cards-slider--enabled .evoq-journey__cards-nav:focus-visible {
+    color: #7ef0a8;
+  }
+
+  .evoq-journey__cards-slider--enabled .evoq-journey__cards-nav-icon {
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+
+  .evoq-journey__cards-nav--prev {
+    margin-left: -10px;
+  }
+
+  .evoq-journey__cards-nav--next {
+    margin-right: -10px;
+  }
+}
+
+/* Responsive - Mobile (Figma ~393px column) */
+@media only screen and (max-width: 767px) {
+  .evoq-journey {
+    padding: 64px 0;
+  }
+
+  .evoq-journey__container {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    max-width: none;
+    padding: 0 var(--gutter);
+  }
+
+  .evoq-journey__header {
+    margin-bottom: 0;
+    text-align: center;
+  }
+
+  .evoq-journey__badge {
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 0;
+    gap: 8px;
+  }
+
+  .evoq-journey__badge-dash {
+    width: 32px;
+    height: 1px;
+  }
+
+  .evoq-journey__badge-text {
+    font-size: 14px;
+    line-height: 21px;
+    letter-spacing: 0.1em;
+  }
+
+  .evoq-journey__title {
+    font-size: 36px;
+    line-height: 42px;
+    font-weight: 500;
+    margin: 0;
+    letter-spacing: 0;
+  }
+
+  .evoq-journey__description {
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 400;
+    color: #ecfae5;
+    max-width: none;
+    margin: 0;
+  }
+
+  .evoq-journey__stages-bar {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 25px;
+    padding: 20px 16px;
+    margin-bottom: 0;
+    background: linear-gradient(90.9deg, #0c2226 24.09%, #194247 96.44%);
+    border-radius: 4.87px;
+  }
+
+  .evoq-journey__stage {
+    flex: none;
+    width: 100%;
+  }
+
+  .evoq-journey__stage-title {
+    font-size: 16px;
+    line-height: 16px;
+    color: #52e081;
+    margin: 0 0 2px;
+  }
+
+  .evoq-journey__stage-desc {
+    font-size: 14px;
+    line-height: 20px;
+    color: #ffffff;
+    margin: 0 0 8px;
+  }
+
+  .evoq-journey__stage-progress {
+    height: 2px;
+    background: transparent;
+    border-radius: 20px;
+    margin: 0;
+  }
+
+  .evoq-journey__stage-progress-fill {
+    width: 100%;
+    height: 100%;
+    background: #52e081;
+    border-radius: 20px;
+  }
+
+  .evoq-journey__subheader {
+    margin-bottom: 0;
+    text-align: left;
+  }
+
+  .evoq-journey__sub-title {
+    font-size: 20px;
+    line-height: 20px;
+    font-weight: 500;
+    margin: 0 0 24px;
+  }
+
+  .evoq-journey__sub-description {
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 400;
+    color: #ffffff;
+    max-width: none;
+    margin: 0;
+  }
+
+  .evoq-journey__cards-slider {
+    gap: 0;
+    width: 100%;
+    margin: 0;
+  }
+
+  .evoq-journey__cards-viewport {
+    margin: 0 -20px;
+    padding: 0 20px;
+    width: auto;
+    scroll-padding-left: 20px;
+    scroll-padding-right: 20px;
+    scroll-snap-type: x mandatory;
+  }
+
+  .evoq-journey__cards {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    justify-content: flex-start;
+    width: max-content;
+    gap: 15px;
+    min-height: 400px;
+    padding: 0 0 28px;
+    scroll-snap-type: none;
+  }
+
+  .evoq-journey__card {
+    width: min(88vw, 280px);
+    height: 280px;
+    min-height: 0;
+    padding: 16px;
+    border-radius: 14px;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
+    box-sizing: border-box;
+    align-self: flex-end;
+  }
+
+  .evoq-journey__card[data-expanded='true'] {
+    width: min(92vw, 340px);
+    height: auto;
+    min-height: 360px;
+    align-self: flex-end;
+  }
+
+  .evoq-journey__card[data-expanded='true'] .evoq-journey__card-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .evoq-journey__card-orbit svg {
+    width: 115%;
+    min-width: 300px;
+    opacity: 0.75;
+  }
+
+  .evoq-journey__card-title {
+    font-size: 16px;
+    line-height: 16px;
+    font-weight: 500;
+    color: #ecfae5;
+  }
+
+  .evoq-journey__card[data-expanded='true'] .evoq-journey__card-title {
+    color: #52e081;
+  }
+
+  .evoq-journey__card-subtitle {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffffff;
+    opacity: 1;
+  }
+
+  .evoq-journey__card-description {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .evoq-journey__card-content {
+    gap: 6px;
+    width: 100%;
+  }
+
+  .evoq-journey__cards-toolbar {
+    max-width: none;
+    margin-top: 24px;
+    padding: 0;
+    justify-content: center;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .evoq-journey__cards-index {
+    flex: 0 0 auto;
+    padding: 0;
+    font-size: 12px;
+    line-height: 24px;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  .evoq-journey__cards-index-muted {
+    color: #8ca1a3;
+  }
+
+  .evoq-journey__cards-nav {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 8px;
+    color: #8ca1a3;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .evoq-journey__cards-nav:hover,
+  .evoq-journey__cards-nav:focus-visible {
+    color: #ffffff;
+  }
+
+  .evoq-journey__cards-nav-icon {
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@media (min-width: 1025px) {
+  .evoq-journey__cards-toolbar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    max-width: none;
+    margin: 0;
+    padding: 0 0.5rem;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  .evoq-journey__cards-index {
+    display: none;
+  }
+
+  .evoq-journey__cards-slider--enabled .evoq-journey__cards-nav {
+    display: inline-flex;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid rgba(82, 224, 129, 0.45);
+    background: rgba(7, 20, 23, 0.9);
+    color: #52e081;
+  }
+
+  .evoq-journey__cards-slider--enabled .evoq-journey__cards-nav:hover,
+  .evoq-journey__cards-slider--enabled .evoq-journey__cards-nav:focus-visible {
+    color: #7ef0a8;
+  }
+
+  .evoq-journey__cards-slider--enabled .evoq-journey__cards-nav-icon {
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+
+  .evoq-journey__cards-nav--prev {
+    margin-left: -10px;
+  }
+
+  .evoq-journey__cards-nav--next {
+    margin-right: -10px;
+  }
+}
+
+/* Scroll-in-view */
+.evoq-journey__header,
+.evoq-journey__stages-bar,
+.evoq-journey__subheader {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.evoq-journey.evoq-section--inview .evoq-journey__header {
+  opacity: 1;
+  transform: none;
+}
+
+.evoq-journey.evoq-section--inview .evoq-journey__stages-bar {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.1s;
+}
+
+.evoq-journey.evoq-section--inview .evoq-journey__subheader {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.18s;
+}
+
+.evoq-journey:not(.evoq-section--inview) .evoq-journey__card {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.evoq-journey.evoq-section--inview .evoq-journey__card {
+  opacity: 1;
+  transform: translateZ(0);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    flex-basis 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.evoq-journey.evoq-section--inview .evoq-journey__card:nth-child(1) { transition-delay: 0.12s; }
+.evoq-journey.evoq-section--inview .evoq-journey__card:nth-child(2) { transition-delay: 0.2s; }
+.evoq-journey.evoq-section--inview .evoq-journey__card:nth-child(3) { transition-delay: 0.28s; }
+.evoq-journey.evoq-section--inview .evoq-journey__card:nth-child(4) { transition-delay: 0.36s; }

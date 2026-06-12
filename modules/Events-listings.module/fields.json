@@ -1,0 +1,1345 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "events"
+}, {
+  "id" : "section_background_image",
+  "name" : "section_background_image",
+  "label" : "Section background image",
+  "help_text" : "Applied to the outer module wrapper on desktop and mobile.",
+  "required" : false,
+  "locked" : false,
+  "responsive" : false,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "https://5230018.fs1.hubspotusercontent-na1.net/hubfs/5230018/raw_assets/public/Myridius%20Theme%20V1/images/events-listings-bg.png",
+    "alt" : "",
+    "size_type" : null,
+    "width" : null,
+    "height" : null,
+    "max_width" : null,
+    "max_height" : null,
+    "loading" : "disabled"
+  }
+}, {
+  "id" : "badge",
+  "name" : "badge",
+  "label" : "Badge",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "WHERE TO FIND US"
+}, {
+  "id" : "title",
+  "name" : "title",
+  "label" : "Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Events"
+}, {
+  "id" : "default_partner_logo",
+  "name" : "default_partner_logo",
+  "label" : "Default partner logo (top-right on cards)",
+  "required" : false,
+  "locked" : false,
+  "responsive" : false,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "https://5230018.fs1.hubspotusercontent-na1.net/hubfs/5230018/raw_assets/public/Myridius%20Theme%20V1/images/events-partner-logo-salesforce.svg",
+    "alt" : "Salesforce",
+    "size_type" : null,
+    "width" : null,
+    "height" : null,
+    "max_width" : null,
+    "max_height" : null,
+    "loading" : "disabled"
+  }
+}, {
+  "id" : "icon_online_webinar",
+  "name" : "icon_online_webinar",
+  "label" : "Icon — Online webinar button",
+  "help_text" : "Optional custom icon (16×16 recommended). Used on the collapsed webinar control.",
+  "required" : false,
+  "locked" : false,
+  "responsive" : false,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "",
+    "alt" : ""
+  }
+}, {
+  "id" : "icon_location",
+  "name" : "icon_location",
+  "label" : "Icon — Location (expanded panel)",
+  "required" : false,
+  "locked" : false,
+  "responsive" : false,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "",
+    "alt" : ""
+  }
+}, {
+  "id" : "icon_booth",
+  "name" : "icon_booth",
+  "label" : "Icon — Booth / mark ID (expanded panel)",
+  "required" : false,
+  "locked" : false,
+  "responsive" : false,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "",
+    "alt" : ""
+  }
+}, {
+  "id" : "data_source",
+  "name" : "data_source",
+  "label" : "Event data source",
+  "help_text" : "Manual: edit cards in the module (works on all HubSpot plans). HubDB: load rows from a HubDB table (requires a paid HubSpot subscription with HubDB).",
+  "required" : false,
+  "locked" : false,
+  "display" : "radio",
+  "choices" : [ [ "manual", "Manual — add events in the module" ], [ "hubdb", "HubDB — fetch events from a table" ] ],
+  "multiple" : false,
+  "reordering_enabled" : true,
+  "preset" : null,
+  "type" : "choice",
+  "display_width" : null,
+  "default" : "manual"
+}, {
+  "id" : "tabs_aria_label",
+  "name" : "tabs_aria_label",
+  "label" : "Tabs aria label",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Filter events"
+}, {
+  "id" : "overflow_close_text",
+  "name" : "overflow_close_text",
+  "label" : "Attendees overflow — close text",
+  "help_text" : "Shown on desktop when expanded attendee profiles are open.",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Close"
+}, {
+  "id" : "filter_tabs",
+  "name" : "filter_tabs",
+  "label" : "Filter tabs",
+  "help_text" : "Add, remove, or reorder event filter tabs. Each tab filters cards by event status (or shows all).",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 6,
+    "sorting_label_field" : "tab_label",
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "filter_tabs.tab_label",
+    "name" : "tab_label",
+    "label" : "Tab label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "All"
+  }, {
+    "id" : "filter_tabs.filter_key",
+    "name" : "filter_key",
+    "label" : "Filter by event status",
+    "help_text" : "Matches each event card's Status field. Choose All to show every event.",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "all", "All events" ], [ "upcoming", "Upcoming" ], [ "past", "Past events" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "all"
+  }, {
+    "id" : "filter_tabs.tab_icon",
+    "name" : "tab_icon",
+    "label" : "Tab icon",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "chart", "Bar chart" ], [ "trend", "Trending up" ], [ "calendar", "Calendar" ], [ "users", "People / network" ], [ "gear", "Calendar with gear" ], [ "custom", "Custom image" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "chart"
+  }, {
+    "id" : "filter_tabs.tab_icon_image",
+    "name" : "tab_icon_image",
+    "label" : "Custom icon image (fallback)",
+    "help_text" : "Used when default/active icon images below are empty.",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : ""
+    }
+  }, {
+    "id" : "filter_tabs.tab_icon_default",
+    "name" : "tab_icon_default",
+    "label" : "Tab icon (default / inactive)",
+    "help_text" : "Desktop tabs only. Icon when this tab is not selected.",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : ""
+    }
+  }, {
+    "id" : "filter_tabs.tab_icon_active",
+    "name" : "tab_icon_active",
+    "label" : "Tab icon (active)",
+    "help_text" : "Desktop tabs only. Icon when this tab is selected (e.g. green #52E081 version).",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : ""
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "tab_label" : "All",
+    "filter_key" : "all",
+    "tab_icon" : "chart"
+  }, {
+    "tab_label" : "Upcoming",
+    "filter_key" : "upcoming",
+    "tab_icon" : "users"
+  }, {
+    "tab_label" : "Past events",
+    "filter_key" : "past",
+    "tab_icon" : "gear"
+  } ]
+}, {
+  "id" : "per_page_label",
+  "name" : "per_page_label",
+  "label" : "Items per page label",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Items per page"
+}, {
+  "id" : "default_per_page",
+  "name" : "default_per_page",
+  "label" : "Default items per page",
+  "required" : false,
+  "locked" : false,
+  "display" : "text",
+  "step" : 1,
+  "type" : "number",
+  "display_width" : null,
+  "default" : 4
+}, {
+  "id" : "per_page_options",
+  "name" : "per_page_options",
+  "label" : "Items per page options",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 6,
+    "sorting_label_field" : null,
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "per_page_options.option_label",
+    "name" : "option_label",
+    "label" : "Option label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "04"
+  }, {
+    "id" : "per_page_options.option_value",
+    "name" : "option_value",
+    "label" : "Option value",
+    "required" : false,
+    "locked" : false,
+    "display" : "text",
+    "step" : 1,
+    "type" : "number",
+    "display_width" : null,
+    "default" : 4
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "option_label" : "04",
+    "option_value" : 4
+  }, {
+    "option_label" : "06",
+    "option_value" : 6
+  }, {
+    "option_label" : "08",
+    "option_value" : 8
+  } ]
+}, {
+  "id" : "range_template",
+  "name" : "range_template",
+  "label" : "Range text (initial; updated by script)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "1-4 of 4 items"
+}, {
+  "id" : "pagination_aria_label",
+  "name" : "pagination_aria_label",
+  "label" : "Pagination aria label",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Events pagination"
+}, {
+  "id" : "back_label",
+  "name" : "back_label",
+  "label" : "Back button label",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Back"
+}, {
+  "id" : "next_label",
+  "name" : "next_label",
+  "label" : "Next button label",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Next"
+}, {
+  "id" : "hubdb_table",
+  "name" : "hubdb_table",
+  "label" : "HubDB table",
+  "help_text" : "Create a table in Marketing → Files and Templates → HubDB. Column names must match the mapping below (defaults work with the included CSV template).",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "data_source",
+    "controlling_value_regex" : "hubdb",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "type" : "hubdbtable",
+  "display_width" : null,
+  "default" : {
+    "id" : null
+  }
+}, {
+  "id" : "hubdb_sort_query",
+  "name" : "hubdb_sort_query",
+  "label" : "HubDB query (optional)",
+  "help_text" : "Example: orderBy=date_day&status__eq=upcoming — leave as orderBy=hs_id for default sort.",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "data_source",
+    "controlling_value_regex" : "hubdb",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "orderBy=hs_id"
+}, {
+  "id" : "hubdb_empty_message",
+  "name" : "hubdb_empty_message",
+  "label" : "Message when no HubDB table is selected",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "data_source",
+    "controlling_value_regex" : "hubdb",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Select a HubDB table in the module settings to display events."
+}, {
+  "id" : "hubdb_col_status",
+  "name" : "hubdb_col_status",
+  "label" : "Column: status (upcoming | past)",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "data_source",
+    "controlling_value_regex" : "hubdb",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "status"
+}, {
+  "id" : "hubdb_col_event_type",
+  "name" : "hubdb_col_event_type",
+  "label" : "Column: event_type (conference | webinar)",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "data_source",
+    "controlling_value_regex" : "hubdb",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "event_type"
+}, {
+  "id" : "hubdb_col_tag_label",
+  "name" : "hubdb_col_tag_label",
+  "label" : "Column: tag_label",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "data_source",
+    "controlling_value_regex" : "hubdb",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "tag_label"
+}, {
+  "id" : "hubdb_col_title",
+  "name" : "hubdb_col_title",
+  "label" : "Column: title",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "data_source",
+    "controlling_value_regex" : "hubdb",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "title"
+}, {
+  "id" : "hubdb_col_description",
+  "name" : "hubdb_col_description",
+  "label" : "Column: description (HTML)",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "data_source",
+    "controlling_value_regex" : "hubdb",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "description"
+}, {
+  "id" : "hubdb_col_logo",
+  "name" : "hubdb_col_logo",
+  "label" : "Column: logo (image)",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "data_source",
+    "controlling_value_regex" : "hubdb",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "logo"
+}, {
+  "id" : "hubdb_col_attending_label",
+  "name" : "hubdb_col_attending_label",
+  "label" : "Column: attending_label",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "data_source",
+    "controlling_value_regex" : "hubdb",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "attending_label"
+}, {
+  "id" : "hubdb_col_attendees_json",
+  "name" : "hubdb_col_attendees_json",
+  "label" : "Column: attendees_json",
+  "help_text" : "Text column with JSON array, e.g. [{\"attendee_name\":\"Jane\",\"role\":\"VP\",\"avatar\":\"https://...\"}]",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "data_source",
+    "controlling_value_regex" : "hubdb",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "attendees_json"
+}, {
+  "id" : "hubdb_col_show_overflow",
+  "name" : "hubdb_col_show_overflow",
+  "label" : "Column: show_overflow (true | false)",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "data_source",
+    "controlling_value_regex" : "hubdb",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "show_overflow"
+}, {
+  "id" : "hubdb_col_overflow_text",
+  "name" : "hubdb_col_overflow_text",
+  "label" : "Column: overflow_text",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "data_source",
+    "controlling_value_regex" : "hubdb",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "overflow_text"
+}, {
+  "id" : "hubdb_col_date_day",
+  "name" : "hubdb_col_date_day",
+  "label" : "Column: date_day",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "data_source",
+    "controlling_value_regex" : "hubdb",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "date_day"
+}, {
+  "id" : "hubdb_col_date_month",
+  "name" : "hubdb_col_date_month",
+  "label" : "Column: date_month",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "data_source",
+    "controlling_value_regex" : "hubdb",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "date_month"
+}, {
+  "id" : "hubdb_col_date_time",
+  "name" : "hubdb_col_date_time",
+  "label" : "Column: date_time",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "data_source",
+    "controlling_value_regex" : "hubdb",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "date_time"
+}, {
+  "id" : "hubdb_col_location_text",
+  "name" : "hubdb_col_location_text",
+  "label" : "Column: location_text",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "data_source",
+    "controlling_value_regex" : "hubdb",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "location_text"
+}, {
+  "id" : "hubdb_col_location_url",
+  "name" : "hubdb_col_location_url",
+  "label" : "Column: location_url",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "data_source",
+    "controlling_value_regex" : "hubdb",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "location_url"
+}, {
+  "id" : "hubdb_col_booth_text",
+  "name" : "hubdb_col_booth_text",
+  "label" : "Column: booth_text",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "data_source",
+    "controlling_value_regex" : "hubdb",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "booth_text"
+}, {
+  "id" : "hubdb_col_online_label",
+  "name" : "hubdb_col_online_label",
+  "label" : "Column: online_label",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "data_source",
+    "controlling_value_regex" : "hubdb",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "online_label"
+}, {
+  "id" : "hubdb_col_cta_text",
+  "name" : "hubdb_col_cta_text",
+  "label" : "Column: cta_text",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "data_source",
+    "controlling_value_regex" : "hubdb",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "cta_text"
+}, {
+  "id" : "hubdb_col_cta_url",
+  "name" : "hubdb_col_cta_url",
+  "label" : "Column: cta_url",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "data_source",
+    "controlling_value_regex" : "hubdb",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "cta_url"
+}, {
+  "id" : "events",
+  "name" : "events",
+  "label" : "Event cards",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 60,
+    "sorting_label_field" : null,
+    "default" : 6
+  },
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "data_source",
+    "controlling_value_regex" : "manual",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "children" : [ {
+    "id" : "events.status",
+    "name" : "status",
+    "label" : "Status (for tabs)",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "upcoming", "Upcoming" ], [ "past", "Past event" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "upcoming"
+  }, {
+    "id" : "events.event_type",
+    "name" : "event_type",
+    "label" : "Event type",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "conference", "Conference" ], [ "webinar", "Webinar" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "webinar"
+  }, {
+    "id" : "events.tag_label",
+    "name" : "tag_label",
+    "label" : "Category tag",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "WEBINAR"
+  }, {
+    "id" : "events.logo",
+    "name" : "logo",
+    "label" : "Partner logo",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : "Partner logo"
+    }
+  }, {
+    "id" : "events.title",
+    "name" : "title",
+    "label" : "Event title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Salesforce World Tour NYC"
+  }, {
+    "id" : "events.description",
+    "name" : "description",
+    "label" : "Description",
+    "required" : false,
+    "locked" : false,
+    "type" : "richtext",
+    "display_width" : null,
+    "default" : "<p>Join us at the Salesforce World Tour in New York. Meet our team and explore how Myridius helps enterprises build intelligent, adaptive systems.</p>"
+  }, {
+    "id" : "events.attending_label",
+    "name" : "attending_label",
+    "label" : "Attending label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "ATTENDING FROM MYRIDIUS"
+  }, {
+    "id" : "events.attendees",
+    "name" : "attendees",
+    "label" : "Attendees",
+    "required" : false,
+    "locked" : false,
+    "occurrence" : {
+      "min" : 0,
+      "max" : 12,
+      "sorting_label_field" : null,
+      "default" : 5
+    },
+    "children" : [ {
+      "id" : "events.attendees.avatar",
+      "name" : "avatar",
+      "label" : "Avatar",
+      "required" : false,
+      "locked" : false,
+      "responsive" : false,
+      "resizable" : true,
+      "show_loading" : false,
+      "type" : "image",
+      "display_width" : null,
+      "default" : {
+        "src" : "",
+        "alt" : ""
+      }
+    }, {
+      "id" : "events.attendees.attendee_name",
+      "name" : "attendee_name",
+      "label" : "Name",
+      "required" : false,
+      "locked" : false,
+      "allow_new_line" : false,
+      "type" : "text",
+      "display_width" : null,
+      "default" : "Jane Cooper"
+    }, {
+      "id" : "events.attendees.role",
+      "name" : "role",
+      "label" : "Role / title",
+      "required" : false,
+      "locked" : false,
+      "allow_new_line" : false,
+      "type" : "text",
+      "display_width" : null,
+      "default" : "VP, Salesforce"
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "display_width" : null,
+    "default" : [ {
+      "avatar" : {
+        "src" : "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop",
+        "alt" : "Jane Cooper"
+      },
+      "attendee_name" : "Jane Cooper",
+      "role" : "VP, Salesforce"
+    }, {
+      "avatar" : {
+        "src" : "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop",
+        "alt" : "Robert Fox"
+      },
+      "attendee_name" : "Robert Fox",
+      "role" : "Director, Cloud"
+    }, {
+      "avatar" : {
+        "src" : "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop",
+        "alt" : "Esther Howard"
+      },
+      "attendee_name" : "Esther Howard",
+      "role" : "Solutions Architect"
+    }, {
+      "avatar" : {
+        "src" : "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop",
+        "alt" : "Cameron Williamson"
+      },
+      "attendee_name" : "Cameron Williamson",
+      "role" : "Product Lead"
+    }, {
+      "avatar" : {
+        "src" : "https://images.unsplash.com/photo-1519345182560-3f3007a77c5a?w=80&h=80&fit=crop",
+        "alt" : "Brooklyn Simmons"
+      },
+      "attendee_name" : "Brooklyn Simmons",
+      "role" : "Engineering Manager"
+    } ]
+  }, {
+    "id" : "events.icon_online",
+    "name" : "icon_online",
+    "label" : "Custom icon — Online webinar (optional)",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : ""
+    }
+  }, {
+    "id" : "events.icon_location",
+    "name" : "icon_location",
+    "label" : "Custom icon — Location (optional)",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : ""
+    }
+  }, {
+    "id" : "events.icon_booth",
+    "name" : "icon_booth",
+    "label" : "Custom icon — Booth / mark ID (optional)",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : ""
+    }
+  }, {
+    "id" : "events.show_overflow",
+    "name" : "show_overflow",
+    "label" : "Show overflow link (+N more)",
+    "required" : false,
+    "locked" : false,
+    "display" : "checkbox",
+    "type" : "boolean",
+    "display_width" : null,
+    "default" : true
+  }, {
+    "id" : "events.overflow_text",
+    "name" : "overflow_text",
+    "label" : "Overflow link text",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "+3"
+  }, {
+    "id" : "events.overflow_close_text",
+    "name" : "overflow_close_text",
+    "label" : "Overflow close text",
+    "help_text" : "Desktop only. Leave blank to use module default.",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : ""
+  }, {
+    "id" : "events.overflow_link",
+    "name" : "overflow_link",
+    "label" : "Overflow link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "display_width" : null,
+    "default" : {
+      "url" : {
+        "href" : "#",
+        "type" : "EXTERNAL"
+      },
+      "open_in_new_tab" : false
+    }
+  }, {
+    "id" : "events.date_day",
+    "name" : "date_day",
+    "label" : "Date – day",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "14"
+  }, {
+    "id" : "events.date_month",
+    "name" : "date_month",
+    "label" : "Date – month & year",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "MAY, 2025"
+  }, {
+    "id" : "events.date_time",
+    "name" : "date_time",
+    "label" : "Time",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "12:00 PM"
+  }, {
+    "id" : "events.location_text",
+    "name" : "location_text",
+    "label" : "Location text",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "New York, NY · Javits Center"
+  }, {
+    "id" : "events.location_link",
+    "name" : "location_link",
+    "label" : "Location link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "display_width" : null,
+    "default" : {
+      "url" : {
+        "href" : "#",
+        "type" : "EXTERNAL"
+      },
+      "open_in_new_tab" : true
+    }
+  }, {
+    "id" : "events.booth_text",
+    "name" : "booth_text",
+    "label" : "Booth text",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Booth #214"
+  }, {
+    "id" : "events.online_label",
+    "name" : "online_label",
+    "label" : "Online webinar button text",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Online webinar"
+  }, {
+    "id" : "events.online_link",
+    "name" : "online_link",
+    "label" : "Online webinar link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "display_width" : null,
+    "default" : {
+      "url" : {
+        "href" : "#",
+        "type" : "EXTERNAL"
+      },
+      "open_in_new_tab" : true
+    }
+  }, {
+    "id" : "events.cta_text",
+    "name" : "cta_text",
+    "label" : "CTA text",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Learn more"
+  }, {
+    "id" : "events.cta_link",
+    "name" : "cta_link",
+    "label" : "CTA link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "display_width" : null,
+    "default" : {
+      "url" : {
+        "href" : "#",
+        "type" : "EXTERNAL"
+      },
+      "open_in_new_tab" : false
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "status" : "upcoming",
+    "event_type" : "conference",
+    "tag_label" : "CONFERENCE",
+    "title" : "Salesforce World Tour NYC",
+    "description" : "<p>Join us at the Salesforce World Tour in New York. Meet our team and explore how Myridius helps enterprises build intelligent, adaptive systems.</p>",
+    "date_day" : "14",
+    "date_month" : "MAY, 2025",
+    "date_time" : "12:00 PM",
+    "location_text" : "New York, NY · Javits Center",
+    "booth_text" : "Booth #214",
+    "show_overflow" : true,
+    "overflow_text" : "+3 More"
+  }, {
+    "status" : "upcoming",
+    "event_type" : "webinar",
+    "tag_label" : "WEBINAR",
+    "title" : "Salesforce World Tour NYC",
+    "description" : "<p>Join us at the Salesforce World Tour in New York. Meet our team and explore how Myridius helps enterprises build intelligent, adaptive systems.</p>",
+    "date_day" : "14",
+    "date_month" : "MAY, 2025",
+    "date_time" : "12:00 PM",
+    "online_label" : "Online webinar",
+    "show_overflow" : true,
+    "overflow_text" : "+3 More"
+  }, {
+    "status" : "upcoming",
+    "event_type" : "conference",
+    "tag_label" : "CONFERENCE",
+    "title" : "Salesforce World Tour NYC",
+    "description" : "<p>Join us at the Salesforce World Tour in New York. Meet our team and explore how Myridius helps enterprises build intelligent, adaptive systems.</p>",
+    "date_day" : "14",
+    "date_month" : "MAY, 2025",
+    "date_time" : "12:00 PM",
+    "location_text" : "New York, NY · Javits Center",
+    "booth_text" : "Booth #214",
+    "show_overflow" : true,
+    "overflow_text" : "+3 More"
+  }, {
+    "status" : "past",
+    "event_type" : "webinar",
+    "tag_label" : "WEBINAR",
+    "title" : "Salesforce World Tour NYC",
+    "description" : "<p>Join us at the Salesforce World Tour in New York. Meet our team and explore how Myridius helps enterprises build intelligent, adaptive systems.</p>",
+    "date_day" : "14",
+    "date_month" : "MAY, 2025",
+    "date_time" : "12:00 PM",
+    "online_label" : "Online webinar",
+    "show_overflow" : true,
+    "overflow_text" : "+3 More",
+    "attendees" : [ {
+      "avatar" : {
+        "src" : "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop",
+        "alt" : "Jane Cooper"
+      },
+      "attendee_name" : "Jane Cooper",
+      "role" : "VP, Salesforce"
+    }, {
+      "avatar" : {
+        "src" : "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop",
+        "alt" : "Robert Fox"
+      },
+      "attendee_name" : "Robert Fox",
+      "role" : "Director, Cloud"
+    }, {
+      "avatar" : {
+        "src" : "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop",
+        "alt" : "Esther Howard"
+      },
+      "attendee_name" : "Esther Howard",
+      "role" : "Solutions Architect"
+    }, {
+      "avatar" : {
+        "src" : "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop",
+        "alt" : "Cameron Williamson"
+      },
+      "attendee_name" : "Cameron Williamson",
+      "role" : "Product Lead"
+    }, {
+      "avatar" : {
+        "src" : "https://images.unsplash.com/photo-1519345182560-3f3007a77c5a?w=80&h=80&fit=crop",
+        "alt" : "Brooklyn Simmons"
+      },
+      "attendee_name" : "Brooklyn Simmons",
+      "role" : "Engineering Manager"
+    } ]
+  }, {
+    "status" : "past",
+    "event_type" : "conference",
+    "tag_label" : "CONFERENCE",
+    "title" : "Salesforce World Tour NYC",
+    "description" : "<p>Join us at the Salesforce World Tour in New York. Meet our team and explore how Myridius helps enterprises build intelligent, adaptive systems.</p>",
+    "date_day" : "14",
+    "date_month" : "MAY, 2025",
+    "date_time" : "12:00 PM",
+    "location_text" : "New York, NY · Javits Center",
+    "booth_text" : "Booth #214",
+    "show_overflow" : true,
+    "overflow_text" : "+3 More",
+    "attendees" : [ {
+      "avatar" : {
+        "src" : "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop",
+        "alt" : "Jane Cooper"
+      },
+      "attendee_name" : "Jane Cooper",
+      "role" : "VP, Salesforce"
+    }, {
+      "avatar" : {
+        "src" : "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop",
+        "alt" : "Robert Fox"
+      },
+      "attendee_name" : "Robert Fox",
+      "role" : "Director, Cloud"
+    }, {
+      "avatar" : {
+        "src" : "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop",
+        "alt" : "Esther Howard"
+      },
+      "attendee_name" : "Esther Howard",
+      "role" : "Solutions Architect"
+    }, {
+      "avatar" : {
+        "src" : "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop",
+        "alt" : "Cameron Williamson"
+      },
+      "attendee_name" : "Cameron Williamson",
+      "role" : "Product Lead"
+    }, {
+      "avatar" : {
+        "src" : "https://images.unsplash.com/photo-1519345182560-3f3007a77c5a?w=80&h=80&fit=crop",
+        "alt" : "Brooklyn Simmons"
+      },
+      "attendee_name" : "Brooklyn Simmons",
+      "role" : "Engineering Manager"
+    } ]
+  }, {
+    "status" : "upcoming",
+    "event_type" : "conference",
+    "tag_label" : "CONFERENCE",
+    "title" : "Salesforce World Tour NYC",
+    "description" : "<p>Join us at the Salesforce World Tour in New York. Meet our team and explore how Myridius helps enterprises build intelligent, adaptive systems.</p>",
+    "date_day" : "14",
+    "date_month" : "MAY, 2025",
+    "date_time" : "12:00 PM",
+    "location_text" : "New York, NY · Javits Center",
+    "booth_text" : "Booth #214",
+    "show_overflow" : true,
+    "overflow_text" : "+3 More"
+  } ]
+} ]

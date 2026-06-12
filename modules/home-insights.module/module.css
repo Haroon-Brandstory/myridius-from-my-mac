@@ -1,0 +1,364 @@
+/* Home — Insights (matches ResourcesInsightsSection + SectionBadge light) */
+
+.home-ins {
+  background-color: #ffffff;
+  padding: 64px 0;
+  overflow: hidden;
+  font-family: 'Montserrat', system-ui, sans-serif;
+}
+
+.home-ins__container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (min-width: 1024px) {
+  .home-ins__container {
+    padding: 0 32px;
+  }
+}
+
+.home-ins__header {
+  max-width: 56rem;
+  margin-bottom: 64px;
+}
+
+.home-ins__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.home-ins__badge-line {
+  display: block;
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  background-color: #194247;
+}
+
+.home-ins__badge-text {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #194247;
+  line-height: 1.2;
+}
+
+.home-ins__heading {
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #0c2226;
+  margin: 0;
+}
+
+.home-ins__track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 32px;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.home-ins__track::-webkit-scrollbar {
+  display: none;
+}
+
+.home-ins__card {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+  width: calc(25% - 18px);
+  height: 400px;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  display: block;
+  text-decoration: none;
+  color: #ffffff;
+  background-color: #0c2226;
+}
+
+.home-ins__card--no-link {
+  cursor: default;
+}
+
+/* CMS photo layer (background-image set inline in module.html) */
+.home-ins__card-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: grayscale(100%);
+  transition: filter 0.7s ease, transform 0.7s ease;
+}
+
+.home-ins__card-media--placeholder {
+  background: linear-gradient(135deg, #194247 0%, #0c2226 60%, #337077 100%);
+  filter: none;
+}
+
+.home-ins__card--has-bg:hover .home-ins__card-media {
+  filter: grayscale(0%);
+  transform: scale(1.05);
+}
+
+.home-ins__card:hover .home-ins__card-media--placeholder {
+  transform: scale(1.05);
+}
+
+.home-ins__card-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom right,
+    rgba(12, 34, 38, 0.6) 0%,
+    rgba(25, 66, 71, 0.75) 45%,
+    rgba(12, 34, 38, 0.7) 100%
+  );
+}
+
+.home-ins__card-category {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  height: 28px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.2);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+/* Card arrow — matches industries-resources (.res__arrow / .res__arrowBtn) */
+.home-ins__card-arrow {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 2;
+  opacity: 0;
+  transform: translateX(8px);
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+.home-ins__card:hover .home-ins__card-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.home-ins__card-arrow-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.home-ins__card-title {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  right: 24px;
+  z-index: 2;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #ffffff;
+  margin: 0;
+}
+
+.home-ins__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  margin-top: 32px;
+}
+
+.home-ins__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border: none;
+  background: transparent;
+  color: #8ca1a3;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.home-ins__nav:hover:not(:disabled),
+.home-ins__nav:focus-visible:not(:disabled) {
+  color: #0c2226;
+}
+
+.home-ins__nav:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.home-ins__pages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  min-height: 40px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .home-ins__pages {
+    gap: 64px;
+  }
+}
+
+.home-ins__pager-count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.home-ins__count-cur {
+  color: #337077;
+}
+
+.home-ins__count-sep,
+.home-ins__count-tot {
+  color: #0c2226;
+  font-weight: 700;
+}
+
+.home-ins__count-sep {
+  padding: 0 4px;
+}
+
+.home-ins__page-num {
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #8ca1a3;
+  background: none;
+  border: none;
+  padding: 8px 2px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.home-ins__page-num:hover:not(.home-ins__page-num--active),
+.home-ins__page-num:focus-visible:not(.home-ins__page-num--active) {
+  color: #556467;
+}
+
+.home-ins__page-num--active {
+  color: #0c2226;
+}
+
+@media only screen and (min-width: 768px) and (max-width: 1024px) {
+  .home-ins__heading {
+    font-size: 40px;
+  }
+
+  .home-ins__card {
+    width: calc(50% - 12px);
+    height: 380px;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .home-ins {
+    padding: 64px 0;
+  }
+
+  .home-ins__container {
+    padding: 0 var(--gutter);
+  }
+
+  /* Outrank `.home-page h2` global mobile scale when needed */
+  .home-page .home-ins .home-ins__heading {
+    font-size: 32px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+  }
+
+  .home-ins__header {
+    margin-bottom: 48px;
+  }
+
+  .home-ins__track {
+    gap: 16px;
+    padding-bottom: 24px;
+  }
+
+  .home-ins__card {
+    width: 85vw;
+    height: 360px;
+  }
+
+  .home-ins__card-title {
+    font-size: 18px;
+  }
+
+  .home-ins__controls {
+    gap: 32px;
+    margin-top: 24px;
+  }
+
+  /* Bare chevrons — no bordered box (matches ResourcesInsightsSection) */
+  .home-ins__nav {
+    flex-shrink: 0;
+    padding: 8px;
+    border: none;
+    border-radius: 0;
+    color: #0c2226;
+    background: transparent;
+  }
+
+  .home-ins__nav svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* Touch devices can "stick" :hover on tap; disable hover-only arrow (matches .res) */
+@media (hover: none) and (pointer: coarse) {
+  .home-ins__card:hover .home-ins__card-arrow {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+}

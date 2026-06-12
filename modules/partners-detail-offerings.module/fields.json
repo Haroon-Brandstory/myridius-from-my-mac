@@ -1,0 +1,125 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "partner-services"
+}, {
+  "id" : "title",
+  "name" : "title",
+  "label" : "Section heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Databricks Services"
+}, {
+  "id" : "services",
+  "name" : "services",
+  "label" : "Service cards",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 8,
+    "sorting_label_field" : null,
+    "default" : 5
+  },
+  "children" : [ {
+    "id" : "services.icon",
+    "name" : "icon",
+    "label" : "Icon",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : null
+    }
+  }, {
+    "id" : "services.icon_filename",
+    "name" : "icon_filename",
+    "label" : "Icon filename (theme asset)",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : ""
+  }, {
+    "id" : "services.title",
+    "name" : "title",
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Service title"
+  }, {
+    "id" : "services.description",
+    "name" : "description",
+    "label" : "Description",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Service description."
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "icon" : {
+      "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/partners-detail-images/icon-migration.svg",
+      "alt" : null
+    },
+    "icon_filename" : "icon-migration.svg",
+    "title" : "Legacy to Databricks Migration",
+    "description" : "Simplify your migration from legacy platforms with automated tools that accurately convert SQL and schemas, while optimizing performance and cost through smart scheduling and load balancing."
+  }, {
+    "icon" : {
+      "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/partners-detail-images/icon-unity.svg",
+      "alt" : null
+    },
+    "icon_filename" : "icon-unity.svg",
+    "title" : "Unity Catalog Services",
+    "description" : "Centralize governance with Unity Catalog to enhance security, compliance, and collaboration. Ensure data quality with lineage tracking and simplified access control."
+  }, {
+    "icon" : {
+      "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/partners-detail-images/icon-lakehouse.svg",
+      "alt" : null
+    },
+    "icon_filename" : "icon-lakehouse.svg",
+    "title" : "Lakehouse in a Month",
+    "description" : "Deploy a fully functional modern lakehouse in just 30 days. Unify data, boost analytics speed, reduce costs, and get ready for scalable GenAI use cases."
+  }, {
+    "icon" : {
+      "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/partners-detail-images/icon-strategy.svg",
+      "alt" : null
+    },
+    "icon_filename" : "icon-strategy.svg",
+    "title" : "Data & AI Strategy",
+    "description" : "Align your data and AI initiatives with business goals. Our strategy services include diagnostics, data quality assessment, and GenAI readiness planning for Databricks."
+  }, {
+    "icon" : {
+      "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/partners-detail-images/icon-genai.svg",
+      "alt" : null
+    },
+    "icon_filename" : "icon-genai.svg",
+    "title" : "GenAI Solutions",
+    "description" : "Power smarter decisions by integrating advanced GenAI models into your Databricks environment. We handle model development, integration, and optimization end-to-end."
+  } ]
+} ]

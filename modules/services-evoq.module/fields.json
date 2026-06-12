@@ -1,0 +1,311 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "svc-evoq"
+}, {
+  "id" : "badge_text",
+  "name" : "badge_text",
+  "label" : "Badge Text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Evoq"
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "The AI-Native Operating Layer"
+}, {
+  "id" : "subtitle",
+  "name" : "subtitle",
+  "label" : "Subtitle",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "<p>An intelligence mesh that connects your context, coordinates execution, and scales what works &mdash; so your enterprise runs on insight, not inertia.</p>"
+}, {
+  "id" : "cta_text",
+  "name" : "cta_text",
+  "label" : "CTA Text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "See How EVOQ Works"
+}, {
+  "id" : "cta_url",
+  "name" : "cta_url",
+  "label" : "CTA Link",
+  "required" : false,
+  "locked" : false,
+  "supported_types" : [ "EXTERNAL", "CONTENT" ],
+  "type" : "url",
+  "display_width" : null,
+  "default" : {
+    "content_id" : null,
+    "href" : "#",
+    "type" : "EXTERNAL"
+  }
+}, {
+  "id" : "cta_icon",
+  "name" : "cta_icon",
+  "label" : "CTA Arrow Icon",
+  "help_text" : "Upload an SVG or PNG (recommended 20×20). Default: File Manager → /services-evoq/icons/",
+  "required" : false,
+  "locked" : false,
+  "responsive" : false,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "https://5230018.fs1.hubspotusercontent-na1.net/hubfs/5230018/services-evoq/icons/services-evoq-cta-arrow.svg",
+    "alt" : "",
+    "size_type" : null,
+    "width" : null,
+    "height" : null,
+    "max_width" : null,
+    "max_height" : null,
+    "loading" : "disabled"
+  }
+}, {
+  "id" : "center_label",
+  "name" : "center_label",
+  "label" : "Center Card Label",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Powered By"
+}, {
+  "id" : "center_title_image",
+  "name" : "center_title_image",
+  "label" : "Center Card Title",
+  "help_text" : "Upload a logo or wordmark image (SVG or PNG recommended).",
+  "required" : false,
+  "locked" : false,
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "",
+    "alt" : "Myridius EVOQ",
+    "size_type" : "auto",
+    "width" : null,
+    "height" : null,
+    "max_width" : null,
+    "max_height" : null,
+    "loading" : "disabled"
+  }
+}, {
+  "id" : "center_subtitle",
+  "name" : "center_subtitle",
+  "label" : "Center Card Subtitle",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Operating layer for autonomous execution"
+}, {
+  "id" : "center_icon",
+  "name" : "center_icon",
+  "label" : "Center Card Icon",
+  "help_text" : "Upload an SVG or PNG (recommended 48×48). Default: File Manager → /services-evoq/icons/",
+  "required" : false,
+  "locked" : false,
+  "responsive" : false,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "https://5230018.fs1.hubspotusercontent-na1.net/hubfs/5230018/services-evoq/icons/services-evoq-center-icon.svg",
+    "alt" : "",
+    "size_type" : null,
+    "width" : null,
+    "height" : null,
+    "max_width" : null,
+    "max_height" : null,
+    "loading" : "disabled"
+  }
+}, {
+  "id" : "center_bg_image",
+  "name" : "center_bg_image",
+  "label" : "Center Card Background Image",
+  "required" : false,
+  "locked" : false,
+  "responsive" : false,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?q=80&w=1080",
+    "alt" : "EVOQ background",
+    "size_type" : null,
+    "width" : null,
+    "height" : null,
+    "max_width" : null,
+    "max_height" : null,
+    "loading" : "disabled"
+  }
+}, {
+  "id" : "cards",
+  "name" : "cards",
+  "label" : "Surrounding Cards",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 4,
+    "sorting_label_field" : null,
+    "default" : 4
+  },
+  "children" : [ {
+    "id" : "cards.icon",
+    "name" : "icon",
+    "label" : "Card Icon",
+    "help_text" : "Upload an SVG or PNG (recommended 28×28). Defaults in File Manager → /services-evoq/icons/",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : "",
+      "size_type" : null,
+      "width" : null,
+      "height" : null,
+      "max_width" : null,
+      "max_height" : null,
+      "loading" : "disabled"
+    }
+  }, {
+    "id" : "cards.title",
+    "name" : "title",
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Card Title"
+  }, {
+    "id" : "cards.subtitle",
+    "name" : "subtitle",
+    "label" : "Subtitle",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Brief description of this capability"
+  }, {
+    "id" : "cards.hover_subtitle",
+    "name" : "hover_subtitle",
+    "label" : "Hover Subtitle",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Expanded detail shown on hover"
+  }, {
+    "id" : "cards.bg_image",
+    "name" : "bg_image",
+    "label" : "Background Image",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : null,
+      "size_type" : null,
+      "width" : null,
+      "height" : null,
+      "max_width" : null,
+      "max_height" : null,
+      "loading" : "disabled"
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "icon" : {
+      "src" : "https://5230018.fs1.hubspotusercontent-na1.net/hubfs/5230018/services-evoq/icons/services-evoq-icon-connected-context.svg",
+      "alt" : "Connected Context"
+    },
+    "title" : "Connected Context",
+    "subtitle" : "Business, customer, policy, and workflow context stay connected.",
+    "hover_subtitle" : "Goals, history, documents, data, and decisions stay connected across every interaction.",
+    "bg_image" : {
+      "src" : "https://images.unsplash.com/photo-1504639725590-34d0984388bd?q=80&w=1080",
+      "alt" : "Connected Context"
+    }
+  }, {
+    "icon" : {
+      "src" : "https://5230018.fs1.hubspotusercontent-na1.net/hubfs/5230018/services-evoq/icons/services-evoq-icon-coordinated-execution.svg",
+      "alt" : "Coordinated Execution"
+    },
+    "title" : "Coordinated Execution",
+    "subtitle" : "AI and human work move in sync across complex workflows.",
+    "hover_subtitle" : "Orchestration keeps work moving across analysis, action, approval, and escalation.",
+    "bg_image" : {
+      "src" : "https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?q=80&w=1080",
+      "alt" : "Coordinated Execution"
+    }
+  }, {
+    "icon" : {
+      "src" : "https://5230018.fs1.hubspotusercontent-na1.net/hubfs/5230018/services-evoq/icons/services-evoq-icon-governed-scale.svg",
+      "alt" : "Governed Scale"
+    },
+    "title" : "Governed Scale",
+    "subtitle" : "Autonomy expands without losing oversight or control.",
+    "hover_subtitle" : "Policies, approvals, auditability, and escalation are built into execution from the start.",
+    "bg_image" : {
+      "src" : "https://images.unsplash.com/photo-1648824572410-2e15e187084c?q=80&w=1080",
+      "alt" : "Governed Scale"
+    }
+  }, {
+    "icon" : {
+      "src" : "https://5230018.fs1.hubspotusercontent-na1.net/hubfs/5230018/services-evoq/icons/services-evoq-icon-reusable-advantage.svg",
+      "alt" : "Reusable Advantage"
+    },
+    "title" : "Reusable Advantage",
+    "subtitle" : "What works once becomes repeatable business capability.",
+    "hover_subtitle" : "Proven patterns, components, and workbenches reused across teams and business units.",
+    "bg_image" : {
+      "src" : "https://images.unsplash.com/photo-1537298786922-e88ba1552bfa?q=80&w=1080",
+      "alt" : "Reusable Advantage"
+    }
+  } ]
+} ]

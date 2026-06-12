@@ -1,0 +1,111 @@
+[ {
+  "id" : "section_settings",
+  "name" : "section_settings",
+  "label" : "Section settings",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "default_active_index",
+    "name" : "default_active_index",
+    "label" : "Default active tab (1 = first tab)",
+    "required" : false,
+    "locked" : false,
+    "display" : "text",
+    "min" : 1,
+    "step" : 1,
+    "type" : "number",
+    "display_width" : null,
+    "default" : 1
+  }, {
+    "id" : "text_color",
+    "name" : "text_color",
+    "label" : "Text color",
+    "required" : false,
+    "locked" : false,
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#1a2b3c",
+      "opacity" : 100
+    }
+  }, {
+    "id" : "max_width",
+    "name" : "max_width",
+    "label" : "Content max width (px)",
+    "required" : false,
+    "locked" : false,
+    "display" : "text",
+    "min" : 320,
+    "step" : 10,
+    "type" : "number",
+    "display_width" : null,
+    "default" : 1200
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : {
+    "default_active_index" : 1,
+    "text_color" : {
+      "color" : "#1a2b3c",
+      "opacity" : 100
+    },
+    "max_width" : 1200
+  }
+}, {
+  "id" : "tabs",
+  "name" : "tabs",
+  "label" : "Tabs",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 12,
+    "sorting_label_field" : "tab_label",
+    "default" : 5
+  },
+  "children" : [ {
+    "id" : "tab_label",
+    "name" : "tab_label",
+    "label" : "Tab label",
+    "required" : true,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Tab title"
+  }, {
+    "id" : "tab_content",
+    "name" : "tab_content",
+    "label" : "Tab content",
+    "required" : false,
+    "locked" : false,
+    "enabled_features" : [ "underline", "lists", "link", "block", "bold", "alignment", "italic", "source_code" ],
+    "type" : "richtext",
+    "display_width" : null,
+    "default" : "<p>Tab content goes here.</p>"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "tab_label" : "Technical Debt Paralysis",
+    "tab_content" : "<p>Legacy systems and accumulated shortcuts slow delivery and increase risk with every release.</p>"
+  }, {
+    "tab_label" : "Performance Degradation",
+    "tab_content" : "<p>Page load times suffered during high-traffic events, directly impacting user experience and conversion rates.</p>"
+  }, {
+    "tab_label" : "Scalability Ceiling",
+    "tab_content" : "<p>Architecture limits prevented handling growth without costly rewrites or downtime.</p>"
+  }, {
+    "tab_label" : "Development Bottleneck",
+    "tab_content" : "<p>Manual processes and fragmented tooling kept teams from shipping at the pace the business needed.</p>"
+  }, {
+    "tab_label" : "Accessibility Gaps",
+    "tab_content" : "<p>Inconsistent patterns and missing semantics excluded users and created compliance exposure.</p>"
+  } ]
+} ]

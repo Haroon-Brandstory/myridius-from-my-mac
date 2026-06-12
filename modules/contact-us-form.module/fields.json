@@ -1,0 +1,464 @@
+[ {
+  "id" : "f311f915-b8f6-efb9-9e2c-8d5d5c1a18fe",
+  "name" : "form_field",
+  "label" : "HubSpot form (submission target)",
+  "help_text" : "Select the HubSpot form that receives submissions. Field property names below must match this form.",
+  "required" : false,
+  "locked" : false,
+  "embed_versions" : [ "v2", "v4" ],
+  "type" : "form",
+  "display_width" : null,
+  "default" : {
+    "form_id" : "48e1988e-811e-4dc1-bf50-0c95909c0f69",
+    "response_type" : "inline_message",
+    "message" : "Thanks for submitting the form.",
+    "form_type" : "HUBSPOT"
+  }
+}, {
+  "id" : "cf72823e-125d-b746-97a2-4b3204ee8ddf",
+  "name" : "hs_portal_id",
+  "label" : "HubSpot portal ID",
+  "help_text" : "Numeric portal ID used for form API submissions.",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "5230018"
+}, {
+  "id" : "cu-form-settings-group",
+  "name" : "form_settings",
+  "label" : "Form button & messages",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "cu-form-submit-text",
+    "name" : "submit_text",
+    "label" : "Submit button text",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Submit"
+  }, {
+    "id" : "cu-form-success-msg",
+    "name" : "success_message",
+    "label" : "Success message",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Thank you! Your message has been received. We'll be in touch within 1 business day."
+  }, {
+    "id" : "cu-form-error-msg",
+    "name" : "error_message",
+    "label" : "Error message",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Something went wrong. Please try again or email us at"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : {
+    "submit_text" : "Submit",
+    "success_message" : "Thank you! Your message has been received. We'll be in touch within 1 business day.",
+    "error_message" : "Something went wrong. Please try again or email us at"
+  }
+}, {
+  "id" : "cu-form-rows",
+  "name" : "form_rows",
+  "label" : "Form fields & rows",
+  "help_text" : "Add, remove, or reorder rows. Use Dropdown field type for selects; add options under each dropdown. Add extra rows for more dropdowns or inputs.",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 20,
+    "sorting_label_field" : "form_rows.row_label",
+    "default" : 5
+  },
+  "children" : [ {
+    "id" : "form_rows.row_label",
+    "name" : "row_label",
+    "label" : "Row name (editor only)",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Form row"
+  }, {
+    "id" : "form_rows.row_layout",
+    "name" : "row_layout",
+    "label" : "Row layout",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "two_column", "Two columns" ], [ "single_column", "Single column (full width)" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "two_column"
+  }, {
+    "id" : "form_rows.fields",
+    "name" : "fields",
+    "label" : "Fields in this row",
+    "required" : false,
+    "locked" : false,
+    "occurrence" : {
+      "min" : 1,
+      "max" : 2,
+      "sorting_label_field" : "fields.field_label",
+      "default" : 2
+    },
+    "children" : [ {
+      "id" : "fields.field_type",
+      "name" : "field_type",
+      "label" : "Field type",
+      "required" : false,
+      "locked" : false,
+      "display" : "select",
+      "choices" : [ [ "text", "Text input" ], [ "email", "Email" ], [ "select", "Dropdown" ], [ "textarea", "Textarea" ] ],
+      "multiple" : false,
+      "reordering_enabled" : true,
+      "preset" : null,
+      "type" : "choice",
+      "display_width" : null,
+      "default" : "text"
+    }, {
+      "id" : "fields.field_label",
+      "name" : "field_label",
+      "label" : "Field label",
+      "required" : false,
+      "locked" : false,
+      "allow_new_line" : false,
+      "type" : "text",
+      "display_width" : null,
+      "default" : "Field label"
+    }, {
+      "id" : "fields.hubspot_property",
+      "name" : "hubspot_property",
+      "label" : "HubSpot property name",
+      "help_text" : "Internal name sent to HubSpot (e.g. firstname, email, jobtitle). Must match your HubSpot form field.",
+      "required" : false,
+      "locked" : false,
+      "allow_new_line" : false,
+      "type" : "text",
+      "display_width" : null,
+      "default" : "field_name"
+    }, {
+      "id" : "fields.required",
+      "name" : "required",
+      "label" : "Required field",
+      "required" : false,
+      "locked" : false,
+      "display" : "checkbox",
+      "type" : "boolean",
+      "display_width" : null,
+      "default" : false
+    }, {
+      "id" : "fields.select_placeholder",
+      "name" : "select_placeholder",
+      "label" : "Dropdown placeholder",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "form_rows.fields.field_type",
+        "controlling_value_regex" : "select",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "allow_new_line" : false,
+      "type" : "text",
+      "display_width" : null,
+      "default" : "Select"
+    }, {
+      "id" : "fields.options",
+      "name" : "options",
+      "label" : "Dropdown options",
+      "required" : false,
+      "locked" : false,
+      "occurrence" : {
+        "min" : 0,
+        "max" : 30,
+        "sorting_label_field" : "options.option_label",
+        "default" : 0
+      },
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "form_rows.fields.field_type",
+        "controlling_value_regex" : "select",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "children" : [ {
+        "id" : "options.option_label",
+        "name" : "option_label",
+        "label" : "Option label",
+        "required" : false,
+        "locked" : false,
+        "allow_new_line" : false,
+        "type" : "text",
+        "display_width" : null,
+        "default" : "Option"
+      }, {
+        "id" : "options.option_value",
+        "name" : "option_value",
+        "label" : "Option value",
+        "help_text" : "Value sent to HubSpot when this option is selected.",
+        "required" : false,
+        "locked" : false,
+        "allow_new_line" : false,
+        "type" : "text",
+        "display_width" : null,
+        "default" : "option_value"
+      } ],
+      "tab" : "CONTENT",
+      "expanded" : false,
+      "group_occurrence_meta" : null,
+      "type" : "group",
+      "display_width" : null
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "display_width" : null
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "row_label" : "Name",
+    "row_layout" : "two_column",
+    "fields" : [ {
+      "field_type" : "text",
+      "field_label" : "FIRST NAME",
+      "hubspot_property" : "firstname",
+      "required" : true
+    }, {
+      "field_type" : "text",
+      "field_label" : "LAST NAME",
+      "hubspot_property" : "lastname",
+      "required" : true
+    } ]
+  }, {
+    "row_label" : "Email",
+    "row_layout" : "single_column",
+    "fields" : [ {
+      "field_type" : "email",
+      "field_label" : "WORK EMAIL ADDRESS",
+      "hubspot_property" : "email",
+      "required" : true
+    } ]
+  }, {
+    "row_label" : "Job & city",
+    "row_layout" : "two_column",
+    "fields" : [ {
+      "field_type" : "select",
+      "field_label" : "JOB TITLE",
+      "hubspot_property" : "jobtitle",
+      "required" : true,
+      "select_placeholder" : "Select",
+      "options" : [ {
+        "option_label" : "C-Suite / Executive",
+        "option_value" : "c-suite"
+      }, {
+        "option_label" : "VP / Director",
+        "option_value" : "vp"
+      }, {
+        "option_label" : "Manager",
+        "option_value" : "manager"
+      }, {
+        "option_label" : "Analyst / Consultant",
+        "option_value" : "analyst"
+      }, {
+        "option_label" : "Individual Contributor",
+        "option_value" : "individual"
+      }, {
+        "option_label" : "Other",
+        "option_value" : "other"
+      } ]
+    }, {
+      "field_type" : "select",
+      "field_label" : "CITY",
+      "hubspot_property" : "city",
+      "required" : true,
+      "select_placeholder" : "Select",
+      "options" : [ {
+        "option_label" : "New York",
+        "option_value" : "new-york"
+      }, {
+        "option_label" : "Iselin, NJ",
+        "option_value" : "iselin"
+      }, {
+        "option_label" : "Chicago",
+        "option_value" : "chicago"
+      }, {
+        "option_label" : "Los Angeles",
+        "option_value" : "los-angeles"
+      }, {
+        "option_label" : "Other",
+        "option_value" : "other"
+      } ]
+    } ]
+  }, {
+    "row_label" : "Company & inquiry",
+    "row_layout" : "two_column",
+    "fields" : [ {
+      "field_type" : "text",
+      "field_label" : "COMPANY",
+      "hubspot_property" : "company",
+      "required" : true
+    }, {
+      "field_type" : "select",
+      "field_label" : "INQUIRY TYPE",
+      "hubspot_property" : "inquiry_type",
+      "required" : false,
+      "select_placeholder" : "Select",
+      "options" : [ {
+        "option_label" : "General Inquiry",
+        "option_value" : "general"
+      }, {
+        "option_label" : "Sales",
+        "option_value" : "sales"
+      }, {
+        "option_label" : "Support",
+        "option_value" : "support"
+      }, {
+        "option_label" : "Partnership",
+        "option_value" : "partnership"
+      }, {
+        "option_label" : "Media / Press",
+        "option_value" : "media"
+      }, {
+        "option_label" : "Careers",
+        "option_value" : "careers"
+      } ]
+    } ]
+  }, {
+    "row_label" : "Comments",
+    "row_layout" : "single_column",
+    "fields" : [ {
+      "field_type" : "textarea",
+      "field_label" : "COMMENTS",
+      "hubspot_property" : "message",
+      "required" : false
+    } ]
+  } ]
+}, {
+  "id" : "dd16f803-7624-9cac-0d7a-16eba2aaf65b",
+  "name" : "heading",
+  "label" : "Heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Let's Talk"
+}, {
+  "id" : "39d5b562-bc7a-88f0-b180-1562e28c0755",
+  "name" : "subtext",
+  "label" : "Subtext",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Tell us what you're trying to solve. We'll connect you with the right team."
+}, {
+  "id" : "b0178a42-967c-c0bd-c8e3-de30a546f1fd",
+  "name" : "response_time",
+  "label" : "Response time badge",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "We typically respond within 1 business day."
+}, {
+  "id" : "6303f181-189a-f6fa-1400-f8be83412f9d",
+  "name" : "routing_note",
+  "label" : "Routing note",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Your inquiry will be reviewed and routed to the right Myridian based on your request."
+}, {
+  "id" : "32fa55cb-0605-b7ce-d2a3-0f259e6ba891",
+  "name" : "contact_email",
+  "label" : "Contact email",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "info@myridius.com"
+}, {
+  "id" : "4179ba17-6d76-5e9d-18cc-9a5a55d50d54",
+  "name" : "hq_address",
+  "label" : "HQ address",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "RCG Global Services (dba Myridius), 99 Wood Avenue South, 9th Floor Iselin, NJ 08830"
+}, {
+  "id" : "11eda5ee-4029-a245-a7d3-0747a4abe2a5",
+  "name" : "breadcrumb_home",
+  "label" : "Breadcrumb home",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "MYRIDIUS"
+}, {
+  "id" : "c6021a2b-0432-46ae-39d9-0ffa333140a5",
+  "name" : "breadcrumb_current",
+  "label" : "Breadcrumb current",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "CONTACT US"
+}, {
+  "id" : "contact_info_label",
+  "name" : "contact_info_label",
+  "label" : "Contact info label",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Contact Us"
+}, {
+  "id" : "hq_label",
+  "name" : "hq_label",
+  "label" : "HQ label",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Corporate Headquarters"
+} ]

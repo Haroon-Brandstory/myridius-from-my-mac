@@ -1,0 +1,276 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "evoq"
+}, {
+  "id" : "badge",
+  "name" : "badge",
+  "label" : "Badge",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "INNOVATION FABRIC"
+}, {
+  "id" : "title",
+  "name" : "title",
+  "label" : "Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Ambition to Impact.\nExperience-Led. Intelligence-Driven."
+}, {
+  "id" : "background_image",
+  "name" : "background_image",
+  "label" : "Background image",
+  "required" : false,
+  "locked" : false,
+  "responsive" : false,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "",
+    "alt" : null,
+    "size_type" : null,
+    "width" : null,
+    "height" : null,
+    "max_width" : null,
+    "max_height" : null,
+    "loading" : "disabled"
+  }
+}, {
+  "id" : "logo_image",
+  "name" : "logo_image",
+  "label" : "Logo image (optional)",
+  "required" : false,
+  "locked" : false,
+  "responsive" : false,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "",
+    "alt" : null,
+    "size_type" : null,
+    "width" : null,
+    "height" : null,
+    "max_width" : null,
+    "max_height" : null,
+    "loading" : "disabled"
+  }
+}, {
+  "id" : "powered_kicker",
+  "name" : "powered_kicker",
+  "label" : "Powered by kicker",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Powered by"
+}, {
+  "id" : "powered_image",
+  "name" : "powered_image",
+  "label" : "Powered by logo",
+  "required" : false,
+  "locked" : false,
+  "responsive" : false,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "",
+    "alt" : "Myridius EVOQ",
+    "size_type" : null,
+    "width" : null,
+    "height" : null,
+    "max_width" : null,
+    "max_height" : null,
+    "loading" : "disabled"
+  }
+}, {
+  "id" : "powered_url",
+  "name" : "powered_url",
+  "label" : "Powered by link",
+  "required" : false,
+  "locked" : false,
+  "supported_types" : [ "EXTERNAL", "CONTENT" ],
+  "type" : "url",
+  "display_width" : null,
+  "default" : {
+    "content_id" : null,
+    "href" : "#",
+    "type" : "EXTERNAL"
+  }
+}, {
+  "id" : "cards",
+  "name" : "cards",
+  "label" : "Cards",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 8,
+    "sorting_label_field" : null,
+    "default" : 4
+  },
+  "children" : [ {
+    "id" : "cards.tag",
+    "name" : "tag",
+    "label" : "Tag",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Lending & Credit"
+  }, {
+    "id" : "cards.title",
+    "name" : "title",
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Commercial Underwriting Workbench"
+  }, {
+    "id" : "cards.description",
+    "name" : "description",
+    "label" : "Description",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "AI-first workbench for faster, traceable commercial credit decisions."
+  }, {
+    "id" : "cards.image",
+    "name" : "image",
+    "label" : "Image",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : null,
+      "size_type" : null,
+      "width" : null,
+      "height" : null,
+      "max_width" : null,
+      "max_height" : null,
+      "loading" : "disabled"
+    }
+  }, {
+    "id" : "cards.outcomes",
+    "name" : "outcomes",
+    "label" : "Outcomes",
+    "required" : false,
+    "locked" : false,
+    "occurrence" : {
+      "min" : 0,
+      "max" : 6,
+      "sorting_label_field" : null,
+      "default" : 3
+    },
+    "children" : [ {
+      "id" : "outcomes.text",
+      "name" : "text",
+      "label" : "Outcome text",
+      "required" : false,
+      "locked" : false,
+      "allow_new_line" : false,
+      "type" : "text",
+      "display_width" : null,
+      "default" : "Faster credit decision cycles"
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "display_width" : null
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "tag" : "Lending & Credit",
+    "title" : "Commercial Underwriting Workbench",
+    "description" : "AI-first workbench for faster, traceable commercial credit decisions.",
+    "outcomes" : [ {
+      "text" : "Faster credit decision cycles"
+    }, {
+      "text" : "Consistent underwriting quality at scale"
+    }, {
+      "text" : "Automated audit-ready documentation"
+    } ],
+    "image" : {
+      "src" : "https://images.unsplash.com/photo-1601785486643-23fc429f18e0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+      "alt" : "Commercial Underwriting Workbench"
+    }
+  }, {
+    "tag" : "Simplify Modernization",
+    "title" : "Code to Clarity",
+    "description" : "AI that reads, documents, modernizes legacy code and auto syncs to Jira and Confluence.",
+    "outcomes" : [ {
+      "text" : "Rapid legacy codebase comprehension"
+    }, {
+      "text" : "System-logic driven modernization roadmap"
+    }, {
+      "text" : "Accelerated rebuild with agentic forward-engineering"
+    } ],
+    "image" : {
+      "src" : "https://images.unsplash.com/photo-1755254533551-032b6e83a309?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+      "alt" : "Code to Clarity"
+    }
+  }, {
+    "tag" : "Client Experience",
+    "title" : "CXM Redefined",
+    "description" : "A unified client intelligence layer that consolidates fragmented relationship data for real-time insights.",
+    "outcomes" : [ {
+      "text" : "Unified client profile across all touchpoints"
+    }, {
+      "text" : "Real-time next-best-action for every segment"
+    }, {
+      "text" : "Measurable uplift in wallet share and retention"
+    } ],
+    "image" : {
+      "src" : "https://images.unsplash.com/photo-1759661966728-4a02e3c6ed91?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+      "alt" : "CXM Redefined"
+    }
+  }, {
+    "tag" : "Decision Intelligence",
+    "title" : "Interactive Insights",
+    "description" : "A conversational analytics layer for financial services leaders for live, exploratory intelligence.",
+    "outcomes" : [ {
+      "text" : "Natural language queries on live business data"
+    }, {
+      "text" : "Cross-domain synthesis: finance, ops, client, risk"
+    }, {
+      "text" : "Insights in minutes, not reporting cycles"
+    } ],
+    "image" : {
+      "src" : "https://images.unsplash.com/photo-1772050138768-2107c6e62a03?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+      "alt" : "Interactive Insights"
+    }
+  } ]
+} ]

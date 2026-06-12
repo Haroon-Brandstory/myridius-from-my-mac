@@ -1,0 +1,32 @@
+<div class="social-sharing">
+  {% if module.share_text %}
+    <span class="social-sharing__share-text">{{ module.share_text }}</span>
+  {% endif %}
+
+  {% for social_link in module.social_links %}
+    {% set social_icon = social_link.social_account %}
+    {% if social_icon == 'facebook-f' %}
+      {% set href = 'https://www.facebook.com/sharer/sharer.php?u=' ~ content.absolute_url|urlencode %}
+    {% elif social_icon == 'twitter' %}
+      {% set href = 'https://twitter.com/intent/tweet?url=' ~ content.absolute_url|urlencode %}
+    {% elif social_icon == 'linkedin-in' %}
+      {% set href = 'https://www.linkedin.com/shareArticle?mini=true&url=' ~ content.absolute_url|urlencode %}
+    {% elif social_icon == 'pinterest-p' %}
+      {% set href = 'https://pinterest.com/pin/create/link/?url=' ~ content.absolute_url|urlencode %}
+    {% elif social_icon == 'envelope' %}
+      {% set href = 'mailto:?body=' ~ content.absolute_url|urlencode %}
+    {% else %}
+      {% set href = content.absolute_url %}
+    {% endif %}
+
+    <a class="social-sharing__link" href="{{ href }}" target="_blank" rel="noopener noreferrer">
+      {% icon
+        extra_classes='social-sharing__icon',
+        name='{{ social_icon }}',
+        purpose='semantic',
+        style='SOLID',
+        title='{{ social_link.accessibility_options.title }}'
+      %}
+    </a>
+  {% endfor %}
+</div>

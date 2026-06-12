@@ -1,0 +1,181 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "careers-why-choose"
+}, {
+  "id" : "background_image",
+  "name" : "background_image",
+  "label" : "Section Background Image (Optional)",
+  "required" : false,
+  "locked" : false,
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "",
+    "alt" : ""
+  }
+}, {
+  "id" : "background_position",
+  "name" : "background_position",
+  "label" : "Section Background Position",
+  "required" : false,
+  "locked" : false,
+  "display" : "select",
+  "choices" : [ [ "center center", "Center" ], [ "center top", "Top" ], [ "center bottom", "Bottom" ] ],
+  "multiple" : false,
+  "reordering_enabled" : true,
+  "preset" : null,
+  "type" : "choice",
+  "display_width" : null,
+  "default" : "center center"
+}, {
+  "id" : "badge_text",
+  "name" : "badge_text",
+  "label" : "Badge Text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Why choose Myridius"
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Why ambitious talent chooses Myridius."
+}, {
+  "id" : "link_text",
+  "name" : "link_text",
+  "label" : "Link Text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "See the journey"
+}, {
+  "id" : "link_url",
+  "name" : "link_url",
+  "label" : "Link URL",
+  "required" : false,
+  "locked" : false,
+  "supported_types" : [ "EXTERNAL", "CONTENT" ],
+  "type" : "url",
+  "display_width" : null,
+  "default" : {
+    "href" : "#",
+    "type" : "EXTERNAL",
+    "content_id" : null
+  }
+}, {
+  "id" : "cards",
+  "name" : "cards",
+  "label" : "Cards",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 6,
+    "sorting_label_field" : "cards.title",
+    "default" : 4
+  },
+  "children" : [ {
+    "id" : "cards.image",
+    "name" : "image",
+    "label" : "Background Image",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : ""
+    }
+  }, {
+    "id" : "cards.title",
+    "name" : "title",
+    "label" : "Card label (uppercase)",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Card title"
+  }, {
+    "id" : "cards.description",
+    "name" : "description",
+    "label" : "Bottom line",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Short description."
+  }, {
+    "id" : "cards.hover_text",
+    "name" : "hover_text",
+    "label" : "Hover text",
+    "help_text" : "Shown when the visitor hovers the card (below the heading and divider).",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : true,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Additional detail shown on hover."
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "title" : "Future-ready",
+    "description" : "Build the next execution layer.",
+    "hover_text" : "Work on systems that connect workflow, decisions, data, and agents instead of another isolated application.",
+    "image" : {
+      "src" : "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
+      "alt" : "AI technology"
+    }
+  }, {
+    "title" : "AI-native",
+    "description" : "Work at the AI-engineering edge.",
+    "hover_text" : "AI is part of the architecture here — shaping how systems respond, route, decide, and improve.",
+    "image" : {
+      "src" : "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=600&q=80",
+      "alt" : "Engineering"
+    }
+  }, {
+    "title" : "Builder-led",
+    "description" : "Grow with serious builders.",
+    "hover_text" : "Join a team that values craft, clarity, and original systems thinking over noise and unnecessary process.",
+    "image" : {
+      "src" : "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80",
+      "alt" : "Office workspace"
+    }
+  }, {
+    "title" : "Real impact",
+    "description" : "See real enterprise impact.",
+    "hover_text" : "Your work shows up in better execution, faster movement, and stronger operating systems for real businesses.",
+    "image" : {
+      "src" : "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
+      "alt" : "Data analytics"
+    }
+  } ]
+} ]

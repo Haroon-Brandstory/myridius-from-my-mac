@@ -1,0 +1,300 @@
+.careers-roles {
+  background: #fff;
+  padding: 100px 0;
+}
+
+.careers-roles__wrap {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  box-sizing: border-box;
+}
+
+.careers-roles__grid {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 64px;
+}
+
+.careers-roles__intro {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 599px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 46px;
+}
+
+.careers-roles__intro-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  width: 100%;
+}
+
+.careers-roles__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.careers-roles__badge-line {
+  width: 24px;
+  height: 2px;
+  background: #194247;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.careers-roles__badge-text {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #194247;
+}
+
+.careers-roles__badge-text p {
+  margin: 0;
+}
+
+.careers-roles__heading {
+  margin: 0;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 115%;
+  letter-spacing: -0.02em;
+  color: #194247;
+}
+
+.careers-roles__heading p {
+  margin: 0;
+}
+
+.careers-roles__description {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: #337077;
+  max-width: 560px;
+}
+
+.careers-roles__description p {
+  margin: 0;
+}
+
+.careers-roles__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.careers-roles__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px 40px;
+  border-radius: 40px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: 1px;
+  border: 1px solid transparent;
+  box-sizing: border-box;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.careers-roles__btn--primary {
+  background: #194247;
+  color: #fff;
+}
+
+.careers-roles__btn--primary:hover {
+  background: #52e081;
+  color: #194247;
+}
+
+.careers-roles__btn--primary:hover .careers-roles__btn-icon path {
+  stroke: #194247;
+}
+
+.careers-roles__btn-icon {
+  display: block;
+  flex-shrink: 0;
+}
+
+.careers-roles__btn--secondary {
+  background: #fff;
+  color: #194247;
+  border: 1.1px solid #194247;
+}
+
+.careers-roles__btn--secondary:hover {
+  background: rgba(25, 66, 71, 0.06);
+}
+
+.careers-roles__list {
+  flex: 0 0 537px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.careers-roles__card {
+  position: relative;
+  display: block;
+  overflow: visible;
+  padding: 18px 56px 18px 20px;
+  min-height: 110px;
+  box-sizing: border-box;
+  background: #f6f3f0;
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.careers-roles__card--static {
+  cursor: default;
+}
+
+@media (min-width: 769px) {
+  .careers-roles__card--static:hover .careers-roles__card-arrow {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    color: #194247;
+  }
+}
+
+a.careers-roles__card:hover,
+a.careers-roles__card:focus-visible {
+  background: #efe9e3;
+  box-shadow: 0 8px 24px rgba(12, 34, 38, 0.08);
+}
+
+.careers-roles__card-copy {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.careers-roles__card-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #194247;
+}
+
+.careers-roles__card-meta {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 28px;
+  color: #8ca1a3;
+}
+
+.careers-roles__card-arrow {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: #337077;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease, color 0.2s ease;
+}
+
+.careers-roles__card-arrow-icon {
+  display: block;
+  width: 36px;
+  height: 36px;
+}
+
+/* Desktop: arrow hidden until card hover */
+@media (min-width: 769px) {
+  .careers-roles__card .careers-roles__card-arrow {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.9);
+  }
+
+  .careers-roles__card:hover .careers-roles__card-arrow,
+  .careers-roles__card:focus-within .careers-roles__card-arrow,
+  .careers-roles__card:focus-visible .careers-roles__card-arrow {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    color: #194247;
+  }
+}
+
+@media (max-width: 1024px) {
+  .careers-roles__grid {
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .careers-roles__intro {
+    max-width: 100%;
+  }
+
+  .careers-roles__list {
+    flex: none;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .careers-roles {
+    padding: 64px 0;
+  }
+
+  .careers-roles__heading {
+    font-size: 36px;
+    line-height: 45px;
+    letter-spacing: -2.4px;
+  }
+
+  .careers-roles__intro {
+    gap: 32px;
+  }
+
+  .careers-roles__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .careers-roles__btn {
+    width: 100%;
+  }
+
+  .careers-roles__card {
+    min-height: auto;
+  }
+
+  .careers-roles__card .careers-roles__card-arrow {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    color: #337077;
+  }
+}

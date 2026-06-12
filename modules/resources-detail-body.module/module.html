@@ -1,0 +1,201 @@
+{% macro render_resource_blocks(blocks) %}
+  {% if blocks %}
+    <div class="res-detail-body__blocks">
+      {% for block in blocks %}
+        {% if block.block_type == 'image' and block.image.src %}
+          <figure class="res-detail-body__figure">
+            <img
+              class="res-detail-body__image"
+              src="{{ block.image.src }}"
+              alt="{{ block.image.alt|default(block.caption)|default('') }}"
+              loading="lazy"
+              decoding="async"
+            >
+            {% if block.caption %}
+              <figcaption class="res-detail-body__caption">{{ block.caption }}</figcaption>
+            {% endif %}
+          </figure>
+        {% elif block.block_type == 'table' %}
+          {% if block.table_columns or block.table_rows %}
+            <div class="res-detail-body__tableWrap">
+              <table class="res-detail-body__table">
+                {% if block.table_columns %}
+                  <thead>
+                    <tr>
+                      {% for col in block.table_columns %}
+                        {% if col.heading %}<th>{{ col.heading }}</th>{% endif %}
+                      {% endfor %}
+                    </tr>
+                  </thead>
+                {% endif %}
+                {% if block.table_rows %}
+                  <tbody>
+                    {% for row in block.table_rows %}
+                      {% if row.cells %}
+                        <tr>
+                          {% for cell in row.cells|split("|") %}
+                            <td>{{ cell|trim }}</td>
+                          {% endfor %}
+                        </tr>
+                      {% endif %}
+                    {% endfor %}
+                  </tbody>
+                {% endif %}
+              </table>
+            </div>
+          {% endif %}
+        {% elif block.block_type == 'quote' and block.quote_text %}
+          <blockquote class="res-detail-body__quote">
+            <p>{{ block.quote_text }}</p>
+            {% if block.quote_source %}<cite>{{ block.quote_source }}</cite>{% endif %}
+          </blockquote>
+        {% elif block.rich_content %}
+          <div class="res-detail-body__content res-detail-body__contentBlock">{{ block.rich_content }}</div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endmacro %}
+
+{% set author_extra = module.author_additional_content|default('')|striptags|trim %}
+{% set author_name = module.author_name|default('')|striptags|trim %}
+{% set author_title = module.author_title|default('')|striptags|trim %}
+{% set author_li = module.author_linkedin.href|default('')|trim %}
+{% set has_author = author_extra or module.author_image.src or author_name or author_title or author_li %}
+{% set dl_text = module.download_btn_text|default('')|striptags|trim %}
+{% set dl_href = module.download_btn_url.href|default('')|trim %}
+{% set show_download_btn = dl_text and dl_href and dl_href != '#' and '{{' not in dl_href %}
+{% set has_download = module.download_card_text or show_download_btn %}
+{% set current_url = content.absolute_url|default(request.full_url)|default('') %}
+{% set li_share = module.linkedin_share_url.href|default('')|trim %}
+{% if not li_share and current_url %}
+  {% set li_share = 'https://www.linkedin.com/shareArticle?mini=true&url=' ~ current_url|urlencode %}
+{% endif %}
+{% set fb_share = module.facebook_share_url.href|default('')|trim %}
+{% if not fb_share and current_url %}
+  {% set fb_share = 'https://www.facebook.com/sharer/sharer.php?u=' ~ current_url|urlencode %}
+{% endif %}
+{% set li_share_icon = module.linkedin_share_icon.src|default('')|trim %}
+{% set fb_share_icon = module.facebook_share_icon.src|default('')|trim %}
+
+<section class="res-detail-body" data-res-detail-body>
+  <div class="res-detail-body__wrap{% if not has_author %} res-detail-body__wrap--centerMain{% endif %}">
+    <div class="res-detail-body__main">
+      {% for section in module.content_sections %}
+        <article class="res-detail-body__section{% if section.show_divider %} has-divider{% endif %}" data-sr>
+          {% if section.badge_text %}
+            <div class="res-detail-body__badge">
+              <span class="res-detail-body__badgeLine" aria-hidden="true"></span>
+              <span class="res-detail-body__badgeText">{{ section.badge_text }}</span>
+            </div>
+          {% endif %}
+
+          {% if section.heading %}
+            <h2 class="res-detail-body__heading">{{ section.heading }}</h2>
+          {% endif %}
+
+          {% if section.section_content %}
+            <div class="res-detail-body__content">{{ section.section_content }}</div>
+          {% endif %}
+
+          {{ render_resource_blocks(section.content_blocks) }}
+
+          {% if section.subsections %}
+            {% for sub in section.subsections %}
+              <div class="res-detail-body__sub">
+                {% if sub.subheading %}
+                  <h3 class="res-detail-body__subhead">{{ sub.subheading }}</h3>
+                {% endif %}
+                {% if sub.sub_content %}
+                  <div class="res-detail-body__content">{{ sub.sub_content }}</div>
+                {% endif %}
+                {{ render_resource_blocks(sub.content_blocks) }}
+                {% if sub.list_type != 'none' and sub.list_items %}
+                  {% if sub.list_type == 'number' %}
+                    <ol class="res-detail-body__list res-detail-body__list--num">
+                      {% for item in sub.list_items %}
+                        {% if item.text %}<li>{{ item.text }}</li>{% endif %}
+                      {% endfor %}
+                    </ol>
+                  {% else %}
+                    <ul class="res-detail-body__list">
+                      {% for item in sub.list_items %}
+                        {% if item.text %}<li>{{ item.text }}</li>{% endif %}
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+                {% endif %}
+              </div>
+            {% endfor %}
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+
+    <aside class="res-detail-body__aside" data-sr="right">
+      <div class="res-detail-body__asideInner">
+        {% if has_author %}
+          <div class="res-detail-body__author{% if not module.author_image.src %} res-detail-body__author--noImage{% endif %}">
+            {% if author_extra %}
+              <div class="res-detail-body__authorExtra">{{ module.author_additional_content }}</div>
+            {% endif %}
+            {% if module.author_image.src %}
+              <div class="res-detail-body__authorMedia">
+                <img class="res-detail-body__authorImg" src="{{ module.author_image.src }}" alt="{{ module.author_image.alt|default(module.author_name) }}" loading="lazy" decoding="async">
+                <span class="res-detail-body__authorBadge">Author</span>
+              </div>
+            {% endif %}
+            <div class="res-detail-body__authorMeta">
+              <div class="res-detail-body__authorText">
+                {% if author_name %}<p class="res-detail-body__authorName">{{ module.author_name }}</p>{% endif %}
+                {% if author_title %}<p class="res-detail-body__authorRole">{{ module.author_title }}</p>{% endif %}
+              </div>
+              {% if author_li %}
+                <a class="res-detail-body__authorSocial" href="{{ author_li }}" target="_blank" rel="noopener noreferrer" aria-label="Author on LinkedIn">
+                  <svg class="res-detail-body__authorSocialIcon" width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="7.25" cy="8.1" r="1.25" fill="#357178"/>
+                    <rect x="6.1" y="10" width="2.3" height="7.8" rx="1.1" fill="#357178"/>
+                    <path d="M11 10h2.2v1.1c.55-.8 1.5-1.35 2.85-1.35 2.3 0 3.65 1.48 3.65 4.18v3.86h-2.35v-3.58c0-1.48-.62-2.33-1.88-2.33-1.28 0-2.12.88-2.12 2.33v3.58H11V10Z" fill="#357178"/>
+                  </svg>
+                </a>
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+
+        {% if has_download %}
+          <div class="res-detail-body__download">
+            {% if module.download_card_text %}
+              <p class="res-detail-body__downloadText">{{ module.download_card_text }}</p>
+            {% endif %}
+            {% if show_download_btn %}
+              <a class="res-detail-body__downloadBtn" href="{{ dl_href }}">
+                <svg class="res-detail-body__downloadIcon" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <path d="M9 3.5v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M6 10.5 9 13.5 12 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                {{ dl_text }}
+              </a>
+            {% endif %}
+          </div>
+        {% endif %}
+
+        <div class="res-detail-body__share">
+          <p class="res-detail-body__shareLabel">{{ module.share_label|default('Share this article') }}</p>
+          <div class="res-detail-body__shareLinks">
+            {% if li_share_icon %}
+              <a class="res-detail-body__shareLink" href="{{ li_share|default('#') }}" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                <img class="res-detail-body__shareIcon" src="{{ li_share_icon }}" alt="{{ module.linkedin_share_icon.alt|default('LinkedIn') }}" loading="lazy" decoding="async">
+              </a>
+            {% endif %}
+            {% if fb_share_icon %}
+              <a class="res-detail-body__shareLink" href="{{ fb_share|default('#') }}" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook">
+                <img class="res-detail-body__shareIcon" src="{{ fb_share_icon }}" alt="{{ module.facebook_share_icon.alt|default('Facebook') }}" loading="lazy" decoding="async">
+              </a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>

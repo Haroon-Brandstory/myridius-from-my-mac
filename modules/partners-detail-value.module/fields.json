@@ -1,0 +1,127 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "partner-value"
+}, {
+  "id" : "intro",
+  "name" : "intro",
+  "label" : "Intro line",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "How we deliver value together"
+}, {
+  "id" : "pillar_icon_size",
+  "name" : "pillar_icon_size",
+  "label" : "Icon size desktop (px)",
+  "required" : false,
+  "locked" : false,
+  "display" : "text",
+  "step" : 1,
+  "type" : "number",
+  "display_width" : null,
+  "default" : 52
+}, {
+  "id" : "pillar_icon_size_mobile",
+  "name" : "pillar_icon_size_mobile",
+  "label" : "Icon size mobile (px)",
+  "required" : false,
+  "locked" : false,
+  "display" : "text",
+  "step" : 1,
+  "type" : "number",
+  "display_width" : null,
+  "default" : 40
+}, {
+  "id" : "pillars",
+  "name" : "pillars",
+  "label" : "Value pillars",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 6,
+    "sorting_label_field" : null,
+    "default" : 4
+  },
+  "children" : [ {
+    "id" : "pillars.icon_image",
+    "name" : "icon_image",
+    "label" : "Icon image",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : ""
+    }
+  }, {
+    "id" : "pillars.icon",
+    "name" : "icon",
+    "label" : "Preset icon",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "innovation", "Innovation" ], [ "context", "Context" ], [ "orchestration", "Orchestration" ], [ "outcomes", "Outcomes" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "innovation"
+  }, {
+    "id" : "pillars.title",
+    "name" : "title",
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Innovation"
+  }, {
+    "id" : "pillars.description",
+    "name" : "description",
+    "label" : "Description",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Accelerate innovation by connecting leading platforms to real enterprise priorities."
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "icon" : "innovation",
+    "title" : "Innovation",
+    "description" : "Bring new capabilities to market faster with proven patterns and accelerators."
+  }, {
+    "icon" : "context",
+    "title" : "Context",
+    "description" : "Align technology decisions to industry, data, and operating-model realities."
+  }, {
+    "icon" : "orchestration",
+    "title" : "Orchestration",
+    "description" : "Connect people, platforms, and processes into one execution model."
+  }, {
+    "icon" : "outcomes",
+    "title" : "Outcomes",
+    "description" : "Measure success by business impact—not activity."
+  } ]
+} ]

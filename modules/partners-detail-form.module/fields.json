@@ -1,0 +1,60 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID (anchor)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "partner-contact-form"
+}, {
+  "id" : "title",
+  "name" : "title",
+  "label" : "Heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Get in Touch"
+}, {
+  "id" : "description",
+  "name" : "description",
+  "label" : "Description",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "<p>Turn strategic priorities into measurable financial outcomes with partners who bring deep platform expertise and execution discipline.</p>"
+}, {
+  "id" : "background_image",
+  "name" : "background_image",
+  "label" : "Background Image (optional)",
+  "required" : false,
+  "locked" : false,
+  "responsive" : false,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "",
+    "alt" : ""
+  }
+}, {
+  "id" : "form_field",
+  "name" : "form_field",
+  "label" : "HubSpot Form",
+  "required" : false,
+  "locked" : false,
+  "embed_versions" : [ "v2", "v4" ],
+  "type" : "form",
+  "display_width" : null,
+  "default" : {
+    "form_id" : "",
+    "response_type" : "inline_message",
+    "message" : "Thanks for reaching out. Our team will be in touch shortly.",
+    "form_type" : "HUBSPOT"
+  }
+} ]

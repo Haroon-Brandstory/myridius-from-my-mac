@@ -1,0 +1,76 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID (anchor)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "resource-download-form"
+}, {
+  "id" : "badge_text",
+  "name" : "badge_text",
+  "label" : "Badge Text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Get the Full Guide"
+}, {
+  "id" : "headline",
+  "name" : "headline",
+  "label" : "Headline",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Download a PDF version of the Everest Whitepaper by filling out this form."
+}, {
+  "id" : "preview_image",
+  "name" : "preview_image",
+  "label" : "PDF Preview Image",
+  "required" : false,
+  "locked" : false,
+  "responsive" : false,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/resource-detail-images/resource-preview.png",
+    "alt" : "Whitepaper preview"
+  }
+}, {
+  "id" : "background_image",
+  "name" : "background_image",
+  "label" : "Background Image",
+  "required" : false,
+  "locked" : false,
+  "responsive" : false,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/resource-detail-images/resource-dark-bg.png",
+    "alt" : ""
+  }
+}, {
+  "id" : "form_field",
+  "name" : "form_field",
+  "label" : "HubSpot Form",
+  "required" : false,
+  "locked" : false,
+  "embed_versions" : [ "v2", "v4" ],
+  "type" : "form",
+  "display_width" : null,
+  "default" : {
+    "form_id" : "",
+    "response_type" : "inline_message",
+    "message" : "Thanks for submitting the form.",
+    "form_type" : "HUBSPOT"
+  }
+} ]

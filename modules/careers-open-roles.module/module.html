@@ -1,0 +1,68 @@
+<section class="careers-roles"{% if module.section_id %} id="{{ module.section_id }}"{% endif %}>
+  <div class="careers-roles__wrap">
+    <div class="careers-roles__grid">
+      <div class="careers-roles__intro">
+        <div class="careers-roles__intro-top">
+          <div class="careers-roles__badge">
+            <span class="careers-roles__badge-line" aria-hidden="true"></span>
+            {% if module.badge_text %}
+              <div class="careers-roles__badge-text">{{ module.badge_text }}</div>
+            {% endif %}
+          </div>
+          {% if module.heading %}
+            <h2 class="careers-roles__heading">{{ module.heading }}</h2>
+          {% endif %}
+        </div>
+        {% if module.description %}
+          <div class="careers-roles__description">{{ module.description }}</div>
+        {% endif %}
+        <div class="careers-roles__actions">
+          {% if module.primary_cta_url.href %}
+            <a class="careers-roles__btn careers-roles__btn--primary" href="{{ module.primary_cta_url.href }}">
+              <span>{{ module.primary_cta_text }}</span>
+              <svg class="careers-roles__btn-icon" width="17" height="17" viewBox="0 0 17.49 17.49" fill="none" aria-hidden="true">
+                <path d="M3.645 8.744H13.847" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.457"/>
+                <path d="M8.745 3.644L13.846 8.744L8.745 13.845" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.457"/>
+              </svg>
+            </a>
+          {% endif %}
+          {% if module.secondary_cta_url.href %}
+            <a class="careers-roles__btn careers-roles__btn--secondary" href="{{ module.secondary_cta_url.href }}">
+              <span>{{ module.secondary_cta_text }}</span>
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="careers-roles__list">
+        {% for role in module.roles %}
+          {% if role.url.href %}
+            <a
+              class="careers-roles__card"
+              href="{{ role.url.href }}"
+              {% if role.link_text %}aria-label="{{ role.link_text }}: {{ role.title }}"{% else %}aria-label="{{ role.title }}"{% endif %}
+            >
+          {% else %}
+            <div class="careers-roles__card careers-roles__card--static">
+          {% endif %}
+            <div class="careers-roles__card-copy">
+              <h3 class="careers-roles__card-title">{{ role.title }}</h3>
+              <p class="careers-roles__card-meta">{{ role.meta }}</p>
+            </div>
+            <span class="careers-roles__card-arrow" aria-hidden="true">
+              <svg class="careers-roles__card-arrow-icon" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="18" cy="18" r="17" stroke="currentColor" stroke-width="1"/>
+                <path d="M13 18h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M20 14l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          {% if role.url.href %}
+            </a>
+          {% else %}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

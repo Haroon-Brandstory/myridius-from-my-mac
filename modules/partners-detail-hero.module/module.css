@@ -1,0 +1,373 @@
+/* Partners detail hero — Figma partner banner */
+
+.pd-hero {
+  background: #fff;
+  overflow: hidden;
+}
+
+.pd-hero__wrap {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: clamp(48px, 7vw, 100px) var(--gutter);
+  box-sizing: border-box;
+}
+
+.pd-hero__row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 24px;
+}
+
+.pd-hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 750px;
+}
+
+/* Breadcrumb */
+.pd-hero__crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 11px;
+  margin: 0;
+}
+
+.pd-hero__crumbLink {
+  font-family: var(--font-family);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #556467;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.pd-hero__crumbLink:hover {
+  color: #194247;
+}
+
+.pd-hero__crumbLink.is-current {
+  color: #337077;
+}
+
+.pd-hero__crumbSep {
+  font-family: var(--font-family);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0.14em;
+  color: rgba(85, 100, 103, 0.4);
+}
+
+/* Heading */
+.pd-hero__heading {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  width: 100%;
+}
+
+.pd-hero__heading-line {
+  font-family: var(--font-family);
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #194247;
+}
+
+.pd-hero__heading-accent {
+  display: block;
+  font-family: var(--font-family);
+  font-size: clamp(32px, 4.8vw, 70px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #194247;
+}
+
+/* Description */
+.pd-hero__description,
+.pd-hero__description p {
+  margin: 0;
+  width: 100%;
+  font-family: var(--font-family);
+  font-size: clamp(16px, 2vw, 24px);
+  font-weight: 400;
+  line-height: 28px;
+  color: #337077;
+}
+
+.pd-hero__description p + p {
+  margin-top: 0.75em;
+}
+
+/* Stats row */
+.pd-hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 14px;
+  width: 100%;
+}
+
+/* Partner wordmark — mobile only (see max-width: 767px) */
+.pd-hero__brand {
+  display: none;
+}
+
+.pd-hero__badge {
+  flex: 0 0 70px;
+  width: 70px;
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.pd-hero__badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.pd-hero__stat {
+  box-sizing: border-box;
+  flex: 0 1 auto;
+  min-width: 0;
+  min-height: 82px;
+  padding: 14px 16px;
+  background: #f6f3f0;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.pd-hero__statValue {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #337077;
+}
+
+.pd-hero__statLabel {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 28px;
+  color: #194247;
+}
+
+/* Hero / partner visual (right column) */
+.pd-hero__media {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  max-width: var(--pd-media-w, 456px);
+  height: var(--pd-media-h-mobile, 180px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+}
+
+.pd-hero__media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 0.35s ease;
+}
+
+/* Scroll reveal */
+.pd-hero [data-sr] {
+  opacity: 1;
+  transform: none;
+}
+
+.pd-hero .is-sr-hidden {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.pd-hero .is-sr-shown {
+  opacity: 1;
+  transform: none;
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pd-hero__media:hover .pd-hero__media-img {
+    transform: scale(1.03);
+  }
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .pd-hero__row {
+    gap: 32px;
+  }
+
+  .pd-hero__stat {
+    flex: 0 1 auto;
+  }
+}
+
+/* Desktop — two columns */
+@media (min-width: 1024px) {
+  .pd-hero__row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .pd-hero__content {
+    gap: 40px;
+    max-width: min(750px, calc(100% - var(--pd-media-w, 456px) - 40px));
+  }
+
+  .pd-hero__media {
+    flex: 0 0 var(--pd-media-w, 456px);
+    width: var(--pd-media-w, 456px);
+    max-width: var(--pd-media-w, 456px);
+    height: var(--pd-media-h, 285px);
+    align-self: center;
+    margin-left: auto;
+  }
+}
+
+/* Mobile — logo, heading, copy, badge, stacked stats (no hero image) */
+@media (max-width: 767px) {
+  .pd-hero__crumb {
+    display: none;
+  }
+
+  .pd-hero__wrap {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .pd-hero__row {
+    gap: 32px;
+  }
+
+  .pd-hero__content {
+    display: contents;
+  }
+
+  .pd-hero__brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    order: 1;
+    width: 100%;
+  }
+
+  .pd-hero__brand-img {
+    display: block;
+    width: auto;
+    max-width: min(220px, 100%);
+    height: auto;
+    max-height: 48px;
+    object-fit: contain;
+  }
+
+  .pd-hero__heading {
+    order: 2;
+    width: 100%;
+  }
+
+  .pd-hero__heading-line,
+  .pd-hero__heading-accent {
+    font-size: 36px;
+    line-height: 1.15;
+  }
+
+  .pd-hero__media {
+    display: none;
+  }
+
+  .pd-hero__description {
+    order: 3;
+    width: 100%;
+  }
+
+  .pd-hero__description,
+  .pd-hero__description p {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .pd-hero__stats {
+    order: 4;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .pd-hero__badge {
+    flex: 0 0 auto;
+    width: 70px;
+    height: 82px;
+    max-width: 70px;
+  }
+
+  .pd-hero__stat {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    padding: 16px;
+  }
+
+  .pd-hero__statValue {
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #337077;
+  }
+
+  .pd-hero__statLabel {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #194247;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .pd-hero__media:hover .pd-hero__media-img {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pd-hero__media-img {
+    transition: none;
+  }
+
+  .pd-hero .is-sr-shown {
+    transition: none;
+  }
+}

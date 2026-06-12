@@ -1,0 +1,107 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "event-why-myridius"
+}, {
+  "id" : "badge_text",
+  "name" : "badge_text",
+  "label" : "Badge Text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Why choose Myridius"
+}, {
+  "id" : "title",
+  "name" : "title",
+  "label" : "Heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Ambition to Impact.\nExperience-Led. Intelligence-Driven."
+}, {
+  "id" : "event_day",
+  "name" : "event_day",
+  "label" : "Event Day",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "14"
+}, {
+  "id" : "event_month_year",
+  "name" : "event_month_year",
+  "label" : "Event Month & Year",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "May, 2025"
+}, {
+  "id" : "event_time",
+  "name" : "event_time",
+  "label" : "Event Time",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "12:00 PM"
+}, {
+  "id" : "location_line_1",
+  "name" : "location_line_1",
+  "label" : "Location line 1",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Empress Events"
+}, {
+  "id" : "location_line_2",
+  "name" : "location_line_2",
+  "label" : "Location line 2",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Pier 40"
+}, {
+  "id" : "image_filename",
+  "name" : "image_filename",
+  "label" : "Image filename (File Manager)",
+  "help_text" : "Photo asset only — not a full section screenshot.",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "event-why.png"
+}, {
+  "id" : "image",
+  "name" : "image",
+  "label" : "Image",
+  "required" : false,
+  "locked" : false,
+  "responsive" : false,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/event-detail-images/event-why.png",
+    "alt" : "Myridius at the event"
+  }
+} ]

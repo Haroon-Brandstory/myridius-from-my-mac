@@ -1,0 +1,132 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "hero"
+}, {
+  "id" : "title",
+  "name" : "title",
+  "label" : "Title (supports inline HTML)",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "Finance, Reengineered<br>for the <span class=\"hero__gradient\">Intelligence</span> Age"
+}, {
+  "id" : "description",
+  "name" : "description",
+  "label" : "Description",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "Myridius helps financial institutions move beyond transformation to true reinvention to be intelligent, adaptive, and future-ready."
+}, {
+  "id" : "primary_button_url",
+  "name" : "primary_button_url",
+  "label" : "Primary button link",
+  "required" : false,
+  "locked" : false,
+  "supported_types" : [ "EXTERNAL", "CONTENT" ],
+  "type" : "url",
+  "display_width" : null,
+  "default" : {
+    "content_id" : null,
+    "href" : "#capabilities",
+    "type" : "EXTERNAL"
+  }
+}, {
+  "id" : "primary_button_text",
+  "name" : "primary_button_text",
+  "label" : "Primary button text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Explore Our Approach"
+}, {
+  "id" : "secondary_button_url",
+  "name" : "secondary_button_url",
+  "label" : "Secondary button link",
+  "required" : false,
+  "locked" : false,
+  "supported_types" : [ "EXTERNAL", "CONTENT" ],
+  "type" : "url",
+  "display_width" : null,
+  "default" : {
+    "content_id" : null,
+    "href" : "#cta",
+    "type" : "EXTERNAL"
+  }
+}, {
+  "id" : "secondary_button_text",
+  "name" : "secondary_button_text",
+  "label" : "Secondary button text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Talk to Our Team"
+}, {
+  "id" : "image",
+  "name" : "image",
+  "label" : "Hero image",
+  "required" : false,
+  "locked" : false,
+  "responsive" : false,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "https://images.unsplash.com/photo-1772112922924-aad44f80d5bc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+    "alt" : "Modern Financial Enterprise"
+  }
+}, {
+  "id" : "image_alt_fallback",
+  "name" : "image_alt_fallback",
+  "label" : "Image alt fallback",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Hero image"
+}, {
+  "id" : "meta_kicker",
+  "name" : "meta_kicker",
+  "label" : "Media card kicker",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Trusted by Financial Services Clients"
+}, {
+  "id" : "meta_title",
+  "name" : "meta_title",
+  "label" : "Media card title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "From Strategy to Production, End to End."
+}, {
+  "id" : "meta_subtitle",
+  "name" : "meta_subtitle",
+  "label" : "Media card subtitle",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Advisory · Engineering · AI · Experience · Platform"
+} ]

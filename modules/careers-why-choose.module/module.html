@@ -1,0 +1,86 @@
+<section class="careers-why"{% if module.section_id %} id="{{ module.section_id }}"{% endif %}>
+  {% if module.background_image.src %}
+    <div
+      class="careers-why__section-bg"
+      style="background-image: url('{{ module.background_image.src }}'); background-position: {{ module.background_position }};"
+      role="img"
+      aria-label="{{ module.background_image.alt|default('') }}"
+    ></div>
+  {% endif %}
+  <div class="careers-why__section-overlay" aria-hidden="true"></div>
+  <div class="careers-why__wrap">
+    <header class="careers-why__header">
+      <div class="careers-why__header-copy">
+        <div class="careers-why__intro">
+          <div class="careers-why__badge">
+            <span class="careers-why__badge-line" aria-hidden="true"></span>
+            <span class="careers-why__badge-text">{{ module.badge_text }}</span>
+          </div>
+          <h2 class="careers-why__heading">{{ module.heading }}</h2>
+        </div>
+      </div>
+      {% if module.link_url.href %}
+        <a class="careers-why__cta" href="{{ module.link_url.href }}">
+          <span class="careers-why__cta-label">{{ module.link_text }}</span>
+          <svg class="careers-why__cta-icon" width="17" height="17" viewBox="0 0 17.49 17.49" fill="none" aria-hidden="true">
+            <path d="M3.645 8.744H13.847" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.457"/>
+            <path d="M8.745 3.644L13.846 8.744L8.745 13.845" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.457"/>
+          </svg>
+        </a>
+      {% endif %}
+    </header>
+
+    <div class="careers-why__slider" data-careers-why-slider>
+      <div class="careers-why__track" data-careers-why-track aria-label="{{ module.heading }}">
+      {% for card in module.cards %}
+        <article
+          class="careers-why__card{% if loop.first %} is-active{% endif %}"
+          data-careers-why-card="{{ loop.index0 }}"
+          tabindex="0"
+          aria-expanded="{{ 'true' if loop.first else 'false' }}"
+        >
+          {% if card.image.src %}
+            <img class="careers-why__card-bg" src="{{ card.image.src }}" alt="" loading="lazy" decoding="async">
+          {% endif %}
+          <div class="careers-why__card-overlay" aria-hidden="true"></div>
+          <div class="careers-why__card-default">
+            <div class="careers-why__card-top">
+              <p class="careers-why__card-label">{{ card.title }}</p>
+            </div>
+            <div class="careers-why__card-bottom">
+              <p class="careers-why__card-desc">{{ card.description }}</p>
+            </div>
+          </div>
+          <div class="careers-why__card-hover">
+            <p class="careers-why__card-hover-title">{{ card.description }}</p>
+            <span class="careers-why__card-hover-rule" aria-hidden="true"></span>
+            {% if card.hover_text %}
+              <p class="careers-why__card-hover-text">{{ card.hover_text }}</p>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+      </div>
+
+      {% if module.cards|length > 1 %}
+        <div class="careers-why__nav" aria-label="Why choose us slider controls">
+          <button class="careers-why__nav-btn" type="button" aria-label="Previous slide" data-careers-why-prev>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="careers-why__count" aria-live="polite">
+            <span class="careers-why__count-cur" data-careers-why-cur>1</span>
+            <span class="careers-why__count-sep">/</span>
+            <span class="careers-why__count-total" data-careers-why-total>{{ module.cards|length }}</span>
+          </div>
+          <button class="careers-why__nav-btn" type="button" aria-label="Next slide" data-careers-why-next>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>

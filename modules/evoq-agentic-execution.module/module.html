@@ -1,0 +1,124 @@
+{% macro evoq_ae_icon(slug, size) %}
+  {% set s = size|default(20) %}
+  {% if slug == 'brain' %}
+    <svg class="evoq-ae__icon" xmlns="http://www.w3.org/2000/svg" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/></svg>
+  {% elif slug == 'zap' %}
+    <svg class="evoq-ae__icon" xmlns="http://www.w3.org/2000/svg" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+  {% elif slug == 'refresh_cw' %}
+    <svg class="evoq-ae__icon" xmlns="http://www.w3.org/2000/svg" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+  {% elif slug == 'trending_up' %}
+    <svg class="evoq-ae__icon" xmlns="http://www.w3.org/2000/svg" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg>
+  {% else %}
+    <svg class="evoq-ae__icon" xmlns="http://www.w3.org/2000/svg" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+  {% endif %}
+{% endmacro %}
+
+<section
+  class="evoq-ae"
+  data-evoq-ae
+  aria-label="Agentic execution with Evoq"
+  {% if module.section_id %}id="{{ module.section_id }}"{% endif %}
+>
+  <div class="evoq-ae__detail" id="evoq-ae-interface" data-ae-detail>
+    <div class="evoq-ae__stickyBar">
+      <div class="evoq-ae__stickyInner">
+        <div class="evoq-ae__pillRail" data-ae-pill-rail>
+          <div class="evoq-ae__pills" role="tablist" aria-label="Section tabs" data-ae-pills>
+            <span class="evoq-ae__pillGlide" data-ae-pill-glide aria-hidden="true"></span>
+            {% for tab in module.tabs %}
+              {% set slug = tab.tab_slug|regex_replace("[^a-z0-9-]+", "-")|lower %}
+              {% set ic = tab.tab_icon_slug|default('auto') %}
+              {% if ic == 'auto' %}
+                {% if slug == 'intelligence' %}{% set ic = 'brain' %}
+                {% elif slug == 'execution' %}{% set ic = 'zap' %}
+                {% elif slug == 'learning' %}{% set ic = 'refresh_cw' %}
+                {% elif slug == 'outcomes' %}{% set ic = 'trending_up' %}
+                {% else %}{% set ic = 'target' %}
+                {% endif %}
+              {% endif %}
+              <button
+                type="button"
+                class="evoq-ae__pill{% if loop.first %} is-active{% endif %}"
+                role="tab"
+                aria-selected="{% if loop.first %}true{% else %}false{% endif %}"
+                aria-controls="evoq-ae-panel-{{ slug }}"
+                id="evoq-ae-pill-{{ loop.index0 }}"
+                data-tab="{{ slug }}"
+                data-ae-pill
+              >
+                {{ evoq_ae_icon(ic, 16) }}
+                <span class="evoq-ae__pillLabel">{{ tab.tab_label }}</span>
+              </button>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="evoq-ae__panelsWrap">
+      {% for tab in module.tabs %}
+        {% set slug = tab.tab_slug|regex_replace("[^a-z0-9-]+", "-")|lower %}
+        {% set ic = tab.tab_icon_slug|default('auto') %}
+        {% if ic == 'auto' %}
+          {% if slug == 'intelligence' %}{% set ic = 'brain' %}
+          {% elif slug == 'execution' %}{% set ic = 'zap' %}
+          {% elif slug == 'learning' %}{% set ic = 'refresh_cw' %}
+          {% elif slug == 'outcomes' %}{% set ic = 'trending_up' %}
+          {% else %}{% set ic = 'target' %}
+          {% endif %}
+        {% endif %}
+        <div
+          class="evoq-ae__panel{% if loop.first %} is-active{% endif %}"
+          id="evoq-ae-panel-{{ slug }}"
+          role="tabpanel"
+          aria-labelledby="evoq-ae-pill-{{ loop.index0 }}"
+          data-panel="{{ slug }}"
+          {% if not loop.first %}hidden{% endif %}
+        >
+          <div class="evoq-ae__panelGrid">
+            <div class="evoq-ae__panelCopy" data-ae-panel-copy>
+              <div class="evoq-ae__chip">
+                {{ evoq_ae_icon(ic, 16) }}
+                <span>{{ tab.tab_label }}</span>
+              </div>
+              <h3 class="evoq-ae__panelTitle">{{ tab.tab_title }}</h3>
+              <p class="evoq-ae__panelDesc">
+                {% set td = tab.tab_description|split("\n") %}
+                {% for line in td %}
+                  {% if not loop.first %}<br>{% endif %}{{ line }}
+                {% endfor %}
+              </p>
+            </div>
+            <div class="evoq-ae__layers" data-ae-layers>
+              {% for layer in tab.layers %}
+                <button
+                  type="button"
+                  class="evoq-ae__layer"
+                  data-ae-layer
+                  aria-expanded="false"
+                >
+                  <span class="evoq-ae__layerRow">
+                    <span class="evoq-ae__layerIconWrap">
+                      {% set lic = layer.layer_icon_slug|default('inherit') %}
+                      {% if lic == 'inherit' %}{% set lic = ic %}{% endif %}
+                      {{ evoq_ae_icon(lic, 16) }}
+                    </span>
+                    <span class="evoq-ae__layerText">
+                      <span class="evoq-ae__layerName">{{ layer.layer_name }}</span>
+                      <span class="evoq-ae__layerDesc">
+                        {% set ld = layer.layer_desc|split("\n") %}
+                        {% for line in ld %}
+                          {% if not loop.first %}<br>{% endif %}{{ line }}
+                        {% endfor %}
+                      </span>
+                    </span>
+                  </span>
+                </button>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

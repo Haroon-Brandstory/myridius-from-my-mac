@@ -1,0 +1,230 @@
+<section
+  class="evoq-runtime"
+  aria-label="Evoq runtime"
+  {% if module.section_id %}id="{{ module.section_id }}"{% endif %}
+>
+  <div class="evoq-runtime__inner">
+    <header class="evoq-runtime__header">
+      <div class="evoq-runtime__eyebrowRow">
+        <span class="evoq-runtime__eyebrowDash" aria-hidden="true"></span>
+        <span class="evoq-runtime__eyebrow">{{ module.eyebrow_text }}</span>
+      </div>
+      <h2 class="evoq-runtime__heading">
+        {{ module.headline_before }}
+        <span class="evoq-runtime__headingAccent">{{ module.headline_highlight }}</span>
+      </h2>
+      <p class="evoq-runtime__intro">{{ module.intro_paragraph }}</p>
+    </header>
+
+    <div class="evoq-runtime__grid">
+      <div class="evoq-runtime__col evoq-runtime__col--left">
+        {% for card in module.left_cards %}
+          <article class="evoq-runtime__sideCard evoq-runtime__sideCard--left evoq-runtime__sideCard--in-{{ loop.index0 }}" style="--evoq-card-offset: {{ card.offset_px|default(0) }}px">
+            <div class="evoq-runtime__sidePattern" aria-hidden="true">
+              <svg width="100%" height="100%" class="evoq-runtime__dotsSvg">
+                <defs>
+                  <pattern id="evoq-runtime-dots-l-{{ loop.index0 }}" width="16" height="16" patternUnits="userSpaceOnUse">
+                    <circle cx="2" cy="2" r="1" fill="#52E081" />
+                  </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#evoq-runtime-dots-l-{{ loop.index0 }})" />
+              </svg>
+            </div>
+            <div class="evoq-runtime__sideTop">
+              <span class="evoq-runtime__sideTag">{{ card.card_tag }}</span>
+              <div class="evoq-runtime__sideIconWrap">
+                {% if card.card_icon.src %}
+                  <img src="{{ card.card_icon.src }}" alt="{{ card.card_icon.alt|default(card.card_tag, true) }}" class="evoq-runtime__sideIconImg" width="12" height="12" loading="lazy">
+                {% elif card.card_icon_kind and card.card_icon_kind != "none" %}
+                  <span class="evoq-runtime__sideIconSvg" aria-hidden="true">
+                    {% if card.card_icon_kind == "bot" %}
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+                    {% elif card.card_icon_kind == "shield" %}
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+                    {% elif card.card_icon_kind == "component" %}
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.536 11.293a1 1 0 0 0 0 1.414l2.376 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/><path d="M2.297 11.293a1 1 0 0 0 0 1.414l2.377 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414L6.088 8.916a1 1 0 0 0-1.414 0z"/><path d="M8.916 17.912a1 1 0 0 0 0 1.415l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.415l-2.377-2.376a1 1 0 0 0-1.414 0z"/><path d="M8.916 4.674a1 1 0 0 0 0 1.414l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/></svg>
+                    {% else %}
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+                    {% endif %}
+                  </span>
+                {% endif %}
+              </div>
+            </div>
+            <div class="evoq-runtime__sideBody">
+              <div class="evoq-runtime__sidePane evoq-runtime__sidePane--default">
+                <h3 class="evoq-runtime__sideTitle">{{ card.card_title }}</h3>
+                <p class="evoq-runtime__sideSub">{{ card.card_subtitle }}</p>
+              </div>
+              <div class="evoq-runtime__sidePane evoq-runtime__sidePane--hover">
+                <div class="evoq-runtime__sideHoverEyebrow">{{ card.card_secondtitle }}</div>
+                <ul class="evoq-runtime__sideBullets">
+                  {% if card.bullet_1 %}<li><span class="evoq-runtime__bulletDot" aria-hidden="true"></span>{{ card.bullet_1 }}</li>{% endif %}
+                  {% if card.bullet_2 %}<li><span class="evoq-runtime__bulletDot" aria-hidden="true"></span>{{ card.bullet_2 }}</li>{% endif %}
+                </ul>
+              </div>
+            </div>
+            <div class="evoq-runtime__sideFoot">
+              <span class="evoq-runtime__sideCode">{{ card.code_label }}</span>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+
+      <div class="evoq-runtime__center">
+        <div class="evoq-runtime__centerGlow" aria-hidden="true"></div>
+
+        <div class="evoq-runtime__circleArea" aria-hidden="false">
+        <div class="evoq-runtime__centerCircle">
+          <div class="evoq-runtime__centerCircleInner">
+            <p class="evoq-runtime__centerCircleTitle">{{ module.center_circle_title }}</p>
+            <p class="evoq-runtime__centerCircleBody">{{ module.center_circle_body }}</p>
+          </div>
+        </div>
+
+        <svg
+          class="evoq-runtime__ringSvg"
+          viewBox="0 0 420 420"
+          fill="none"
+          aria-hidden="true"
+        >
+          <circle class="evoq-runtime__ringOuter" cx="210" cy="210" r="168" />
+          <circle class="evoq-runtime__ringInner" cx="210" cy="210" r="86" />
+          <line class="evoq-runtime__ringLine evoq-runtime__ringLine--0" x1="210" y1="124" x2="210" y2="25" pathLength="1" />
+          <line class="evoq-runtime__ringLine evoq-runtime__ringLine--1" x1="291.791" y1="183.425" x2="385.945" y2="152.832" pathLength="1" />
+          <line class="evoq-runtime__ringLine evoq-runtime__ringLine--2" x1="260.55" y1="279.575" x2="318.74" y2="359.668" pathLength="1" />
+          <line class="evoq-runtime__ringLine evoq-runtime__ringLine--3" x1="159.45" y1="279.575" x2="101.26" y2="359.668" pathLength="1" />
+          <line class="evoq-runtime__ringLine evoq-runtime__ringLine--4" x1="128.209" y1="183.425" x2="34.055" y2="152.832" pathLength="1" />
+        </svg>
+
+        <div class="evoq-runtime__ringIcons" aria-hidden="true">
+          {% for el in module.runtime_elements %}
+            <div class="evoq-runtime__ringIcon" data-ring-icon="{{ loop.index0 }}">
+              {% if el.element_icon == "brain" %}
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg>
+              {% elif el.element_icon == "zap" or el.element_icon == "workflow" %}
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+              {% elif el.element_icon == "refresh-cw" or el.element_icon == "bar-chart" %}
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+              {% elif el.element_icon == "trending-up" %}
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+              {% else %}
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+
+        </div>
+
+        <div class="evoq-runtime__elements evoq-runtime__elements--desktop" data-runtime-elements>
+          {% for el in module.runtime_elements %}
+            <article
+              class="evoq-runtime__element evoq-runtime__element--{{ loop.index0 }}"
+              data-runtime-element="{{ loop.index0 }}"
+              tabindex="0"
+            >
+              <div class="evoq-runtime__elementRow">
+                <div class="evoq-runtime__elementIcon" aria-hidden="true">
+                  {% if el.element_icon == "brain" %}
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg>
+                  {% elif el.element_icon == "zap" or el.element_icon == "workflow" %}
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+                  {% elif el.element_icon == "refresh-cw" or el.element_icon == "bar-chart" %}
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+                  {% elif el.element_icon == "trending-up" %}
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                  {% else %}
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                  {% endif %}
+                </div>
+                <h4 class="evoq-runtime__elementLabel">{{ el.element_label }}</h4>
+              </div>
+              <div class="evoq-runtime__elementDetailWrap">
+                <p class="evoq-runtime__elementDetail">{{ el.element_detail }}</p>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+
+        <div class="evoq-runtime__mobileGrid" data-mobile-grid>
+          {% for el in module.runtime_elements %}
+            <article class="evoq-runtime__mobileCard {% if loop.index0 == 4 %}evoq-runtime__mobileCard--wide{% endif %}" data-mobile-idx="{{ loop.index0 }}" tabindex="0">
+              <div class="evoq-runtime__mobileRow">
+                <span class="evoq-runtime__mobileIcon" aria-hidden="true">
+                  {% if el.element_icon == "brain" %}
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg>
+                  {% elif el.element_icon == "zap" or el.element_icon == "workflow" %}
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+                  {% elif el.element_icon == "refresh-cw" or el.element_icon == "bar-chart" %}
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+                  {% elif el.element_icon == "trending-up" %}
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                  {% else %}
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                  {% endif %}
+                </span>
+                <h4 class="evoq-runtime__mobileLabel">{{ el.element_label }}</h4>
+              </div>
+              <div class="evoq-runtime__mobileDetailWrap">
+                <p class="evoq-runtime__mobileDetail">{{ el.element_detail }}</p>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="evoq-runtime__col evoq-runtime__col--right">
+        {% for card in module.right_cards %}
+          <article class="evoq-runtime__sideCard evoq-runtime__sideCard--right evoq-runtime__sideCard--in-{{ loop.index0 }}" style="--evoq-card-offset: {{ card.offset_px|default(0) }}px">
+            <div class="evoq-runtime__sidePattern" aria-hidden="true">
+              <svg width="100%" height="100%" class="evoq-runtime__dotsSvg">
+                <defs>
+                  <pattern id="evoq-runtime-dots-r-{{ loop.index0 }}" width="16" height="16" patternUnits="userSpaceOnUse">
+                    <circle cx="2" cy="2" r="1" fill="#52E081" />
+                  </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#evoq-runtime-dots-r-{{ loop.index0 }})" />
+              </svg>
+            </div>
+            <div class="evoq-runtime__sideTop">
+              <span class="evoq-runtime__sideTag">{{ card.card_tag }}</span>
+              <div class="evoq-runtime__sideIconWrap">
+                {% if card.card_icon.src %}
+                  <img src="{{ card.card_icon.src }}" alt="{{ card.card_icon.alt|default(card.card_tag, true) }}" class="evoq-runtime__sideIconImg" width="12" height="12" loading="lazy">
+                {% elif card.card_icon_kind and card.card_icon_kind != "none" %}
+                  <span class="evoq-runtime__sideIconSvg" aria-hidden="true">
+                    {% if card.card_icon_kind == "bot" %}
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+                    {% elif card.card_icon_kind == "shield" %}
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+                    {% elif card.card_icon_kind == "component" %}
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.536 11.293a1 1 0 0 0 0 1.414l2.376 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/><path d="M2.297 11.293a1 1 0 0 0 0 1.414l2.377 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414L6.088 8.916a1 1 0 0 0-1.414 0z"/><path d="M8.916 17.912a1 1 0 0 0 0 1.415l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.415l-2.377-2.376a1 1 0 0 0-1.414 0z"/><path d="M8.916 4.674a1 1 0 0 0 0 1.414l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/></svg>
+                    {% else %}
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+                    {% endif %}
+                  </span>
+                {% endif %}
+              </div>
+            </div>
+            <div class="evoq-runtime__sideBody">
+              <div class="evoq-runtime__sidePane evoq-runtime__sidePane--default">
+                <h3 class="evoq-runtime__sideTitle">{{ card.card_title }}</h3>
+                <p class="evoq-runtime__sideSub">{{ card.card_subtitle }}</p>
+              </div>
+              <div class="evoq-runtime__sidePane evoq-runtime__sidePane--hover">
+                <div class="evoq-runtime__sideHoverEyebrow">{{ card.card_secondtitle }}</div>
+                <ul class="evoq-runtime__sideBullets">
+                  {% if card.bullet_1 %}<li><span class="evoq-runtime__bulletDot" aria-hidden="true"></span>{{ card.bullet_1 }}</li>{% endif %}
+                  {% if card.bullet_2 %}<li><span class="evoq-runtime__bulletDot" aria-hidden="true"></span>{{ card.bullet_2 }}</li>{% endif %}
+                </ul>
+              </div>
+            </div>
+            <div class="evoq-runtime__sideFoot">
+              <span class="evoq-runtime__sideCode">{{ card.code_label }}</span>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

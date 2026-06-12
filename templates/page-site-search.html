@@ -1,0 +1,34 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: Page — Site search results
+-->
+{% extends "./layouts/base.html" %}
+{% set pageTitle = "Search results" %}
+
+{% block extra_head %}
+  {{ require_css(get_asset_url("../css/search-results.css")) }}
+{% endblock extra_head %}
+
+{% block body %}
+<main class="myridius-search-results">
+  {% if request.query_dict.term %}
+    {% set search_query = request.query_dict.term %}
+  {% elif request.query_dict.q %}
+    {% set search_query = request.query_dict.q %}
+  {% endif %}
+
+  <header class="myridius-search-results__header">
+    {% if search_query %}
+      <p class="myridius-search-results__label">Search results</p>
+      <h1 class="myridius-search-results__query">{{ search_query|escape_html }}</h1>
+    {% else %}
+      <h1 class="myridius-search-results__query">Search</h1>
+    {% endif %}
+  </header>
+
+  <div class="myridius-search-results__results">
+    {% module "search_results" path="@hubspot/search_results" %}
+  </div>
+</main>
+{% endblock body %}

@@ -1,0 +1,9 @@
+{
+  "global" : false,
+  "content_types" : [ "LANDING_PAGE", "SITE_PAGE" ],
+  "host_template_types" : [ "PAGE" ],
+  "module_id" : 212217910356,
+  "label" : "Services - Resources",
+  "icon" : "module",
+  "is_available_for_new_content" : true
+}

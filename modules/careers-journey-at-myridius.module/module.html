@@ -1,0 +1,58 @@
+<section class="careers-journey"{% if module.section_id %} id="{{ module.section_id }}"{% endif %}>
+  <div class="careers-journey__wrap">
+    <header class="careers-journey__header">
+      <div class="careers-journey__badge">
+        <span class="careers-journey__badge-line" aria-hidden="true"></span>
+        <span class="careers-journey__badge-text">{{ module.badge_text }}</span>
+      </div>
+      <h2 class="careers-journey__heading">{{ module.heading }}</h2>
+    </header>
+
+    <div class="careers-journey__grid">
+      {% for card in module.cards %}
+        <article
+          class="careers-journey__card"
+          tabindex="0"
+          aria-expanded="false"
+          {% if card.url.href %} data-href="{{ card.url.href }}"{% endif %}
+        >
+          {% if card.image.src %}
+            <img class="careers-journey__card-img" src="{{ card.image.src }}" alt="{{ card.image.alt|default(card.title) }}" loading="lazy" decoding="async">
+          {% endif %}
+          <div class="careers-journey__card-overlay" aria-hidden="true"></div>
+
+          <div class="careers-journey__card-default">
+            <div class="careers-journey__card-bottom">
+              <h3 class="careers-journey__card-title">{{ card.title }}</h3>
+              <p class="careers-journey__card-desc">{{ card.description }}</p>
+            </div>
+          </div>
+
+          <div class="careers-journey__card-hover">
+            {% if card.pill_label %}
+              <span class="careers-journey__card-pill">{{ card.pill_label }}</span>
+            {% endif %}
+            <div class="careers-journey__card-hover-head">
+              <p class="careers-journey__card-hover-title">{{ card.description }}</p>
+            </div>
+            <div class="careers-journey__card-hover-body">
+              {% if card.hover_text %}
+                <p class="careers-journey__card-hover-text">{{ card.hover_text }}</p>
+              {% endif %}
+              {% if card.bullets %}
+                <ul class="careers-journey__card-bullets">
+                  {% for item in card.bullets %}
+                    <li class="careers-journey__card-bullet">
+                      <span class="careers-journey__card-bullet-arrow" aria-hidden="true">→</span>
+                      <span class="careers-journey__card-bullet-text">{{ item.bullet_text }}</span>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,89 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "resource-stats-cards"
+}, {
+  "id" : "section_intro",
+  "name" : "section_intro",
+  "label" : "Intro (rich text, optional)",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : ""
+}, {
+  "id" : "cards",
+  "name" : "cards",
+  "label" : "Stat cards",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 4,
+    "max" : 4,
+    "sorting_label_field" : "card_text",
+    "default" : 4
+  },
+  "children" : [ {
+    "id" : "cards.card_icon",
+    "name" : "card_icon",
+    "label" : "Icon",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "trend", "Trend / chart up" ], [ "document", "Document" ], [ "clock", "Clock / time" ], [ "check", "Checkmark" ], [ "custom", "Custom image" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "trend"
+  }, {
+    "id" : "cards.card_icon_image",
+    "name" : "card_icon_image",
+    "label" : "Custom icon image",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : ""
+    }
+  }, {
+    "id" : "cards.card_text",
+    "name" : "card_text",
+    "label" : "Card text (rich text)",
+    "required" : false,
+    "locked" : false,
+    "type" : "richtext",
+    "display_width" : null,
+    "default" : "<p>Stat headline text</p>"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "card_icon" : "trend",
+    "card_text" : "<p>45% Spike in web traffic during pilot</p>"
+  }, {
+    "card_icon" : "document",
+    "card_text" : "<p>Reduced Registration Time</p>"
+  }, {
+    "card_icon" : "clock",
+    "card_text" : "<p>Faster time-to-value for members</p>"
+  }, {
+    "card_icon" : "check",
+    "card_text" : "<p>Higher completion rate on sign-up flows</p>"
+  } ]
+} ]

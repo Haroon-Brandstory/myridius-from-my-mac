@@ -1,0 +1,282 @@
+{% require_css %}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap">
+{% end_require_css %}
+
+{# ── EDITABLE CONTENT FIELDS ── #}
+{% set bh   = module.breadcrumb_home     | default("MYRIDIUS") %}
+{% set bc   = module.breadcrumb_current  | default("CONTACT US") %}
+{% set hdg  = module.heading             | default("Let's Talk") %}
+{% set sub  = module.subtext             | default("Tell us what you're trying to solve. We'll connect you with the right team.") %}
+{% set eml  = module.contact_email       | default("info@myridius.com") %}
+{% set addr = module.hq_address          | default("RCG Global Services (dba Myridius), 99 Wood Avenue South, 9th Floor Iselin, NJ 08830") %}
+{% set jay  = module.contact_info_label | default("Contact us") %}
+{% set hrj  = module.hq_label    | default("Corporate Headquarters") %}
+
+{# ── FORM SETTINGS ── #}
+{% set fs = module.form_settings %}
+{% set submit_text    = fs.submit_text    | default("Submit") if fs else "Submit" %}
+{% set success_message = fs.success_message | default("Thank you! Your message has been received. We'll be in touch within 1 business day.") if fs else "Thank you! Your message has been received. We'll be in touch within 1 business day." %}
+{% set error_message  = fs.error_message  | default("Something went wrong. Please try again or email us at") if fs else "Something went wrong. Please try again or email us at" %}
+
+{# ── HubSpot Credentials ── #}
+{% set hs_portal_id = module.hs_portal_id | default("5230018") %}
+{% set hs_form_guid = module.form_field.form_id if module.form_field and module.form_field.form_id else "48e1988e-811e-4dc1-bf50-0c95909c0f69" %}
+
+{% macro render_form_field(field, row_index, field_index) %}
+  {% set field_id = "myr_field_" ~ row_index ~ "_" ~ field_index %}
+  {% set hs_name = field.hubspot_property | default("field") %}
+  {% set ftype = field.field_type | default("text") %}
+  {% set flabel = field.field_label | default("Field") %}
+  {% set freq = field.required | default(false) %}
+  {% set placeholder = field.select_placeholder | default("Select") %}
+
+  <div class="myr-cu-form__group">
+    <label class="myr-cu-form__label" for="{{ field_id }}">
+      {{ flabel }}{% if freq %}<span class="myr-cu-form__required">*</span>{% endif %}
+    </label>
+
+    {% if ftype == "textarea" %}
+      <textarea
+        id="{{ field_id }}"
+        name="{{ hs_name }}"
+        class="myr-cu-form__textarea"
+        rows="4"
+        data-hubspot-name="{{ hs_name }}"
+        data-field-type="{{ ftype }}"
+        data-required="{{ freq }}"
+        {% if freq %}required aria-required="true"{% endif %}
+      ></textarea>
+
+    {% elif ftype == "select" %}
+      <div class="myr-cu-form__select-wrap">
+        <select
+          id="{{ field_id }}"
+          name="{{ hs_name }}"
+          class="myr-cu-form__select"
+          data-hubspot-name="{{ hs_name }}"
+          data-field-type="{{ ftype }}"
+          data-required="{{ freq }}"
+          {% if freq %}required aria-required="true"{% endif %}
+        >
+          <option value="" disabled selected>{{ placeholder }}</option>
+          {% for opt in field.options %}
+            {% if opt.option_label and opt.option_value %}
+              <option value="{{ opt.option_value }}">{{ opt.option_label }}</option>
+            {% endif %}
+          {% endfor %}
+        </select>
+        <span class="myr-cu-form__select-arrow">&#8964;</span>
+      </div>
+
+    {% elif ftype == "email" %}
+      <input
+        type="email"
+        id="{{ field_id }}"
+        name="{{ hs_name }}"
+        class="myr-cu-form__input"
+        data-hubspot-name="{{ hs_name }}"
+        data-field-type="{{ ftype }}"
+        data-required="{{ freq }}"
+        {% if freq %}required aria-required="true"{% endif %}
+      />
+
+    {% else %}
+      <input
+        type="text"
+        id="{{ field_id }}"
+        name="{{ hs_name }}"
+        class="myr-cu-form__input"
+        data-hubspot-name="{{ hs_name }}"
+        data-field-type="{{ ftype }}"
+        data-required="{{ freq }}"
+        {% if freq %}required aria-required="true"{% endif %}
+      />
+    {% endif %}
+  </div>
+{% endmacro %}
+
+<div class="myr-cu-wrapper">
+  <div class="myr-cu-container">
+
+    <!-- LEFT COLUMN -->
+    <div class="myr-cu-left">
+
+      <nav class="myr-cu-breadcrumb" aria-label="Breadcrumb">
+        <span class="myr-cu-breadcrumb__item">{{ bh }}</span>
+        <span class="myr-cu-breadcrumb__sep">/</span>
+        <span class="myr-cu-breadcrumb__item myr-cu-breadcrumb__item--active">{{ bc }}</span>
+      </nav>
+
+      <h1 class="myr-cu-heading">{{ hdg }}</h1>
+      <p class="myr-cu-subtext">{{ sub }}</p>
+
+      <hr class="myr-cu-divider">
+
+      <div class="myr-cu-contact-info">
+        <p class="myr-cu-contact-info__label">{{ jay }}</p>
+        <a href="mailto:{{ eml }}" class="myr-cu-contact-info__email">{{ eml }}</a>
+      </div>
+
+      <div class="myr-cu-hq">
+        <p class="myr-cu-hq__label">{{ hrj }}</p>
+        <p class="myr-cu-hq__address">{{ addr }}</p>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="myr-cu-right">
+      <div class="myr-cu-form-card">
+        <form class="myr-cu-form" id="myridiusContactForm" novalidate>
+
+          {% for row in module.form_rows %}
+            {% set row_index = loop.index0 %}
+            {% set is_full = row.row_layout == "single_column" %}
+            <div class="myr-cu-form__row{% if is_full %} myr-cu-form__row--full{% endif %}">
+              {% for field in row.fields %}
+                {{ render_form_field(field, row_index, loop.index0) }}
+              {% endfor %}
+            </div>
+          {% endfor %}
+
+          <!-- Submit -->
+          <div class="myr-cu-form__row myr-cu-form__row--full">
+            <button type="submit" class="myr-cu-form__submit">
+              <span class="myr-cu-form__submit-text">{{ submit_text }}</span>
+              <span class="myr-cu-form__submit-loader" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <!-- Messages -->
+          <div class="myr-cu-form__feedback myr-cu-form__feedback--success" id="myrFormSuccess" role="alert" aria-live="polite" style="display:none;">
+            {{ success_message }}
+          </div>
+          <div class="myr-cu-form__feedback myr-cu-form__feedback--error" id="myrFormError" role="alert" aria-live="polite" style="display:none;">
+            {{ error_message }} <a href="mailto:{{ eml }}">{{ eml }}</a>.
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var PORTAL_ID = {{ hs_portal_id|tojson }};
+  var FORM_GUID = {{ hs_form_guid|tojson }};
+
+  function getFieldElements(form) {
+    return Array.prototype.slice.call(
+      form.querySelectorAll('[data-hubspot-name]')
+    );
+  }
+
+  function isRequired(el) {
+    return el.getAttribute('data-required') === 'true' || el.getAttribute('data-required') === 'True';
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var form       = document.getElementById('myridiusContactForm');
+    if (!form) return;
+
+    var fieldEls = getFieldElements(form);
+    var submitBtn  = form.querySelector('.myr-cu-form__submit');
+    var successMsg = document.getElementById('myrFormSuccess');
+    var errorMsg   = document.getElementById('myrFormError');
+
+    function isEmail(v) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+    }
+
+    function markField(el, valid) {
+      el.classList.toggle('myr-cu-invalid', !valid);
+    }
+
+    function validateField(el) {
+      if (!isRequired(el)) return true;
+
+      var v = el.value;
+      var type = el.getAttribute('data-field-type') || 'text';
+
+      if (type === 'email') return isEmail(v);
+      if (type === 'select') return v !== '';
+      return v.trim().length > 0;
+    }
+
+    function validateAll() {
+      var ok = true;
+      fieldEls.forEach(function (el) {
+        var valid = validateField(el);
+        markField(el, valid);
+        if (!valid) ok = false;
+      });
+      return ok;
+    }
+
+    var inputs = form.querySelectorAll('.myr-cu-form__input, .myr-cu-form__select, .myr-cu-form__textarea');
+    inputs.forEach(function (el) {
+      el.addEventListener('input',  function () { el.classList.remove('myr-cu-invalid'); });
+      el.addEventListener('change', function () { el.classList.remove('myr-cu-invalid'); });
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      successMsg.style.display = 'none';
+      errorMsg.style.display   = 'none';
+
+      if (!validateAll()) return;
+
+      submitBtn.classList.add('myr-cu-loading');
+      submitBtn.disabled = true;
+
+      var payloadFields = fieldEls.map(function (el) {
+        var val = el.value || '';
+        var type = el.getAttribute('data-field-type') || 'text';
+        if (type === 'text' || type === 'email' || type === 'textarea') {
+          val = val.trim();
+        }
+        return {
+          name: el.getAttribute('data-hubspot-name') || el.name,
+          value: val
+        };
+      });
+
+      var payload = {
+        fields: payloadFields,
+        context: {
+          pageUri:  window.location.href,
+          pageName: document.title
+        }
+      };
+
+      fetch(
+        'https://api.hsforms.com/submissions/v3/integration/submit/' + PORTAL_ID + '/' + FORM_GUID + '?region=na1',
+        {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify(payload)
+        }
+      )
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function () {
+        submitBtn.classList.remove('myr-cu-loading');
+        submitBtn.disabled = false;
+        successMsg.style.display = 'block';
+        form.reset();
+      })
+      .catch(function () {
+        submitBtn.classList.remove('myr-cu-loading');
+        submitBtn.disabled = false;
+        errorMsg.style.display = 'block';
+      });
+    });
+  });
+})();
+</script>

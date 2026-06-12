@@ -1,0 +1,121 @@
+/* Digital resource stats cards — scoped */
+.drsc {
+  --drsc-font: var(--font-family, "Montserrat", system-ui, -apple-system, sans-serif);
+  --drsc-card-bg: #1a3e3e;
+  --drsc-icon: #52e081;
+  --drsc-text: #ffffff;
+  --drsc-container: min(920px, 100%);
+  --drsc-gutter: clamp(16px, 4vw, 24px);
+  --drsc-gap: clamp(12px, 2vw, 20px);
+  position: relative;
+  padding: clamp(24px, 4vw, 40px) 0;
+  font-family: var(--drsc-font);
+}
+
+.drsc__wrap {
+  max-width: var(--drsc-container);
+  margin: 0 auto;
+  padding: 0 var(--drsc-gutter);
+}
+
+.drsc__intro {
+  margin-bottom: 20px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #556467;
+}
+
+.drsc__intro p {
+  margin: 0 0 12px;
+}
+
+.drsc__intro p:last-child {
+  margin-bottom: 0;
+}
+
+.drsc__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--drsc-gap);
+}
+
+.drsc__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 140px;
+  padding: 28px 20px;
+  background: var(--drsc-card-bg);
+  text-align: center;
+}
+
+.drsc__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--drsc-icon);
+}
+
+.drsc__iconSvg {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+.drsc__iconImg {
+  display: block;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.drsc__text {
+  width: 100%;
+  max-width: 280px;
+  color: var(--drsc-text);
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.drsc__text p {
+  margin: 0;
+}
+
+.drsc__text strong,
+.drsc__text b {
+  font-weight: 700;
+  color: var(--drsc-text);
+}
+
+.drsc__text a {
+  color: var(--drsc-icon);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 599px) {
+  .drsc__grid {
+    gap: 10px;
+  }
+
+  .drsc__card {
+    min-height: 110px;
+    padding: 20px 12px;
+    gap: 10px;
+  }
+
+  .drsc__iconSvg,
+  .drsc__iconImg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .drsc__text {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+}

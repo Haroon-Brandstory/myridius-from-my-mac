@@ -1,0 +1,151 @@
+[ {
+  "id" : "intro_body",
+  "name" : "intro_body",
+  "label" : "Intro Copy",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "<p>Most organizations assume that scaling AI requires more data infrastructure. In reality, the greatest barrier to enterprise AI is often something less visible. Across large enterprises, data exists across hundreds of systems owned by different teams, governed inconsistently, and described using conflicting terminology.</p><p>When organizations attempt to build advanced analytics or AI on top of these environments, they frequently encounter a structural limitation: teams cannot confidently determine what data exists, what it means, or whether it can be trusted. For highly regulated industries such as pharmaceuticals, this challenge becomes even more significant.</p><p>AI initiatives require not only access to large volumes of data but also clear governance, lineage, and contextual understanding. A global pharmaceutical leader encountered this challenge while scaling AI and machine learning initiatives across its enterprise operations.</p>"
+}, {
+  "id" : "background_image",
+  "name" : "background_image",
+  "label" : "Background Image",
+  "required" : false,
+  "locked" : false,
+  "responsive" : false,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/resource-detail-images/resource-dark-bg.png",
+    "alt" : ""
+  }
+}, {
+  "id" : "impact_badge",
+  "name" : "impact_badge",
+  "label" : "Impact Summary Badge",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Impact Summary"
+}, {
+  "id" : "impact_stat",
+  "name" : "impact_stat",
+  "label" : "Impact Stat / Summary",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Unified 10,000+ datasets across 20+ domains and reduced data discovery time by 40–60%, accelerating enterprise AI readiness"
+}, {
+  "id" : "metadata_rows",
+  "name" : "metadata_rows",
+  "label" : "Metadata Rows",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 0,
+    "max" : 6,
+    "sorting_label_field" : null,
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "metadata_rows.icon_image",
+    "name" : "icon_image",
+    "label" : "Icon Image",
+    "help_text" : "Upload or select an icon image. If empty, the module uses the default Figma SVG filename below.",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : ""
+    }
+  }, {
+    "id" : "metadata_rows.icon_filename",
+    "name" : "icon_filename",
+    "label" : "Default Figma Icon Filename",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : ""
+  }, {
+    "id" : "metadata_rows.icon",
+    "name" : "icon",
+    "label" : "Fallback Inline Icon",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "factory", "Industry" ], [ "users", "Employee Count" ], [ "handshake", "Service Offering" ], [ "chart", "Chart" ], [ "buildings", "Enterprise" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "factory"
+  }, {
+    "id" : "metadata_rows.meta_label",
+    "name" : "meta_label",
+    "label" : "Label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Industry"
+  }, {
+    "id" : "metadata_rows.value",
+    "name" : "value",
+    "label" : "Value",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Pharmaceutical"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "icon_image" : {
+      "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/resource-detail-icons/icon-factory.svg",
+      "alt" : "Industry icon"
+    },
+    "icon_filename" : "icon-factory.svg",
+    "icon" : "factory",
+    "meta_label" : "Industry",
+    "value" : "Pharmaceutical"
+  }, {
+    "icon_image" : {
+      "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/resource-detail-icons/icon-users-four.svg",
+      "alt" : "Employee count icon"
+    },
+    "icon_filename" : "icon-users-four.svg",
+    "icon" : "users",
+    "meta_label" : "Employee Count",
+    "value" : "10,000+"
+  }, {
+    "icon_image" : {
+      "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/resource-detail-icons/icon-handshake.svg",
+      "alt" : "Service offering icon"
+    },
+    "icon_filename" : "icon-handshake.svg",
+    "icon" : "handshake",
+    "meta_label" : "Myridius Service Offering",
+    "value" : "Data & AI Strategy"
+  } ]
+} ]

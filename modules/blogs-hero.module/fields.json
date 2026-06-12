@@ -1,0 +1,121 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "blogs-hero"
+}, {
+  "id" : "breadcrumb_primary",
+  "name" : "breadcrumb_primary",
+  "label" : "Breadcrumb primary",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Myridius"
+}, {
+  "id" : "breadcrumb_separator",
+  "name" : "breadcrumb_separator",
+  "label" : "Breadcrumb separator",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "/"
+}, {
+  "id" : "breadcrumb_secondary",
+  "name" : "breadcrumb_secondary",
+  "label" : "Breadcrumb secondary",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Blogs"
+}, {
+  "id" : "heading_line1",
+  "name" : "heading_line1",
+  "label" : "Heading - leading text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "We're in the"
+}, {
+  "id" : "heading_highlight",
+  "name" : "heading_highlight",
+  "label" : "Heading - highlighted word",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "blogs!"
+}, {
+  "id" : "subtitle",
+  "name" : "subtitle",
+  "label" : "Subtitle",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Explore how we're making an impact"
+}, {
+  "id" : "cta_text",
+  "name" : "cta_text",
+  "label" : "Slide CTA text",
+  "help_text" : "Label shown for each slide's read-more link.",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Read More"
+}, {
+  "id" : "slides_count",
+  "name" : "slides_count",
+  "label" : "Number of latest blog slides",
+  "help_text" : "Pulls the most recent published blog posts automatically (max 10). Default is 5.",
+  "required" : false,
+  "locked" : false,
+  "display" : "text",
+  "min" : 1,
+  "max" : 10,
+  "step" : 1,
+  "type" : "number",
+  "display_width" : null,
+  "default" : 5
+}, {
+  "id" : "blog_id",
+  "name" : "blog_id",
+  "label" : "Blog ID (optional)",
+  "help_text" : "Leave as default unless you need a specific HubSpot blog. On blog templates, the current blog is used automatically.",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "default"
+}, {
+  "id" : "autoplay_interval",
+  "name" : "autoplay_interval",
+  "label" : "Autoplay interval (ms)",
+  "help_text" : "Time between automatic slide changes. Set 0 to disable autoplay.",
+  "required" : false,
+  "locked" : false,
+  "display" : "text",
+  "min" : 0,
+  "max" : 60000,
+  "step" : 500,
+  "type" : "number",
+  "display_width" : null,
+  "default" : 8000
+} ]

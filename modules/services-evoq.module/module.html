@@ -1,0 +1,175 @@
+{# ── Services – EVOQ Operating Layer ── #}
+{# Default icons live in HubSpot File Manager: /services-evoq/icons/ #}
+{% set evoq_icons = "https://5230018.fs1.hubspotusercontent-na1.net/hubfs/5230018/services-evoq/icons" %}
+
+{% macro render_center_card() %}
+<div class="svc-evoq__card svc-evoq__card--center" data-sr>
+  <div class="svc-evoq__center-gradient" aria-hidden="true"></div>
+  {% if module.center_bg_image.src %}
+    <img class="svc-evoq__center-overlay"
+         src="{{ module.center_bg_image.src }}"
+         alt=""
+         loading="lazy"
+         decoding="async">
+  {% endif %}
+  <div class="svc-evoq__center-body">
+    <span class="svc-evoq__center-label">{{ module.center_label }}</span>
+    <div class="svc-evoq__center-icon" aria-hidden="true">
+      {% if module.center_icon.src %}
+        <img class="svc-evoq__center-icon-img"
+             src="{{ module.center_icon.src }}"
+             alt="{{ module.center_icon.alt|default('') }}"
+             width="48"
+             height="48"
+             loading="lazy"
+             decoding="async">
+      {% else %}
+        <img class="svc-evoq__center-icon-img"
+             src="{{ evoq_icons }}/services-evoq-center-icon.svg"
+             alt=""
+             width="48"
+             height="48"
+             loading="lazy"
+             decoding="async">
+      {% endif %}
+    </div>
+    {% if module.center_title_image.src %}
+      {% set title_img = module.center_title_image %}
+      {% set title_size_attrs = '' %}
+      {% set title_style = '' %}
+      {% if title_img.width %}{% set title_size_attrs = title_size_attrs ~ ' width="' ~ title_img.width|escape_attr ~ '"' %}{% endif %}
+      {% if title_img.height %}{% set title_size_attrs = title_size_attrs ~ ' height="' ~ title_img.height|escape_attr ~ '"' %}{% endif %}
+      {% if title_img.size_type == 'auto' %}
+        {% set title_style = 'max-width: 100%; height: auto;' %}
+      {% elif title_img.size_type == 'auto_custom_max' %}
+        {% if title_img.max_width %}{% set title_style = 'max-width: ' ~ title_img.max_width ~ 'px; height: auto;' %}{% else %}{% set title_style = 'max-width: 100%; height: auto;' %}{% endif %}
+      {% elif title_img.width or title_img.height %}
+        {% if title_img.width %}{% set title_style = title_style ~ 'width: ' ~ title_img.width ~ 'px;' %}{% endif %}
+        {% if title_img.height %}{% set title_style = title_style ~ 'height: ' ~ title_img.height ~ 'px;' %}{% endif %}
+      {% endif %}
+      <img
+        class="svc-evoq__center-title"
+        src="{{ title_img.src|escape_url }}"
+        alt="{{ title_img.alt|default('')|escape_attr }}"
+        {{ title_size_attrs }}
+        {% if title_style %}style="{{ title_style|escape_attr }}"{% endif %}
+        loading="lazy"
+        decoding="async"
+      >
+    {% endif %}
+    <p class="svc-evoq__center-sub">{{ module.center_subtitle }}</p>
+  </div>
+</div>
+{% endmacro %}
+
+<section class="svc-evoq"{% if module.section_id %} id="{{ module.section_id }}"{% endif %}>
+  <div class="svc-evoq__wrap">
+
+    {# ── Header ── #}
+    <header class="svc-evoq__header" data-sr>
+      <div class="svc-evoq__badge">
+        <span class="svc-evoq__badge-line" aria-hidden="true"></span>
+        <span class="svc-evoq__badge-text">{{ module.badge_text }}</span>
+      </div>
+      <h2 class="svc-evoq__title">{{ module.heading }}</h2>
+      <div class="svc-evoq__subtitle">{{ module.subtitle }}</div>
+      {% if module.cta_url.href %}
+        <a class="svc-evoq__cta" href="{{ module.cta_url.href }}">
+          <span>{{ module.cta_text }}</span>
+          {% if module.cta_icon.src %}
+            <img class="svc-evoq__cta-icon"
+                 src="{{ module.cta_icon.src }}"
+                 alt=""
+                 width="20"
+                 height="20"
+                 loading="lazy"
+                 decoding="async"
+                 aria-hidden="true">
+          {% else %}
+            <img class="svc-evoq__cta-icon"
+                 src="{{ evoq_icons }}/services-evoq-cta-arrow.svg"
+                 alt=""
+                 width="20"
+                 height="20"
+                 loading="lazy"
+                 decoding="async"
+                 aria-hidden="true">
+          {% endif %}
+        </a>
+      {% endif %}
+    </header>
+
+    {# ── Bento Grid ── #}
+    <div class="svc-evoq__grid" data-sr>
+      {% for card in module.cards %}
+        {% if loop.index0 == 1 %}
+          {{ render_center_card() }}
+        {% endif %}
+        <div class="svc-evoq__card svc-evoq__card--item" data-sr>
+          <div class="svc-evoq__item-bg" aria-hidden="true"></div>
+          {% if card.bg_image.src %}
+            <img class="svc-evoq__item-overlay"
+                 src="{{ card.bg_image.src }}"
+                 alt=""
+                 loading="lazy"
+                 decoding="async">
+          {% endif %}
+          <div class="svc-evoq__item-body">
+            <div class="svc-evoq__item-icon">{% if card.icon.src %}
+                <img class="svc-evoq__item-icon-img"
+                     src="{{ card.icon.src }}"
+                     alt="{{ card.icon.alt|default(card.title) }}"
+                     width="28"
+                     height="28"
+                     loading="lazy"
+                     decoding="async">
+              {% elif loop.index0 == 0 %}
+                <img class="svc-evoq__item-icon-img"
+                     src="{{ evoq_icons }}/services-evoq-icon-connected-context.svg"
+                     alt="{{ card.title }}"
+                     width="28"
+                     height="28"
+                     loading="lazy"
+                     decoding="async">
+              {% elif loop.index0 == 1 %}
+                <img class="svc-evoq__item-icon-img"
+                     src="{{ evoq_icons }}/services-evoq-icon-coordinated-execution.svg"
+                     alt="{{ card.title }}"
+                     width="28"
+                     height="28"
+                     loading="lazy"
+                     decoding="async">
+              {% elif loop.index0 == 2 %}
+                <img class="svc-evoq__item-icon-img"
+                     src="{{ evoq_icons }}/services-evoq-icon-governed-scale.svg"
+                     alt="{{ card.title }}"
+                     width="28"
+                     height="28"
+                     loading="lazy"
+                     decoding="async">
+              {% else %}
+                <img class="svc-evoq__item-icon-img"
+                     src="{{ evoq_icons }}/services-evoq-icon-reusable-advantage.svg"
+                     alt="{{ card.title }}"
+                     width="28"
+                     height="28"
+                     loading="lazy"
+                     decoding="async">
+              {% endif %}</div>
+            <h3 class="svc-evoq__item-title">{{ card.title }}</h3>
+            <div class="svc-evoq__item-sub">
+              <span class="svc-evoq__item-sub-default">{{ card.subtitle }}</span>
+              <span class="svc-evoq__item-sub-hover">{{ card.hover_subtitle }}</span>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+
+      {# Fallback: render center even when fewer than 2 cards #}
+      {% if module.cards|length < 2 %}
+        {{ render_center_card() }}
+      {% endif %}
+    </div>
+
+  </div>
+</section>

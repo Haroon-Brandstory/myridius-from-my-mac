@@ -1,0 +1,163 @@
+[ {
+  "id" : "badge_text",
+  "name" : "badge_text",
+  "label" : "Badge Text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Trusted Expertise with Measurable Impact"
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Driving Enterprise Transformation Through Human and AI Collaboration"
+}, {
+  "id" : "description",
+  "name" : "description",
+  "label" : "Description",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "<p>With deep industry expertise and experience across enterprise ecosystems, we help organizations align people, processes, data, and AI to deliver scalable solutions, accelerate innovation, and achieve measurable business outcomes.</p>"
+}, {
+  "id" : "features",
+  "name" : "features",
+  "label" : "Features",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 6,
+    "sorting_label_field" : null,
+    "default" : 6
+  },
+  "children" : [ {
+    "id" : "features.icon_image",
+    "name" : "icon_image",
+    "label" : "Icon Image",
+    "help_text" : "Upload or select an icon image. If empty, the module uses the uploaded default SVG filename below.",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : ""
+    }
+  }, {
+    "id" : "features.icon_filename",
+    "name" : "icon_filename",
+    "label" : "Default Figma Icon Filename",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : ""
+  }, {
+    "id" : "features.icon",
+    "name" : "icon",
+    "label" : "Fallback Inline Icon",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "chart_line", "Outcome Driven" ], [ "chart_bar", "Rapid Value" ], [ "buildings", "Enterprise Scale" ], [ "user_gear", "Deep Expertise" ], [ "plugs", "Connected Systems" ], [ "hard_drives", "AI-Native Engineering" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "chart_line"
+  }, {
+    "id" : "features.title",
+    "name" : "title",
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Outcome Driven"
+  }, {
+    "id" : "features.description",
+    "name" : "description",
+    "label" : "Description",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Roadmaps anchored to measurable business outcomes."
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "icon_image" : {
+      "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/resource-detail-uploaded-icons/resource_impact_outcome.svg",
+      "alt" : "Outcome driven icon"
+    },
+    "icon_filename" : "resource_impact_outcome.svg",
+    "icon" : "chart_line",
+    "title" : "Outcome Driven",
+    "description" : "Roadmaps anchored to measurable business outcomes."
+  }, {
+    "icon_image" : {
+      "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/resource-detail-uploaded-icons/resource_impact_rapid.svg",
+      "alt" : "Rapid value icon"
+    },
+    "icon_filename" : "resource_impact_rapid.svg",
+    "icon" : "chart_bar",
+    "title" : "Rapid Value",
+    "description" : "Proof of value delivered in weeks."
+  }, {
+    "icon_image" : {
+      "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/resource-detail-uploaded-icons/resource_impact_Enterprise.svg",
+      "alt" : "Enterprise scale icon"
+    },
+    "icon_filename" : "resource_impact_Enterprise.svg",
+    "icon" : "buildings",
+    "title" : "Enterprise Scale",
+    "description" : "Trusted by enterprises across global industries."
+  }, {
+    "icon_image" : {
+      "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/resource-detail-uploaded-icons/resource_impact_deep.svg",
+      "alt" : "Deep expertise icon"
+    },
+    "icon_filename" : "resource_impact_deep.svg",
+    "icon" : "user_gear",
+    "title" : "Deep Expertise",
+    "description" : "Industry and engineering expertise built over decades."
+  }, {
+    "icon_image" : {
+      "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/resource-detail-uploaded-icons/resource_impact_connected.svg",
+      "alt" : "Connected systems icon"
+    },
+    "icon_filename" : "resource_impact_connected.svg",
+    "icon" : "plugs",
+    "title" : "Connected Systems",
+    "description" : "Complex enterprise systems engineered to operate together."
+  }, {
+    "icon_image" : {
+      "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/resource-detail-uploaded-icons/resource_impact_AI-native.svg",
+      "alt" : "AI-native engineering icon"
+    },
+    "icon_filename" : "resource_impact_AI-native.svg",
+    "icon" : "hard_drives",
+    "title" : "AI-Native Engineering",
+    "description" : "AI, data, cloud, and intelligent execution expertise."
+  } ]
+} ]

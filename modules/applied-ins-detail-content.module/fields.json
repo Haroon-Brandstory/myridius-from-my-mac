@@ -1,0 +1,644 @@
+[ {
+  "id" : "brief_heading",
+  "name" : "brief_heading",
+  "label" : "Brief Heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "In Brief"
+}, {
+  "id" : "brief_context_label",
+  "name" : "brief_context_label",
+  "label" : "Context Label",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Context"
+}, {
+  "id" : "brief_context",
+  "name" : "brief_context",
+  "label" : "Brief Context",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "<p>Manual search friction and static inventory imbalances are resolved through digital proxy agents that autonomously orchestrate circular point swaps across legacy stacks.</p>"
+}, {
+  "id" : "brief_core_label",
+  "name" : "brief_core_label",
+  "label" : "Core Idea Label",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Core Idea"
+}, {
+  "id" : "brief_core_idea",
+  "name" : "brief_core_idea",
+  "label" : "Brief Core Idea",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "<p>Digital proxy agents leverage Agentic AI and Model Context Protocol (MCP) to autonomously manage timeshare point exchanges, transforming static inventory into a dynamic, member-centric marketplace that revolutionizes liquidity and eliminates manual intervention.</p>"
+}, {
+  "id" : "brief_takeaway_label",
+  "name" : "brief_takeaway_label",
+  "label" : "Key Takeaway Label",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Key Takeaway"
+}, {
+  "id" : "brief_takeaway",
+  "name" : "brief_takeaway",
+  "label" : "Brief Key Takeaway",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "<p>+25% inventory utilization, -40% call center burden, and continuous 24/7 optimization that transforms member satisfaction and operational efficiency.</p>"
+}, {
+  "id" : "detail_sections",
+  "name" : "detail_sections",
+  "label" : "Detail Sections",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 20,
+    "sorting_label_field" : null,
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "detail_sections.section_heading",
+    "name" : "section_heading",
+    "label" : "Section Heading",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "The Business Problem"
+  }, {
+    "id" : "detail_sections.section_desc",
+    "name" : "section_desc",
+    "label" : "Section Description",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Traditional timeshare systems face critical inefficiencies."
+  }, {
+    "id" : "detail_sections.section_content",
+    "name" : "section_content",
+    "label" : "Legacy Rich Text Content (Fallback)",
+    "required" : false,
+    "locked" : false,
+    "type" : "richtext",
+    "display_width" : null,
+    "default" : "<p>Section content goes here.</p>"
+  }, {
+    "id" : "detail_sections.content_blocks",
+    "name" : "content_blocks",
+    "label" : "Content Blocks",
+    "required" : false,
+    "locked" : false,
+    "occurrence" : {
+      "min" : 0,
+      "max" : 40,
+      "sorting_label_field" : null,
+      "default" : 0
+    },
+    "children" : [ {
+      "id" : "content_blocks.block_type",
+      "name" : "block_type",
+      "label" : "Block Type",
+      "required" : false,
+      "locked" : false,
+      "display" : "select",
+      "choices" : [ [ "richtext", "Rich Text" ], [ "heading", "Heading" ], [ "paragraph", "Paragraph" ], [ "list", "Bullet List" ], [ "table", "Table" ], [ "impact_cards", "Impact Cards" ], [ "code_box", "Code Box" ], [ "three_column", "Three Column" ], [ "diagram", "Diagram / Flow Block" ], [ "image", "Image + Caption" ] ],
+      "multiple" : false,
+      "reordering_enabled" : true,
+      "preset" : null,
+      "type" : "choice",
+      "display_width" : null,
+      "default" : "richtext"
+    }, {
+      "id" : "content_blocks.block_heading_text",
+      "name" : "block_heading_text",
+      "label" : "Heading Text",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "detail_sections.content_blocks.block_type",
+        "controlling_value_regex" : "heading",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "allow_new_line" : false,
+      "type" : "text",
+      "display_width" : null,
+      "default" : ""
+    }, {
+      "id" : "content_blocks.block_paragraph_text",
+      "name" : "block_paragraph_text",
+      "label" : "Paragraph Text",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "detail_sections.content_blocks.block_type",
+        "controlling_value_regex" : "paragraph",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "allow_new_line" : false,
+      "type" : "text",
+      "display_width" : null,
+      "default" : ""
+    }, {
+      "id" : "content_blocks.block_richtext",
+      "name" : "block_richtext",
+      "label" : "Rich Text",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "detail_sections.content_blocks.block_type",
+        "controlling_value_regex" : "richtext",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "type" : "richtext",
+      "display_width" : null,
+      "default" : "<p></p>"
+    }, {
+      "id" : "content_blocks.list_items",
+      "name" : "list_items",
+      "label" : "List Items",
+      "required" : false,
+      "locked" : false,
+      "occurrence" : {
+        "min" : 0,
+        "max" : 30,
+        "sorting_label_field" : null,
+        "default" : 0
+      },
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "detail_sections.content_blocks.block_type",
+        "controlling_value_regex" : "list",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "children" : [ {
+        "id" : "list_items.list_item_text",
+        "name" : "list_item_text",
+        "label" : "List Item",
+        "required" : false,
+        "locked" : false,
+        "allow_new_line" : false,
+        "type" : "text",
+        "display_width" : null,
+        "default" : ""
+      } ],
+      "tab" : "CONTENT",
+      "expanded" : false,
+      "group_occurrence_meta" : null,
+      "type" : "group",
+      "display_width" : null
+    }, {
+      "id" : "content_blocks.table_columns",
+      "name" : "table_columns",
+      "label" : "Table Columns (Headers)",
+      "required" : false,
+      "locked" : false,
+      "occurrence" : {
+        "min" : 0,
+        "max" : 10,
+        "sorting_label_field" : null,
+        "default" : 0
+      },
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "detail_sections.content_blocks.block_type",
+        "controlling_value_regex" : "table",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "children" : [ {
+        "id" : "table_columns.table_col_title",
+        "name" : "table_col_title",
+        "label" : "Column Header",
+        "required" : false,
+        "locked" : false,
+        "allow_new_line" : false,
+        "type" : "text",
+        "display_width" : null,
+        "default" : ""
+      } ],
+      "tab" : "CONTENT",
+      "expanded" : false,
+      "group_occurrence_meta" : null,
+      "type" : "group",
+      "display_width" : null
+    }, {
+      "id" : "content_blocks.table_rows",
+      "name" : "table_rows",
+      "label" : "Table Rows (use | between cells)",
+      "required" : false,
+      "locked" : false,
+      "occurrence" : {
+        "min" : 0,
+        "max" : 50,
+        "sorting_label_field" : null,
+        "default" : 0
+      },
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "detail_sections.content_blocks.block_type",
+        "controlling_value_regex" : "table",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "children" : [ {
+        "id" : "table_rows.table_row_text",
+        "name" : "table_row_text",
+        "label" : "Row",
+        "required" : false,
+        "locked" : false,
+        "allow_new_line" : false,
+        "type" : "text",
+        "display_width" : null,
+        "default" : ""
+      } ],
+      "tab" : "CONTENT",
+      "expanded" : false,
+      "group_occurrence_meta" : null,
+      "type" : "group",
+      "display_width" : null
+    }, {
+      "id" : "content_blocks.impact_title",
+      "name" : "impact_title",
+      "label" : "Impact Section Title",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "detail_sections.content_blocks.block_type",
+        "controlling_value_regex" : "impact_cards",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "allow_new_line" : false,
+      "type" : "text",
+      "display_width" : null,
+      "default" : ""
+    }, {
+      "id" : "content_blocks.impact_items",
+      "name" : "impact_items",
+      "label" : "Impact Items",
+      "required" : false,
+      "locked" : false,
+      "occurrence" : {
+        "min" : 0,
+        "max" : 10,
+        "sorting_label_field" : null,
+        "default" : 0
+      },
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "detail_sections.content_blocks.block_type",
+        "controlling_value_regex" : "impact_cards",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "children" : [ {
+        "id" : "impact_items.impact_metric",
+        "name" : "impact_metric",
+        "label" : "Metric",
+        "required" : false,
+        "locked" : false,
+        "allow_new_line" : false,
+        "type" : "text",
+        "display_width" : null,
+        "default" : ""
+      }, {
+        "id" : "impact_items.impact_label_text",
+        "name" : "impact_label_text",
+        "label" : "Label",
+        "required" : false,
+        "locked" : false,
+        "allow_new_line" : false,
+        "type" : "text",
+        "display_width" : null,
+        "default" : ""
+      }, {
+        "id" : "impact_items.impact_desc_text",
+        "name" : "impact_desc_text",
+        "label" : "Description",
+        "required" : false,
+        "locked" : false,
+        "allow_new_line" : false,
+        "type" : "text",
+        "display_width" : null,
+        "default" : ""
+      } ],
+      "tab" : "CONTENT",
+      "expanded" : false,
+      "group_occurrence_meta" : null,
+      "type" : "group",
+      "display_width" : null
+    }, {
+      "id" : "content_blocks.code_line_items",
+      "name" : "code_line_items",
+      "label" : "Code Lines",
+      "required" : false,
+      "locked" : false,
+      "occurrence" : {
+        "min" : 0,
+        "max" : 80,
+        "sorting_label_field" : null,
+        "default" : 0
+      },
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "detail_sections.content_blocks.block_type",
+        "controlling_value_regex" : "code_box",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "children" : [ {
+        "id" : "code_line_items.code_line_text",
+        "name" : "code_line_text",
+        "label" : "Line",
+        "required" : false,
+        "locked" : false,
+        "allow_new_line" : false,
+        "type" : "text",
+        "display_width" : null,
+        "default" : ""
+      } ],
+      "tab" : "CONTENT",
+      "expanded" : false,
+      "group_occurrence_meta" : null,
+      "type" : "group",
+      "display_width" : null
+    }, {
+      "id" : "content_blocks.code_caption",
+      "name" : "code_caption",
+      "label" : "Code/Diagram Caption",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "detail_sections.content_blocks.block_type",
+        "controlling_value_regex" : "code_box|diagram",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "allow_new_line" : false,
+      "type" : "text",
+      "display_width" : null,
+      "default" : ""
+    }, {
+      "id" : "content_blocks.columns",
+      "name" : "columns",
+      "label" : "Columns",
+      "required" : false,
+      "locked" : false,
+      "occurrence" : {
+        "min" : 0,
+        "max" : 12,
+        "sorting_label_field" : null,
+        "default" : 0
+      },
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "detail_sections.content_blocks.block_type",
+        "controlling_value_regex" : "three_column",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "children" : [ {
+        "id" : "columns.col_title",
+        "name" : "col_title",
+        "label" : "Column Title",
+        "required" : false,
+        "locked" : false,
+        "allow_new_line" : false,
+        "type" : "text",
+        "display_width" : null,
+        "default" : ""
+      }, {
+        "id" : "columns.col_desc",
+        "name" : "col_desc",
+        "label" : "Column Description",
+        "required" : false,
+        "locked" : false,
+        "allow_new_line" : false,
+        "type" : "text",
+        "display_width" : null,
+        "default" : ""
+      }, {
+        "id" : "columns.col_bullets_text",
+        "name" : "col_bullets_text",
+        "label" : "Column Bullets (separate with ; )",
+        "required" : false,
+        "locked" : false,
+        "allow_new_line" : false,
+        "type" : "text",
+        "display_width" : null,
+        "default" : ""
+      } ],
+      "tab" : "CONTENT",
+      "expanded" : false,
+      "group_occurrence_meta" : null,
+      "type" : "group",
+      "display_width" : null
+    }, {
+      "id" : "content_blocks.diagram_variant",
+      "name" : "diagram_variant",
+      "label" : "Diagram Variant",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "detail_sections.content_blocks.block_type",
+        "controlling_value_regex" : "diagram",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "display" : "select",
+      "choices" : [ [ "timeshare-flow", "Timeshare Flow" ], [ "mcp-architecture", "MCP Architecture" ], [ "true-forecast-architecture", "True Forecast Architecture" ], [ "dynamic-agent-factory", "Dynamic Agent Factory" ], [ "custom-image", "Custom Image Diagram" ] ],
+      "multiple" : false,
+      "reordering_enabled" : true,
+      "preset" : null,
+      "type" : "choice",
+      "display_width" : null,
+      "default" : "custom-image"
+    }, {
+      "id" : "content_blocks.diagram_image",
+      "name" : "diagram_image",
+      "label" : "Diagram Image",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "detail_sections.content_blocks.block_type",
+        "controlling_value_regex" : "diagram",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "responsive" : false,
+      "resizable" : true,
+      "show_loading" : false,
+      "type" : "image",
+      "display_width" : null,
+      "default" : {
+        "src" : "",
+        "alt" : ""
+      }
+    }, {
+      "id" : "content_blocks.diagram_caption",
+      "name" : "diagram_caption",
+      "label" : "Diagram Caption",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "detail_sections.content_blocks.block_type",
+        "controlling_value_regex" : "diagram",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "allow_new_line" : false,
+      "type" : "text",
+      "display_width" : null,
+      "default" : ""
+    }, {
+      "id" : "content_blocks.diagram_bulk_text",
+      "name" : "diagram_bulk_text",
+      "label" : "Diagram Text (paste all at once)",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "detail_sections.content_blocks.block_type",
+        "controlling_value_regex" : "diagram",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "allow_new_line" : true,
+      "type" : "text",
+      "display_width" : null,
+      "default" : ""
+    }, {
+      "id" : "content_blocks.diagram_notes",
+      "name" : "diagram_notes",
+      "label" : "Diagram Notes (fallback caption if Caption empty)",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "detail_sections.content_blocks.block_type",
+        "controlling_value_regex" : "diagram",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "type" : "richtext",
+      "display_width" : null,
+      "default" : "<p></p>"
+    }, {
+      "id" : "content_blocks.content_image",
+      "name" : "content_image",
+      "label" : "Image",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "detail_sections.content_blocks.block_type",
+        "controlling_value_regex" : "image",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "responsive" : false,
+      "resizable" : true,
+      "show_loading" : false,
+      "type" : "image",
+      "display_width" : null,
+      "default" : {
+        "src" : "",
+        "alt" : ""
+      }
+    }, {
+      "id" : "content_blocks.image_caption",
+      "name" : "image_caption",
+      "label" : "Image Caption",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "detail_sections.content_blocks.block_type",
+        "controlling_value_regex" : "image",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "allow_new_line" : false,
+      "type" : "text",
+      "display_width" : null,
+      "default" : ""
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "display_width" : null
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "section_heading" : "The Business Problem",
+    "section_desc" : "Traditional timeshare systems face critical inefficiencies that erode member value and operational performance.",
+    "section_content" : "<p>Traditional timeshare systems face three critical inefficiencies.</p>"
+  }, {
+    "section_heading" : "Solution Architecture",
+    "section_desc" : "An autonomous agent ecosystem powered by MCP integration transforms timeshare management from manual to intelligent.",
+    "section_content" : "<p>Use typed content blocks below for tables, cards, or diagrams.</p>"
+  }, {
+    "section_heading" : "Productization & Revenue Growth",
+    "section_desc" : "Multiple monetization pathways transform the autonomous swap system into new revenue streams.",
+    "section_content" : "<p>Premium AI tiers, yield-as-a-service, and secondary market facilitation create diverse revenue opportunities.</p>"
+  } ]
+} ]

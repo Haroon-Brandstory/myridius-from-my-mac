@@ -1,0 +1,53 @@
+{% macro drsc_icon(icon_key, icon_image) %}
+  {% if icon_key == "custom" and icon_image.src %}
+    <img
+      class="drsc__iconImg"
+      src="{{ icon_image.src|escape_url }}"
+      alt="{{ icon_image.alt|escape_attr }}"
+      width="32"
+      height="32"
+      loading="lazy"
+      decoding="async"
+    >
+  {% elif icon_key == "document" %}
+    <svg class="drsc__iconSvg" width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M8 4h8l4 4v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+      <path d="M14 4v4h4M8 11h8M8 15h5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+    </svg>
+  {% elif icon_key == "clock" %}
+    <svg class="drsc__iconSvg" width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.75"/>
+      <path d="M12 8v4l3 2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  {% elif icon_key == "check" %}
+    <svg class="drsc__iconSvg" width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M5 12.5 10 17l9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  {% else %}
+    <svg class="drsc__iconSvg" width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4 18V8M10 18V5M16 18v-6M22 18v-9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M19 6l3-3M19 6l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  {% endif %}
+{% endmacro %}
+
+<section class="drsc" id="{{ module.section_id|escape_attr }}">
+  <div class="drsc__wrap">
+    {% if module.section_intro %}
+      <div class="drsc__intro">{{ module.section_intro|sanitize_html }}</div>
+    {% endif %}
+
+    <div class="drsc__grid">
+      {% for card in module.cards %}
+        <article class="drsc__card">
+          <div class="drsc__icon" aria-hidden="true">
+            {{ drsc_icon(card.card_icon, card.card_icon_image) }}
+          </div>
+          {% if card.card_text %}
+            <div class="drsc__text">{{ card.card_text|sanitize_html }}</div>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

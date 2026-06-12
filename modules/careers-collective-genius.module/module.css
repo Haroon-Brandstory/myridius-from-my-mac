@@ -1,0 +1,363 @@
+.careers-genius {
+  background: #fff;
+  color: #194247;
+  padding: 64px 0;
+}
+
+.careers-genius__wrap {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.careers-genius__header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  width: 100%;
+  max-width: 665px;
+}
+
+.careers-genius__head-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  width: 100%;
+}
+
+.careers-genius__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.careers-genius__badge-line {
+  width: 24px;
+  height: 2px;
+  background: #194247;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.careers-genius__badge-text {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #194247;
+}
+
+.careers-genius__heading {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 115%;
+  letter-spacing: -0.02em;
+  color: #194247;
+}
+
+.careers-genius__description {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 28px;
+  color: #337077;
+  max-width: 665px;
+}
+
+.careers-genius__description p {
+  margin: 0;
+}
+
+.careers-genius__media {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 29px 59px -14px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+
+.careers-genius__poster,
+.careers-genius__image,
+.careers-genius__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.careers-genius__video {
+  z-index: 2;
+  background: #000;
+}
+
+.careers-genius__video[hidden] {
+  display: none;
+}
+
+.careers-genius__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.4) 50%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.careers-genius__media--image .careers-genius__overlay {
+  display: none;
+}
+
+.careers-genius__play {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.careers-genius__play-outer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: 1px solid rgba(82, 224, 129, 0.36);
+  background: rgba(82, 224, 129, 0.08);
+  transform-origin: center center;
+  animation: careers-genius-play-ring 1.35s ease-in-out infinite;
+}
+
+.careers-genius__play-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #52e081;
+  padding-left: 14px;
+  padding-right: 8px;
+  box-sizing: border-box;
+  transform-origin: center center;
+  animation: careers-genius-play-core 1.35s ease-in-out infinite;
+  animation-delay: 0.12s;
+}
+
+@keyframes careers-genius-play-ring {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes careers-genius-play-core {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+.careers-genius__media.is-playing .careers-genius__poster,
+.careers-genius__media.is-playing .careers-genius__overlay,
+.careers-genius__media.is-playing .careers-genius__play {
+  display: none;
+}
+
+.careers-genius__media.is-playing .careers-genius__video {
+  display: block;
+}
+
+.careers-genius__media--video.careers-genius__media--native .careers-genius__overlay,
+.careers-genius__media--video.careers-genius__media--native .careers-genius__play {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .careers-genius__play-outer,
+  .careers-genius__play-inner {
+    animation: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .careers-genius {
+    padding: 80px 0;
+  }
+
+  .careers-genius__wrap {
+    gap: 40px;
+  }
+
+  .careers-genius__header {
+    gap: 32px;
+  }
+
+  .careers-genius__heading {
+    font-size: 42px;
+  }
+
+  .careers-genius__description {
+    font-size: 20px;
+  }
+
+  .careers-genius__media {
+    height: 360px;
+  }
+
+  .careers-genius__play-outer {
+    width: 100px;
+    height: 100px;
+  }
+
+  .careers-genius__play-inner {
+    width: 66px;
+    height: 66px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .careers-genius {
+    padding: 101px 0;
+  }
+
+  .careers-genius__wrap {
+    gap: 49px;
+  }
+
+  .careers-genius__heading {
+    font-size: 48px;
+    line-height: 115%;
+    letter-spacing: -0.02em;
+  }
+
+  .careers-genius__description {
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  .careers-genius__media {
+    height: 566px;
+  }
+
+  .careers-genius__play-outer {
+    width: 110px;
+    height: 110px;
+  }
+
+  .careers-genius__play-inner {
+    width: 72px;
+    height: 72px;
+    padding-left: 18px;
+    padding-right: 10px;
+  }
+}
+
+/* Mobile — Figma 393 (Find Us / Collective Genius) */
+@media (max-width: 767px) {
+  .careers-genius {
+    padding: 100px 24px;
+  }
+
+  .careers-genius__wrap {
+    padding: 0;
+    gap: 64px;
+    width: 100%;
+  }
+
+  .careers-genius__header {
+    gap: 15px;
+    max-width: none;
+  }
+
+  .careers-genius__head-block {
+    gap: 10px;
+  }
+
+  .careers-genius__badge-text {
+    font-size: 12px;
+    line-height: 20px;
+    letter-spacing: 2px;
+  }
+
+  .careers-genius__heading {
+    font-size: 36px;
+    line-height: 115%;
+    letter-spacing: -0.02em;
+  }
+
+  .careers-genius__description,
+  .careers-genius__description p {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 32px;
+    color: #337077;
+  }
+
+  .careers-genius__media {
+    width: 100%;
+    height: 566px;
+    border-radius: 16px;
+    box-shadow: 0 29.388px 58.7759px -14.1062px rgba(0, 0, 0, 0.25);
+  }
+
+  .careers-genius__media--image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    border-radius: inherit;
+    background: linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.9) 0%,
+      rgba(0, 0, 0, 0.4) 50%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+
+  .careers-genius__play-outer {
+    width: 110px;
+    height: 110px;
+  }
+
+  .careers-genius__play-inner {
+    width: 72px;
+    height: 72px;
+    padding: 10px 10px 10px 18px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .careers-genius__media:hover {
+    box-shadow: 0 32px 64px -12px rgba(0, 0, 0, 0.32);
+  }
+}

@@ -1,0 +1,684 @@
+/* ================================================================
+   Services Hero  –  svc-hero
+   One section: breadcrumb + main + optional trust row — unified background
+   ================================================================ */
+
+/* ── Section wrapper ── */
+
+.svc-hero{
+  position: relative;
+  overflow: hidden;
+  /* Desktop / tablet: single vertical wash (banner + trust share same canvas) */
+  background: linear-gradient(
+    180deg,
+    #337077 0%,
+    #2f656c 12%,
+    #275e66 22%,
+    #21565f 34%,
+    #194247 46%,
+    #163c43 58%,
+    #13373f 70%,
+    #113035 82%,
+    #0c2226 100%
+  );
+}
+
+.svc-hero__wrap{
+  max-width: var(--container-max);
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Breadcrumb ── */
+
+.svc-hero__breadcrumb{
+  background: transparent;
+  /* Match theme breadcrumb standard vertical rhythm */
+  padding: 40px var(--gutter) 48px;
+}
+
+.svc-hero__crumbList{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.svc-hero__crumbLink,
+.svc-hero__crumbLabel{
+  font-family: var(--font-family);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 14px;
+  line-height: 1.2;
+  color: rgba(255,255,255,0.55);
+}
+
+.svc-hero__crumbLink:hover{
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.svc-hero__crumbItem--active .svc-hero__crumbLabel{
+  color: var(--color-accent);
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.svc-hero__crumbSep{
+  color: rgba(255,255,255,0.3);
+  font-size: 12px;
+  font-weight: 300;
+}
+
+/* ── Hero main area ── */
+
+.svc-hero__main{
+  background: transparent;
+  /* Figma: grid mt-[24px] after breadcrumb block */
+  padding: 24px var(--gutter) 48px;
+}
+
+.svc-hero__grid{
+  display: grid;
+  gap: 80px;
+  align-items: start;
+}
+
+/* ── Title ── */
+
+.svc-hero__title{
+  margin: 0 0 64px;
+  font-family: var(--font-family);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #fff;
+  line-height: 1.1;
+  /* Figma: lg:text-[4rem] — desktop headline tops out at 64px */
+  font-size: clamp(2.25rem, 4vw + 1.25rem, 4rem);
+}
+
+.svc-hero__title .svc-hero__gradient{
+  background: linear-gradient(
+    135deg,
+    #e8fdf0 0%,
+    #7ceaa8 30%,
+    #52e081 65%,
+    #42c874 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── Subtitle ── */
+
+.svc-hero__subtitle{
+  margin: 0 0 48px;
+  max-width: 36rem;
+  color: rgba(255,255,255,0.92);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.svc-hero__subtitle p{
+  margin: 0;
+}
+
+.svc-hero__subtitle p + p{
+  margin-top: 0.75em;
+}
+
+/* ── Button row ── */
+
+.svc-hero__actions{
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  /* Figma CTAs: mb-20 */
+  margin-bottom: 80px;
+}
+
+.svc-hero__btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px 40px;
+  border-radius: var(--radius-button);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  font-size: 16px;
+  line-height: 1.5;
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+  border: 2px solid transparent;
+  text-align: center;
+  min-height: 60px;
+  text-decoration: none;
+}
+
+.svc-hero__btn:active{
+  transform: scale(0.98);
+}
+
+.svc-hero__btn--primary{
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
+@media (hover: hover) and (pointer: fine){
+  /* Figma motion.button: scale on hover + fill swap */
+  .svc-hero__btn--primary:hover{
+    background: #ffffff;
+    color: var(--color-brand-1);
+    box-shadow: 0 18px 40px rgba(82,224,129,0.35);
+    transform: scale(1.02);
+  }
+  .svc-hero__btn--primary:hover .svc-hero__btnIcon{
+    transform: translateX(4px);
+  }
+  .svc-hero__btn--secondary:hover{
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.5);
+    transform: scale(1.02);
+  }
+  /* Figma motion.button whileTap scale 0.98 */
+  .svc-hero__btn--primary:hover:active,
+  .svc-hero__btn--secondary:hover:active{
+    transform: scale(0.98);
+  }
+}
+
+.svc-hero__btnIcon{
+  transition: transform 250ms ease;
+  display: inline-flex;
+  align-items: center;
+}
+.svc-hero__btnIcon svg{ display: block; }
+
+.svc-hero__btn--secondary{
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255,255,255,0.3);
+}
+
+/* ── Image card ── */
+
+.svc-hero__card{
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-12);
+  overflow: hidden;
+  background: #1a3d42;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+  max-height: 640px;
+}
+
+.svc-hero__image{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1);
+  transition: transform 8s ease;
+  filter: none;
+}
+
+@media (hover: hover) and (pointer: fine){
+  .svc-hero__card:hover .svc-hero__image{
+    transform: scale(1.04);
+  }
+}
+
+/* ── Partner trust row (HeroStatSection) — same section BG as banner ── */
+
+.svc-hero__trust{
+  background: transparent;
+  padding: 8px var(--gutter) 56px;
+}
+
+.svc-hero__trust-grid{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  text-align: center;
+}
+
+.svc-hero__trust-cell{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 24px;
+  transition: transform 300ms ease;
+}
+
+@media (hover: hover) and (pointer: fine){
+  .svc-hero__trust-cell:hover{
+    transform: translateY(-4px);
+  }
+}
+
+.svc-hero__trust-media{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 96px;
+}
+
+.svc-hero__trust-img{
+  height: 96px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  transition: transform 300ms ease;
+}
+
+@media (hover: hover) and (pointer: fine){
+  .svc-hero__trust-cell:hover .svc-hero__trust-img{
+    transform: scale(1.05);
+  }
+}
+
+.svc-hero__trust-iconFrame{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(82, 224, 129, 0.1);
+  border: 1px solid rgba(82, 224, 129, 0.2);
+  transition: transform 300ms ease;
+  box-sizing: border-box;
+}
+
+.svc-hero__trust-iconSvg{
+  display: block;
+  color: var(--color-accent);
+}
+
+@media (hover: hover) and (pointer: fine){
+  .svc-hero__trust-cell:hover .svc-hero__trust-iconFrame{
+    transform: scale(1.1);
+  }
+}
+
+.svc-hero__trust-caption{
+  margin: 0;
+  max-width: 220px;
+  font-family: var(--font-family);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.375;
+  color: #d2f0c6;
+  transition: color 220ms ease;
+}
+
+@media (min-width: 769px) and (hover: hover) and (pointer: fine){
+  .svc-hero__trust-cell:hover .svc-hero__trust-caption{
+    color: #ecfae5;
+    font-weight: 400;
+  }
+}
+
+@media (min-width: 769px){
+  .svc-hero__trust-grid{
+    grid-template-columns: repeat(var(--trust-count, 3), 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  .svc-hero__trust-cell--divider-col{
+    border-left: 1px solid rgba(210, 240, 198, 0.3);
+  }
+}
+
+@media (max-width: 768px){
+  .svc-hero__trust{
+    padding: 16px 0 0;
+  }
+
+  .svc-hero__trust-grid{
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    text-align: left;
+  }
+
+  .svc-hero__trust-cell{
+    position: relative;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    box-sizing: border-box;
+    min-height: 0;
+  }
+
+  .svc-hero__trust-cell:not(:last-child){
+    padding-bottom: 13px;
+    margin-bottom: 0;
+    border-bottom: none;
+  }
+
+  .svc-hero__trust-cell:not(:last-child)::after{
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 0;
+    height: 1px;
+    background: rgba(210, 240, 198, 0.3);
+    pointer-events: none;
+  }
+
+  .svc-hero__trust-cell--divider-col{
+    border-left: none;
+    border-top: none;
+  }
+
+  @media (hover: hover) and (pointer: fine){
+    .svc-hero__trust-cell:hover{
+      transform: none;
+    }
+
+    .svc-hero__trust-cell:hover .svc-hero__trust-caption{
+      color: #d2f0c6;
+    }
+  }
+
+  .svc-hero__trust-media{
+    width: 80px;
+    height: 80px;
+    min-height: 0;
+    flex-shrink: 0;
+    justify-content: center;
+  }
+
+  .svc-hero__trust-img{
+    width: 80px;
+    height: 80px;
+    max-width: 80px;
+    object-fit: contain;
+  }
+
+  .svc-hero__trust-iconFrame{
+    width: 57px;
+    height: 57px;
+    padding: 0;
+    margin: 0 auto;
+    border-radius: 10px;
+    border-width: 0.7px;
+    flex-shrink: 0;
+  }
+
+  .svc-hero__trust-iconSvg{
+    width: 32px;
+    height: 32px;
+  }
+
+  .svc-hero__trust-caption{
+    flex: 1 1 auto;
+    align-self: center;
+    max-width: none;
+    line-height: 19px;
+    font-weight: 400;
+    font-size: 14px;
+    text-align: left;
+    color: #d2f0c6;
+  }
+}
+
+@media (hover: none) and (pointer: coarse){
+  .svc-hero__trust-cell:hover .svc-hero__trust-caption{
+    color: #d2f0c6;
+  }
+  .svc-hero__trust-cell:hover .svc-hero__trust-img,
+  .svc-hero__trust-cell:hover .svc-hero__trust-iconFrame{
+    transform: none;
+  }
+  .svc-hero__trust-cell:hover{
+    transform: none;
+  }
+}
+
+/* ── Hero entrance (Service Master Template App.tsx HeroSection — mount, not scroll-y) ──
+   nav: opacity + y -10, 0.6s | main: opacity + x -20, 0.8s | media: opacity + scale .95, 1s, delay .2s
+   Easing aligned with Framer defaults (smooth deceleration). HeroStatSection: no entrance. ── */
+
+.svc-hero [data-sr="nav"]{
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.6s cubic-bezier(0.25, 0.1, 0.25, 1),
+    transform 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.svc-hero [data-sr="main"]{
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.8s cubic-bezier(0.25, 0.1, 0.25, 1),
+    transform 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.svc-hero [data-sr="media"]{
+  opacity: 0;
+  transform: scale(0.95);
+  transform-origin: center center;
+  transition: opacity 1s cubic-bezier(0.25, 0.1, 0.25, 1),
+    transform 1s cubic-bezier(0.25, 0.1, 0.25, 1);
+  transition-delay: 0.2s;
+}
+
+.svc-hero [data-sr="nav"].is-visible,
+.svc-hero [data-sr="main"].is-visible{
+  opacity: 1;
+  transform: none;
+}
+
+.svc-hero [data-sr="media"].is-visible{
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce){
+  .svc-hero [data-sr="nav"],
+  .svc-hero [data-sr="main"],
+  .svc-hero [data-sr="media"]{
+    opacity: 1;
+    transform: none;
+    transition: none;
+    transition-delay: 0s !important;
+  }
+}
+
+/* ================================================================
+   Responsive
+   ================================================================ */
+
+@media (min-width: 1024px){
+  .svc-hero__wrap {
+    padding: 0 var(--gutter);
+  }
+  .svc-hero__grid{
+    grid-template-columns: 7fr 5fr;
+  }
+  .svc-hero__actions{
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+@media (max-width: 1023px){
+  .svc-hero__breadcrumb{ padding: 40px var(--gutter) 40px; }
+  .svc-hero__main{ padding: 20px var(--gutter) 48px; }
+  .svc-hero__grid{
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+  .svc-hero__media{ order: 2; }
+  .svc-hero__content{ order: 1; }
+}
+
+@media (max-width: 768px){
+  /* ── Figma mobile HeroSection (~393px): hide breadcrumb ── */
+  .svc-hero__breadcrumb{
+    display: none;
+  }
+
+  .svc-hero{
+    /* Space below fixed 64px navbar so hero image does not meet the menu bar */
+    padding: 24px var(--gutter) 20px;
+    background: linear-gradient(
+      135deg,
+      #337077 0%,
+      #2f6970 7.14%,
+      #2b6269 14.29%,
+      #285c62 21.43%,
+      #24555b 28.57%,
+      #204f54 35.71%,
+      #1d484e 42.86%,
+      #194247 50%,
+      #173d42 57.14%,
+      #15393d 64.29%,
+      #133438 71.43%,
+      #112f34 78.57%,
+      #102b2f 85.71%,
+      #0e262b 92.86%,
+      #0c2226 100%
+    );
+  }
+
+  .svc-hero__main{
+    background: transparent;
+    padding: 0;
+  }
+
+  .svc-hero__wrap{
+    max-width: none;
+    margin: 0;
+  }
+
+  /* Figma auto-layout gap 4px between image / copy stack */
+  .svc-hero__grid{
+    gap: 4px;
+    align-items: stretch;
+  }
+
+  .svc-hero__content{
+    display: flex;
+    flex-direction: column;
+    /* Figma HeroSection column gap 4px between image/title/subtitle/actions */
+    gap: 4px;
+    width: 100%;
+  }
+
+  /* Title — Figma: 40px / 42px lh, -1.6px tracking, weight 500 */
+  .svc-hero__title{
+    margin: 0;
+    padding: 16px 0;
+    font-size: 40px;
+    line-height: 42px;
+    letter-spacing: -1.6px;
+    font-weight: 500;
+    color: #fff;
+  }
+
+  /* Mobile: accent word solid mint per frame */
+  .svc-hero__title .svc-hero__gradient{
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+    -webkit-text-fill-color: #52e081;
+    color: #52e081;
+  }
+
+  .svc-hero__title .svc-hero__title-line{
+    color: #fff;
+  }
+
+  /* Subtitle — Figma: 18px / 32px, white */
+  .svc-hero__subtitle{
+    margin: 0;
+    padding: 16px 0;
+    max-width: none;
+    font-size: 18px;
+    line-height: 32px;
+    font-weight: 400;
+    color: #fff;
+  }
+
+  /* CTA stack — Figma gap 16px, flush bottom padding from section */
+  .svc-hero__actions{
+    width: 100%;
+    margin-bottom: 0;
+    gap: 16px;
+  }
+
+  /* Figma: 353×441 image, radius 10px */
+  .svc-hero__card{
+    border-radius: 10px;
+    max-height: none;
+    aspect-ratio: 353 / 441;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+  }
+
+  /* Buttons — Figma: 14px, letter-spacing 0.64px, full width */
+  .svc-hero__btn{
+    width: 100%;
+    justify-content: center;
+    font-size: 14px;
+    line-height: 24px;
+    letter-spacing: 0.64px;
+    font-weight: 500;
+  }
+
+  .svc-hero__btn--primary{
+    padding: 12px 45px;
+    min-height: 48px;
+    gap: 25px;
+    border-width: 2px;
+    border-color: transparent;
+  }
+
+  .svc-hero__btn--secondary{
+    padding: 12px 40px;
+    min-height: 50.8px;
+    border: 1.39766px solid rgba(255, 255, 255, 0.3);
+  }
+}
+
+@media (max-width: 480px){
+  /* Inherits 768 mobile typography; keep full-width CTAs */
+  .svc-hero__btn{
+    width: 100%;
+  }
+}
+
+/* Touch devices – disable hover-only effects */
+@media (hover: none) and (pointer: coarse){
+  .svc-hero__btn--primary:hover{
+    background: var(--color-accent);
+    color: var(--color-ink);
+    box-shadow: none;
+    transform: none;
+  }
+  .svc-hero__btn--secondary:hover{
+    background: transparent;
+    color: #fff;
+    border-color: rgba(255,255,255,0.3);
+    transform: none;
+  }
+  .svc-hero__btn--primary:hover .svc-hero__btnIcon{ transform: none; }
+  .svc-hero__card:hover .svc-hero__image{ transform: none; }
+}

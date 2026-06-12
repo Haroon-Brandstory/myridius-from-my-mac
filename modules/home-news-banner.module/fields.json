@@ -1,0 +1,88 @@
+[ {
+  "id" : "badge_text",
+  "name" : "badge_text",
+  "label" : "Badge Text",
+  "required" : true,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "News"
+}, {
+  "id" : "news_items",
+  "name" : "news_items",
+  "label" : "News Items",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 10,
+    "sorting_label_field" : null,
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "news_items.title",
+    "name" : "title",
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "News Title Goes Here"
+  }, {
+    "id" : "news_items.description",
+    "name" : "description",
+    "label" : "Description",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Brief description of the news item that provides context and details about the announcement."
+  }, {
+    "id" : "news_items.link_url",
+    "name" : "link_url",
+    "label" : "Link URL",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+    "type" : "url",
+    "display_width" : null,
+    "default" : {
+      "href" : "#",
+      "type" : "EXTERNAL",
+      "content_id" : null
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "title" : "Myridius Recognized as a Top Cloud Consulting Partner for 2026",
+    "description" : "We're proud to announce our recognition among the leading cloud consulting firms, delivering transformative solutions across industries.",
+    "link_url" : {
+      "href" : "#",
+      "type" : "EXTERNAL",
+      "content_id" : null
+    }
+  }, {
+    "title" : "Launching Our New AI-Powered Data Analytics Platform",
+    "description" : "Our latest platform leverages artificial intelligence to deliver real-time insights and predictive analytics for enterprise clients.",
+    "link_url" : {
+      "href" : "#",
+      "type" : "EXTERNAL",
+      "content_id" : null
+    }
+  }, {
+    "title" : "Expanding Operations Across APAC and European Markets",
+    "description" : "Myridius is accelerating global growth with new offices and strategic partnerships to serve clients in emerging markets.",
+    "link_url" : {
+      "href" : "#",
+      "type" : "EXTERNAL",
+      "content_id" : null
+    }
+  } ]
+} ]

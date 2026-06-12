@@ -1,0 +1,729 @@
+/* ============================================================
+   Services – How We Work  |  svc-hww
+   Matches React/Figma HowWeWorkSection exactly
+   ============================================================ */
+
+.svc-hww {
+  --color-accent: #52E081;
+
+  position: relative;
+  width: 100%;
+  height: 880px;
+  overflow: hidden;
+  overflow: clip;
+  overflow-anchor: none;
+  background-color: #0C2226;
+  color: #fff;
+}
+
+/* ---- background slides ---- */
+
+.svc-hww__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.svc-hww__bg-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  will-change: opacity;
+}
+
+.svc-hww__bg-slide--active {
+  opacity: 1;
+}
+
+.svc-hww__bg-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.svc-hww__bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(12, 34, 38, 0.95) 0%,
+    rgba(7, 20, 23, 0.90) 50%,
+    rgba(12, 34, 38, 0.95) 100%
+  );
+}
+
+/* ---- container ---- */
+
+.svc-hww__container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: var(--container-max);
+  width: 100%;
+  height: 100%;
+  margin: 0 auto;
+  padding: 64px var(--gutter);
+}
+
+/* ---- badge ---- */
+
+.svc-hww__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.svc-hww__badge-line {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--color-accent);
+  border-radius: 2px;
+  flex: 0 0 auto;
+  flex-shrink: 0;
+}
+
+.svc-hww__badge-text {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* ---- tab navigation ---- */
+
+.svc-hww__tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  margin-bottom: 32px;
+}
+
+.svc-hww__tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 12px 15px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  opacity: 0.4;
+  transition: opacity 0.35s ease;
+  min-height: 80px;
+  scroll-margin: 0;
+}
+
+.svc-hww__tab--active {
+  opacity: 1;
+}
+
+.svc-hww__tab:hover {
+  opacity: 0.7;
+}
+
+.svc-hww__tab--active:hover {
+  opacity: 1;
+}
+
+.svc-hww__tab-hdr {
+  display: flex;
+  align-items: baseline;
+  flex-shrink: 0;
+}
+
+.svc-hww__tab-num {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+  margin-right: 12px;
+}
+
+.svc-hww__tab-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.3;
+}
+
+.svc-hww__tab-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 1px;
+  overflow: hidden;
+  margin-top: auto;
+}
+
+.svc-hww__tab-bar-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-accent);
+  border-radius: 1px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.svc-hww.is-autoplay-paused .svc-hww__tab--active .svc-hww__tab-bar-fill {
+  transform: scaleX(1);
+  animation: none !important;
+}
+
+.svc-hww__tab-sub {
+  font-size: 12px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.4;
+}
+
+/* ---- panels ---- */
+
+.svc-hww__panels {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.svc-hww__panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 0;
+  transform: none;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.svc-hww__panel--active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 1;
+  transform: none;
+}
+
+/* ---- card ---- */
+
+.svc-hww__card {
+  flex: 1 1 auto;
+  min-height: 0;
+  background: rgba(12, 34, 38, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 16px;
+  border: 1px solid rgba(82, 224, 129, 0.2);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  padding: 40px 40px 12px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.svc-hww__card-inner {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 48px;
+  height: 100%;
+}
+
+/* ---- card left ---- */
+
+.svc-hww__card-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.svc-hww__card-title {
+  font-size: 48px;
+  font-weight: 500;
+  color: #fff;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin: 0 0 24px;
+}
+
+.svc-hww__card-subtitle {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--color-accent);
+  margin: 0 0 32px;
+  line-height: 1.3;
+}
+
+.svc-hww__card-desc {
+  font-size: 18px;
+  font-weight: 400;
+  color: #F5FFF0;
+  line-height: 1.625;
+  margin: 0;
+}
+
+.svc-hww__card-desc p {
+  margin: 0 0 12px;
+}
+
+.svc-hww__card-desc p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---- evoq section ---- */
+
+.svc-hww__evoq {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.svc-hww__evoq-heading {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  color: #F5FFF0;
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+.svc-hww__evoq-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.svc-hww__evoq-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  background: rgba(12, 34, 38, 0.4);
+  border: 1px solid rgba(82, 224, 129, 0.2);
+  border-radius: 8px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: #8CA1A3;
+  line-height: 1;
+}
+
+.svc-hww__evoq-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-accent);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.25s ease;
+}
+
+.svc-hww__evoq-cta:hover {
+  color: #ECFAE5;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.svc-hww__evoq-cta-arrow {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.25s ease;
+}
+
+.svc-hww__evoq-cta:hover .svc-hww__evoq-cta-arrow {
+  transform: translateX(4px);
+}
+
+/* ---- proof points (right col) ---- */
+
+.svc-hww__card-right {
+  display: flex;
+  flex-direction: column;
+}
+
+.svc-hww__proof {
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(82, 224, 129, 0.2);
+}
+
+.svc-hww__proof--last {
+  border-bottom: none;
+}
+
+.svc-hww__proof-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: #F6F8F9;
+  margin: 0 0 4px;
+  line-height: 1.3;
+}
+
+.svc-hww__proof-desc {
+  font-size: 16px;
+  font-weight: 300;
+  color: #8CA1A3;
+  margin: 0;
+  line-height: 1.625;
+}
+
+/* ---- pause / play toggle ---- */
+
+.svc-hww__toggle {
+  position: absolute;
+  left: 0;
+  top: 120px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition: color 0.25s ease;
+  scroll-margin: 0;
+}
+
+.svc-hww__toggle:hover {
+  color: #fff;
+}
+
+.svc-hww__toggle-play,
+.svc-hww__mob-play {
+  display: none;
+}
+
+.svc-hww.is-autoplay-paused .svc-hww__toggle-pause,
+.svc-hww.is-autoplay-paused .svc-hww__mob-pause {
+  display: none;
+}
+
+.svc-hww.is-autoplay-paused .svc-hww__toggle-play,
+.svc-hww.is-autoplay-paused .svc-hww__mob-play {
+  display: block;
+}
+
+/* ============================================================
+   Autoplay progress animation (transform — no layout jump)
+   ============================================================ */
+
+@keyframes svc-hww-tab-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.svc-hww__tab--active.svc-hww__tab--animating .svc-hww__tab-bar-fill {
+  animation: svc-hww-tab-progress var(--autoplay-duration, 9s) linear forwards;
+}
+
+.svc-hww__tab--active.svc-hww__tab--animating.svc-hww__tab--paused .svc-hww__tab-bar-fill {
+  animation-play-state: paused;
+}
+
+/* ============================================================
+   Responsive – Tablet (< 1024px  →  maps to Tailwind < lg)
+   ============================================================ */
+
+@media only screen and (min-width: 768px) and (max-width: 1024px) {
+  .svc-hww {
+    height: 750px;
+  }
+
+  .svc-hww__container {
+    --gutter: 32px;
+    padding: 48px var(--gutter);
+  }
+
+  .svc-hww__tabs {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .svc-hww__tab {
+    padding: 10px 14px;
+  }
+
+  .svc-hww__tab-title {
+    font-size: 14px;
+  }
+
+  .svc-hww__card-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .svc-hww__card {
+    padding: 32px 32px 12px;
+  }
+
+  .svc-hww__card-title {
+    font-size: 36px;
+  }
+
+  .svc-hww__card-subtitle {
+    font-size: 18px;
+  }
+
+  .svc-hww__card-desc {
+    font-size: 16px;
+  }
+}
+
+/* ---- Mobile nav (hidden on desktop) ---- */
+
+.svc-hww__mob-nav {
+  display: none;
+}
+
+/* ============================================================
+   Responsive – Mobile (< 768px)
+   ============================================================ */
+
+@media only screen and (max-width: 767px) {
+  /* Height grows with content (see syncPanelsHeight in module.js) — no fixed px */
+  .svc-hww {
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .svc-hww__container {
+    --gutter: 20px;
+    height: auto;
+    min-height: 0;
+    padding: 64px var(--gutter);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Hide desktop tabs and desktop toggle on mobile */
+  .svc-hww__tabs {
+    display: none;
+  }
+
+  .svc-hww__toggle {
+    display: none;
+  }
+
+  .svc-hww__badge {
+    margin-bottom: 23px;
+  }
+
+  .svc-hww__badge-text {
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.2em;
+  }
+
+  /*
+   * Slide viewport: fixed height (tallest slide) set inline by syncPanelsHeight().
+   * Short slides keep the same box; section height still grows with badge + nav.
+   */
+  .svc-hww__panels {
+    position: relative;
+    flex: 0 0 auto;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .svc-hww__panel {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 0;
+    transform: none;
+    transition: opacity 0.5s ease;
+  }
+
+  .svc-hww__panel--active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    z-index: 1;
+    transform: none;
+  }
+
+  /* Card fills the fixed slide viewport; align content to top */
+  .svc-hww__card {
+    flex: 1 1 auto;
+    min-height: 100%;
+    height: 100%;
+    padding: 12px;
+    border-width: 0.7px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box;
+  }
+
+  .svc-hww__card-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    height: auto;
+    align-content: start;
+  }
+
+  .svc-hww__card-title {
+    font-size: 36px;
+    line-height: 38px;
+    letter-spacing: -0.75px;
+    margin: 0 0 24px;
+  }
+
+  .svc-hww__card-subtitle {
+    font-size: 18px;
+    line-height: 22px;
+    margin: 0 0 24px;
+  }
+
+  .svc-hww__card-desc {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  /* Proof points */
+  .svc-hww__proof {
+    padding: 0 0 0.7px;
+    border-bottom: 0.7px solid rgba(82, 224, 129, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+  }
+
+  .svc-hww__proof--last {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+
+  .svc-hww__proof-title {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 20px;
+    color: #F6F8F9;
+    margin: 0;
+  }
+
+  .svc-hww__proof-desc {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 24px;
+    color: #8CA1A3;
+    margin: 0;
+  }
+
+  /* EVOQ section mobile */
+  .svc-hww__evoq {
+    margin-top: 16px;
+    padding-top: 12px;
+  }
+
+  .svc-hww__evoq-pill {
+    font-size: 11px;
+    padding: 4px 10px;
+  }
+
+  /* ---- Mobile Navigation Bar ---- */
+  .svc-hww__mob-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0;
+    margin-top: auto;
+    padding-top: 32px;
+  }
+
+  .svc-hww__mob-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    transition: color 0.25s ease;
+  }
+
+  .svc-hww__mob-toggle:hover {
+    color: #fff;
+  }
+
+  .svc-hww__mob-controls {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .svc-hww__mob-prev,
+  .svc-hww__mob-next {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #99A1AF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    transition: color 0.25s ease;
+  }
+
+  .svc-hww__mob-prev:hover,
+  .svc-hww__mob-next:hover {
+    color: #fff;
+  }
+
+  .svc-hww__mob-page {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 24px;
+  }
+
+  .svc-hww__mob-current {
+    color: #fff;
+  }
+
+  .svc-hww__mob-sep,
+  .svc-hww__mob-total {
+    color: #52E081;
+  }
+}

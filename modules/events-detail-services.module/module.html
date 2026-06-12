@@ -1,0 +1,79 @@
+{% set evt_fm = 'https://myridius.co/hubfs/Myridius%20Theme%20V1/event-detail-images/' %}
+<section class="evt-services" id="{{ module.section_id }}" data-evt-services>
+  <div class="evt-services__wrap">
+    <header class="evt-services__header" data-sr>
+      <div class="evt-services__headgroup">
+        <div class="evt-services__badge">
+          <span class="evt-services__badgeLine" aria-hidden="true"></span>
+          <span class="evt-services__badgeText">{{ module.badge }}</span>
+        </div>
+        {% if module.title %}
+          <h2 class="evt-services__title">{{ module.title }}</h2>
+        {% endif %}
+      </div>
+      {% if module.description %}
+        <div class="evt-services__desc">{{ module.description }}</div>
+      {% endif %}
+    </header>
+
+    <div class="evt-services__grid">
+      {% for card in module.cards %}
+        {% set card_img = card.image.src|default('')|trim %}
+        {% if (not card_img) or ('{{' in card_img) %}
+          {% if card.image_filename %}
+            {% set card_img = evt_fm ~ card.image_filename %}
+          {% endif %}
+        {% endif %}
+        <article class="evt-services__card" style="--evt-card-index: {{ loop.index0 }};">
+          {% if card_img %}
+            <div class="evt-services__media" aria-hidden="true">
+              <img
+                class="evt-services__img"
+                src="{{ card_img }}"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              >
+              <div class="evt-services__grad"></div>
+            </div>
+          {% else %}
+            <div class="evt-services__media evt-services__media--fallback" aria-hidden="true">
+              <div class="evt-services__grad"></div>
+            </div>
+          {% endif %}
+
+          <div class="evt-services__base">
+            {% if card.title %}
+              <p class="evt-services__baseTitle">{{ card.title }}</p>
+            {% endif %}
+            {% if card.line %}
+              <p class="evt-services__baseLine">{{ card.line }}</p>
+            {% endif %}
+          </div>
+
+          <div class="evt-services__hover">
+            <div class="evt-services__hoverHead">
+              {% set panel_title = card.hover_title|default(card.title)|default('')|striptags|trim %}
+              {% if panel_title %}
+                <p class="evt-services__hoverTitle">{{ panel_title }}</p>
+              {% endif %}
+              {% if card.line %}
+                <p class="evt-services__hoverDesc">{{ card.line }}</p>
+              {% endif %}
+            </div>
+            {% if card.hover_items %}
+              <ul class="evt-services__hoverList" role="list">
+                {% for item in card.hover_items %}
+                  {% set bullet = item.text|default('')|striptags|trim %}
+                  {% if bullet %}
+                    <li class="evt-services__hoverItem"><span class="evt-services__hoverBullet"><span class="evt-services__hoverArrow" aria-hidden="true">&rarr;</span><span class="evt-services__hoverBulletText">{{ bullet }}</span></span></li>
+                  {% endif %}
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

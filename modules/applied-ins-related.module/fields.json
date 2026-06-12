@@ -1,0 +1,115 @@
+[ {
+  "id" : "section_heading",
+  "name" : "section_heading",
+  "label" : "Section Heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Featured Insights"
+}, {
+  "id" : "related_cards",
+  "name" : "related_cards",
+  "label" : "Related Cards",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 0,
+    "max" : 6,
+    "sorting_label_field" : null,
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "related_cards.card_image",
+    "name" : "card_image",
+    "label" : "Card Image",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : ""
+    }
+  }, {
+    "id" : "related_cards.card_title",
+    "name" : "card_title",
+    "label" : "Card Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Related insight title"
+  }, {
+    "id" : "related_cards.card_subtitle",
+    "name" : "card_subtitle",
+    "label" : "Card Subtitle",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Short description for hover."
+  }, {
+    "id" : "related_cards.card_link",
+    "name" : "card_link",
+    "label" : "Card Link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT" ],
+    "type" : "url",
+    "display_width" : null,
+    "default" : {
+      "content_id" : null,
+      "href" : "",
+      "type" : "EXTERNAL"
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "card_image" : {
+      "src" : "",
+      "alt" : "Proactive Customer Churn Detection"
+    },
+    "card_title" : "Proactive Customer Churn Detection via Agentforce",
+    "card_subtitle" : "Salesforce-native AI agent detects churn risk and delivers explainable mitigation strategies.",
+    "card_link" : {
+      "content_id" : null,
+      "href" : "/applied-insights/proactive-customer-churn-detection-via-agentforce",
+      "type" : "EXTERNAL"
+    }
+  }, {
+    "card_image" : {
+      "src" : "",
+      "alt" : "Dynamic Agent Factory"
+    },
+    "card_title" : "Dynamic Agent Factory For Evolving Requirements",
+    "card_subtitle" : "Dynamic Agent Factory creates specialized AI agents on demand from configuration, removing hardcoded systems and enabling rapid adaptation as requirements evolve.",
+    "card_link" : {
+      "content_id" : null,
+      "href" : "/applied-insights/dynamic-agent-factory-for-evolving-requirements",
+      "type" : "EXTERNAL"
+    }
+  }, {
+    "card_image" : {
+      "src" : "",
+      "alt" : "MCP Protocol"
+    },
+    "card_title" : "MCP: One Protocol for All AI Connections",
+    "card_subtitle" : "MCP is a standard client–server architecture that lets AI applications connect to external systems to perform actions, access data, and reuse prompt templates.",
+    "card_link" : {
+      "content_id" : null,
+      "href" : "/applied-insights/mcp-one-protocol-for-all-ai-connections",
+      "type" : "EXTERNAL"
+    }
+  } ]
+} ]

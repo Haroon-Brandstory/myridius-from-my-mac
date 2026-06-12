@@ -1,0 +1,114 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "recognitions"
+}, {
+  "id" : "items",
+  "name" : "items",
+  "label" : "Recognitions",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 12,
+    "sorting_label_field" : null,
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "items.kicker",
+    "name" : "kicker",
+    "label" : "Kicker",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Houlihan Lokey"
+  }, {
+    "id" : "items.title",
+    "name" : "title",
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Houlihan Lokey"
+  }, {
+    "id" : "items.description",
+    "name" : "description",
+    "label" : "Description",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Myridius Featured in Houlihan Lokey's Digital Engineering Market Report"
+  }, {
+    "id" : "items.report_url",
+    "name" : "report_url",
+    "label" : "Report URL",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT" ],
+    "type" : "url",
+    "display_width" : null,
+    "default" : {
+      "content_id" : null,
+      "href" : "https://cdn.hl.com/pdf/2025/from-code-to-creation-how-ai-is-reshaping-digital-engineering-september-2025-houlihan-lokey.pdf",
+      "type" : "EXTERNAL"
+    }
+  }, {
+    "id" : "items.report_text",
+    "name" : "report_text",
+    "label" : "Report link text",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "View Report"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "kicker" : "Houlihan Lokey",
+    "title" : "Houlihan Lokey",
+    "description" : "Myridius Featured in Houlihan Lokey's Digital Engineering Market Report",
+    "report_url" : {
+      "content_id" : null,
+      "href" : "https://cdn.hl.com/pdf/2025/from-code-to-creation-how-ai-is-reshaping-digital-engineering-september-2025-houlihan-lokey.pdf",
+      "type" : "EXTERNAL"
+    },
+    "report_text" : "View Report"
+  }, {
+    "kicker" : "Gartner",
+    "title" : "Gartner",
+    "description" : "Myridius recognized in the Gartner Market Guide for Software Engineering Services",
+    "report_url" : {
+      "content_id" : null,
+      "href" : "#",
+      "type" : "EXTERNAL"
+    },
+    "report_text" : "View Report"
+  }, {
+    "kicker" : "Forrester",
+    "title" : "Forrester",
+    "description" : "Myridius cited in Forrester research on modern digital engineering",
+    "report_url" : {
+      "content_id" : null,
+      "href" : "#",
+      "type" : "EXTERNAL"
+    },
+    "report_text" : "View Report"
+  } ]
+} ]

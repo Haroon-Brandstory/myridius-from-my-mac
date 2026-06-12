@@ -1,0 +1,464 @@
+/* ===================================================================
+   Services – Client Impact  |  BEM prefix: svc-impact
+   =================================================================== */
+
+/* ── Section ── */
+.svc-impact {
+  --svc-font: var(--font-family, 'Montserrat', sans-serif);
+  --svc-ink: var(--color-ink, #0C2226);
+  --svc-brand-1: var(--color-brand-1, #194247);
+  --svc-brand-2: var(--color-brand-2, #337077);
+  --svc-accent: var(--color-accent, #52E081);
+
+  position: relative;
+  overflow: hidden;
+  padding: 96px 24px;
+  background: #0C2226;
+  color: #fff;
+  font-family: var(--svc-font);
+}
+
+/* ── Background layer ── */
+.svc-impact__bg-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.svc-impact__bg-decor-circle,
+.svc-impact__bg-decor-square {
+  display: none;
+}
+
+.svc-impact__bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+.svc-impact__bg.is-active {
+  opacity: 0.3;
+}
+
+.svc-impact__bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);
+  mix-blend-mode: overlay;
+}
+
+.svc-impact__bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom right,
+    rgba(25, 66, 71, 0.45),
+    rgba(82, 224, 129, 0.20),
+    rgba(25, 66, 71, 0.45)
+  );
+}
+
+/* ── Container ── */
+.svc-impact__container {
+  position: relative;
+  z-index: 10;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* ── Badge ── */
+.svc-impact__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.svc-impact__badge-line {
+  width: 24px;
+  height: 2px;
+  background: var(--svc-accent);
+  border-radius: 2px;
+  flex: 0 0 auto;
+  flex-shrink: 0;
+}
+
+.svc-impact__badge-text {
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--svc-accent);
+}
+
+/* Scroll-reveal */
+.svc-impact__badge.is-sr-hidden {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.svc-impact__badge.is-sr-shown {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Slide body ── */
+.svc-impact__body {
+  position: relative;
+  min-height: 0;
+}
+
+@keyframes svcImpactSlideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes svcImpactFadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.svc-impact__slide {
+  display: none;
+  opacity: 0;
+}
+.svc-impact__slide.is-active {
+  display: block;
+  animation: svcImpactSlideIn 0.8s ease both;
+}
+.svc-impact__slide.is-active .svc-impact__category   { animation: svcImpactFadeUp 0.45s ease 0.05s both; }
+.svc-impact__slide.is-active .svc-impact__metric      { animation: svcImpactFadeUp 0.55s ease 0.12s both; }
+.svc-impact__slide.is-active .svc-impact__company      { animation: svcImpactFadeUp 0.45s ease 0.20s both; }
+.svc-impact__slide.is-active .svc-impact__content      { animation: svcImpactFadeUp 0.55s ease 0.28s both; }
+
+/* ── Category pill ── */
+.svc-impact__category {
+  margin-bottom: 24px;
+}
+
+.svc-impact__category-pill {
+  display: inline-block;
+  background: rgba(246, 248, 249, 0.1);
+  border: 1px solid rgba(140, 161, 163, 0.3);
+  border-radius: 8px;
+  padding: 4px 16px;
+  line-height: 1.2;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  color: var(--svc-accent);
+}
+
+/* ── Metric headline ── */
+.svc-impact__metric {
+  font-size: clamp(2.8rem, 5vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 0 0 16px;
+  color: #F5FFF0;
+}
+
+/* ── Company ── */
+.svc-impact__company {
+  font-size: 16px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 32px;
+}
+
+.svc-impact__company-prefix {
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+/* ── Content / description ── */
+.svc-impact__content {
+  position: relative;
+  min-height: 0;
+}
+
+.svc-impact__desc {
+  font-size: 22px;
+  font-weight: 400;
+  color: #E8EFF0;
+  max-width: 48rem;
+  line-height: 1.625;
+  transition: opacity 0.3s ease;
+}
+.svc-impact__desc p {
+  margin: 0;
+}
+
+/* ── Details (hover/tap reveal) ── */
+.svc-impact__details {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  max-width: 64rem;
+}
+
+/* Tap-to-reveal on mobile */
+.svc-impact__slide.is-open .svc-impact__desc    { display: none; }
+.svc-impact__slide.is-open .svc-impact__details  { display: block; opacity: 1; }
+
+/* Desktop hover reveal */
+@media (hover: hover) and (pointer: fine) {
+  .svc-impact__body  { cursor: pointer; }
+  .svc-impact__details {
+    display: block;
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+  .svc-impact__body:hover .svc-impact__desc    { opacity: 0; }
+  .svc-impact__body:hover .svc-impact__details { opacity: 1; }
+}
+
+.svc-impact__details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.svc-impact__details-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 8px;
+}
+
+.svc-impact__details-text {
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(236, 250, 229, 0.9);
+  line-height: 1.6;
+}
+.svc-impact__details-text p {
+  margin: 0;
+}
+
+.svc-impact__outcomes-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.svc-impact__outcomes-item {
+  position: relative;
+  padding-left: 20px;
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(236, 250, 229, 0.9);
+  line-height: 1.6;
+  margin-bottom: 6px;
+}
+
+.svc-impact__outcomes-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 8px;
+  height: 2px;
+  background: var(--svc-accent);
+  border-radius: 1px;
+}
+
+/* ── Navigation ── */
+.svc-impact__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.svc-impact__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  visibility: hidden;
+  pointer-events: none;
+  color: var(--svc-accent);
+  font-family: var(--font-family, 'Montserrat', system-ui, sans-serif);
+  font-size: 16px;
+  font-weight: 500;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.svc-impact__cta.is-shown {
+  visibility: visible;
+  pointer-events: auto;
+}
+.svc-impact__cta:hover {
+  color: #ECFAE5;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.svc-impact__cta-arrow {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.3s;
+}
+.svc-impact__cta-arrow svg {
+  display: block;
+}
+.svc-impact__cta:hover .svc-impact__cta-arrow {
+  transform: translateX(4px);
+}
+
+.svc-impact__nav-right {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+/* Pause / Play */
+.svc-impact__pause-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.7);
+  transition: color 0.3s;
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+.svc-impact__pause-btn:hover {
+  color: #fff;
+}
+
+.svc-impact__icon-pause,
+.svc-impact__icon-play {
+  display: flex;
+}
+.svc-impact__icon-play {
+  display: none;
+}
+.svc-impact__pause-btn.is-paused .svc-impact__icon-pause { display: none; }
+.svc-impact__pause-btn.is-paused .svc-impact__icon-play  { display: flex; }
+
+/* Numbered nav */
+.svc-impact__nums {
+  display: flex;
+  gap: 64px;
+  flex-wrap: wrap;
+}
+
+.svc-impact__num {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--svc-font);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #8CA1A3;
+  transition: color 0.3s;
+  padding: 0;
+}
+.svc-impact__num:hover { color: #fff; }
+.svc-impact__num.is-active { color: #fff; }
+
+/* ===================================================================
+   Responsive
+   =================================================================== */
+@media (min-width: 769px) {
+  .svc-impact__body    { min-height: 480px; }
+  .svc-impact__content { min-height: 260px; }
+  .svc-impact__nav     { margin-top: 28px; }
+}
+
+@media (max-width: 768px) {
+  .svc-impact {
+    padding: 64px 16px;
+  }
+  .svc-impact__container {
+    padding: 0 24px;
+  }
+  .svc-impact__badge {
+    margin-bottom: 32px;
+  }
+  .svc-impact__metric {
+    font-size: 2rem;
+  }
+  .svc-impact__desc {
+    font-size: 16px;
+  }
+  .svc-impact__details-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .svc-impact__details-text {
+    font-size: 16px;
+    line-height: 1.625;
+    font-weight: 400;
+    color: #E8EFF0;
+  }
+  .svc-impact__outcomes-item {
+    font-size: 16px;
+    font-weight: 400;
+    color: #E8EFF0;
+  }
+  .svc-impact__nums {
+    gap: 24px;
+  }
+  .svc-impact__nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .svc-impact__nav-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 480px) {
+  .svc-impact {
+    padding: 48px 16px;
+  }
+  .svc-impact__metric {
+    font-size: 1.6rem;
+  }
+  .svc-impact__company {
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+  .svc-impact__desc {
+    font-size: 14px;
+  }
+  .svc-impact__details-text {
+    font-size: 14px;
+    line-height: 1.625;
+  }
+  .svc-impact__outcomes-item {
+    font-size: 14px;
+    line-height: 1.625;
+  }
+  .svc-impact__nums {
+    gap: 16px;
+  }
+}
+
+/* Disable sticky :hover on touch devices */
+@media (hover: none) and (pointer: coarse) {
+  .svc-impact__cta:hover { color: var(--svc-accent); text-decoration: none; }
+  .svc-impact__cta:hover .svc-impact__cta-arrow { transform: none; }
+  .svc-impact__pause-btn:hover { color: rgba(255, 255, 255, 0.7); }
+  .svc-impact__num:hover { color: #8CA1A3; }
+  .svc-impact__num.is-active,
+  .svc-impact__num.is-active:hover { color: #fff !important; }
+}

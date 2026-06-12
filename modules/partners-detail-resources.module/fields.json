@@ -1,0 +1,163 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "partner-related-resources"
+}, {
+  "id" : "badge_text",
+  "name" : "badge_text",
+  "label" : "Badge text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Resources"
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Related Resources"
+}, {
+  "id" : "description",
+  "name" : "description",
+  "label" : "Description",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Learn more about our approach and other industry trends."
+}, {
+  "id" : "background_image",
+  "name" : "background_image",
+  "label" : "Background image",
+  "required" : false,
+  "locked" : false,
+  "responsive" : false,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/partners-detail-images/resources-bg.png",
+    "alt" : ""
+  }
+}, {
+  "id" : "background_filename",
+  "name" : "background_filename",
+  "label" : "Background filename (theme asset)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "resources-bg.png"
+}, {
+  "id" : "cards",
+  "name" : "cards",
+  "label" : "Resource cards",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 6,
+    "sorting_label_field" : null,
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "cards.image",
+    "name" : "image",
+    "label" : "Card image",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : null
+    }
+  }, {
+    "id" : "cards.image_filename",
+    "name" : "image_filename",
+    "label" : "Image filename (theme asset)",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : ""
+  }, {
+    "id" : "cards.tag",
+    "name" : "tag",
+    "label" : "Tag",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Whitepaper"
+  }, {
+    "id" : "cards.title",
+    "name" : "title",
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : ""
+  }, {
+    "id" : "cards.link_url",
+    "name" : "link_url",
+    "label" : "Card URL",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+    "type" : "url",
+    "display_width" : null,
+    "default" : {
+      "href" : "",
+      "type" : "EXTERNAL"
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "image_filename" : "",
+    "tag" : "WHITEPAPER",
+    "title" : "Accelerating Digitization in Credit Unions for a Gen Z Future"
+  }, {
+    "image" : {
+      "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/partners-detail-images/resource-card-1.png",
+      "alt" : null
+    },
+    "image_filename" : "resource-card-1.png",
+    "tag" : "Featured Guide",
+    "title" : "Driving Innovation: Accelerating Digitization in Credit Unions for a Gen Z Future with Guid 333:5455 Insights"
+  }, {
+    "image" : {
+      "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/partners-detail-images/resource-card-2.png",
+      "alt" : null
+    },
+    "image_filename" : "resource-card-2.png",
+    "tag" : "Innovations",
+    "title" : "Innovating Credit Unions: Accelerating Digitization for Gen Z with Featured Guid 333:5465"
+  } ]
+} ]

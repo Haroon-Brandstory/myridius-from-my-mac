@@ -1,0 +1,109 @@
+[ {
+  "id" : "breadcrumbs",
+  "name" : "breadcrumbs",
+  "label" : "Breadcrumb Items",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 10,
+    "sorting_label_field" : null,
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "breadcrumbs.crumb_text",
+    "name" : "crumb_text",
+    "label" : "Breadcrumb Text",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : ""
+  }, {
+    "id" : "breadcrumbs.crumb_url",
+    "name" : "crumb_url",
+    "label" : "Breadcrumb URL",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT" ],
+    "type" : "url",
+    "display_width" : null,
+    "default" : {
+      "content_id" : null,
+      "href" : "",
+      "type" : "EXTERNAL"
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "crumb_text" : "Myridius",
+    "crumb_url" : {
+      "content_id" : null,
+      "href" : "/",
+      "type" : "EXTERNAL"
+    }
+  }, {
+    "crumb_text" : "Innovation",
+    "crumb_url" : {
+      "content_id" : null,
+      "href" : "/innovation",
+      "type" : "EXTERNAL"
+    }
+  }, {
+    "crumb_text" : "Applied Insights",
+    "crumb_url" : {
+      "content_id" : null,
+      "href" : "/applied-insights",
+      "type" : "EXTERNAL"
+    }
+  } ]
+}, {
+  "id" : "gradient_heading",
+  "name" : "gradient_heading",
+  "label" : "Gradient Heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "From Ambition to Insight:"
+}, {
+  "id" : "heading_text",
+  "name" : "heading_text",
+  "label" : "Heading Text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Stay ahead of what’s next, grounded in what works"
+}, {
+  "id" : "description_text",
+  "name" : "description_text",
+  "label" : "Description",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "<p>Applied insights on emerging AI, exploring trends, testing ideas, and building the foundations for enterprise-scale transformation.</p>"
+}, {
+  "id" : "bg_image",
+  "name" : "bg_image",
+  "label" : "Background Image",
+  "required" : false,
+  "locked" : false,
+  "responsive" : false,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "",
+    "alt" : ""
+  }
+} ]

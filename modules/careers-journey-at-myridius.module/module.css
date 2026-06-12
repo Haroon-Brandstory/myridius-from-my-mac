@@ -1,0 +1,352 @@
+.careers-journey {
+  background: #0c2226;
+  color: #fff;
+  padding: 100px 0;
+}
+
+.careers-journey__wrap {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.careers-journey__header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  width: 100%;
+  max-width: 605px;
+}
+
+.careers-journey__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.careers-journey__badge-line {
+  width: 24px;
+  height: 2px;
+  background: #52e081;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.careers-journey__badge-text {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #52e081;
+}
+
+.careers-journey__heading {
+  margin: 0;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 115%;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.careers-journey__grid {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 16px;
+  width: 100%;
+}
+
+.careers-journey__card {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 354px;
+  border-radius: 12px;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  outline: none;
+  transition: box-shadow 0.3s ease;
+}
+
+.careers-journey__card:hover,
+.careers-journey__card:focus-visible,
+.careers-journey__card.is-open {
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.55),
+    0 4px 16px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+  z-index: 2;
+}
+
+.careers-journey__card:focus-visible {
+  outline: 2px solid #52e081;
+  outline-offset: 2px;
+}
+
+.careers-journey__card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  filter: grayscale(100%) saturate(0.15);
+  transition: transform 0.4s ease;
+}
+
+.careers-journey__card-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    0deg,
+    #0c2226 0%,
+    rgba(12, 34, 38, 0.6) 50%,
+    rgba(12, 34, 38, 0.3) 100%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.careers-journey__card-default {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  transition: opacity 0.3s ease;
+}
+
+.careers-journey__card-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.careers-journey__card-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 28px;
+  color: #fff;
+}
+
+.careers-journey__card-desc {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 24px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.careers-journey__card-hover {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px;
+  gap: 16px;
+  box-sizing: border-box;
+  background: #0c2226;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  overflow-y: auto;
+}
+
+.careers-journey__card-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 16px;
+  background: rgba(246, 248, 249, 0.1);
+  border: 1px solid rgba(140, 161, 163, 0.3);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #52e081;
+}
+
+.careers-journey__card-hover-head {
+  width: 100%;
+  padding: 12px 0;
+  border-bottom: 1px solid #8ca1a3;
+  flex-shrink: 0;
+}
+
+.careers-journey__card-hover-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 25px;
+  color: #fff;
+}
+
+.careers-journey__card-hover-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+}
+
+.careers-journey__card-hover-text {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: #52e081;
+}
+
+.careers-journey__card-bullets {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+}
+
+.careers-journey__card-bullet {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.careers-journey__card-bullet-arrow {
+  flex-shrink: 0;
+  color: #52e081;
+}
+
+.careers-journey__card-bullet-text {
+  color: #fff;
+}
+
+.careers-journey__card:hover .careers-journey__card-overlay,
+.careers-journey__card:focus-visible .careers-journey__card-overlay {
+  opacity: 0;
+}
+
+.careers-journey__card:hover .careers-journey__card-default,
+.careers-journey__card:focus-visible .careers-journey__card-default {
+  opacity: 0;
+}
+
+.careers-journey__card:hover .careers-journey__card-hover,
+.careers-journey__card:focus-visible .careers-journey__card-hover {
+  opacity: 1;
+}
+
+.careers-journey__card:hover .careers-journey__card-img,
+.careers-journey__card:focus-visible .careers-journey__card-img {
+  transform: scale(1.03);
+}
+
+.careers-journey__card.is-open .careers-journey__card-overlay {
+  opacity: 0;
+}
+
+.careers-journey__card.is-open .careers-journey__card-default {
+  opacity: 0;
+}
+
+.careers-journey__card.is-open .careers-journey__card-hover {
+  opacity: 1;
+}
+
+.careers-journey__card.is-open .careers-journey__card-img {
+  transform: scale(1.03);
+}
+
+@media (max-width: 1024px) {
+  .careers-journey__grid {
+    flex-wrap: wrap;
+  }
+
+  .careers-journey__card {
+    flex: 1 1 calc(50% - 8px);
+    height: 320px;
+  }
+}
+
+@media (max-width: 768px) {
+  .careers-journey {
+    padding: 64px 0;
+  }
+
+  .careers-journey__wrap {
+    gap: 32px;
+  }
+
+  .careers-journey__heading {
+    font-size: 36px;
+    line-height: 45px;
+    letter-spacing: -2.4px;
+  }
+
+  .careers-journey__grid {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .careers-journey__card {
+    flex: none;
+    width: 100%;
+    height: 360px;
+    min-height: 360px;
+  }
+
+  .careers-journey__card.is-open {
+    height: auto;
+    min-height: 360px;
+  }
+
+  .careers-journey__card-hover {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .careers-journey__card:not(.is-open):hover .careers-journey__card-overlay,
+  .careers-journey__card:not(.is-open):focus-visible .careers-journey__card-overlay {
+    opacity: 1;
+  }
+
+  .careers-journey__card:not(.is-open):hover .careers-journey__card-default,
+  .careers-journey__card:not(.is-open):focus-visible .careers-journey__card-default {
+    opacity: 1;
+  }
+
+  .careers-journey__card:not(.is-open):hover .careers-journey__card-hover,
+  .careers-journey__card:not(.is-open):focus-visible .careers-journey__card-hover {
+    opacity: 0;
+  }
+
+  .careers-journey__card:not(.is-open):hover .careers-journey__card-img,
+  .careers-journey__card:not(.is-open):focus-visible .careers-journey__card-img {
+    transform: none;
+  }
+}

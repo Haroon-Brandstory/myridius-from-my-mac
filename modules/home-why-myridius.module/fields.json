@@ -1,0 +1,215 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "help_text" : "Unique HTML ID for anchor links.",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "why-myridius"
+}, {
+  "id" : "badge_text",
+  "name" : "badge_text",
+  "label" : "Badge Text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Why Myridius"
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "A new operating model for the AI-native enterprise"
+}, {
+  "id" : "subheading",
+  "name" : "subheading",
+  "label" : "Subheading",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "<p>More than services, we engineer secure &amp; responsible systems that enterprises can trust to execute at scale.</p>"
+}, {
+  "id" : "cards",
+  "name" : "cards",
+  "label" : "Cards",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 6,
+    "sorting_label_field" : "cards.title",
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "cards.number",
+    "name" : "number",
+    "label" : "Number",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "01"
+  }, {
+    "id" : "cards.title",
+    "name" : "title",
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Card Title"
+  }, {
+    "id" : "cards.description",
+    "name" : "description",
+    "label" : "Description",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Card description goes here."
+  }, {
+    "id" : "cards.background_image",
+    "name" : "background_image",
+    "label" : "Card background image",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "size_type" : "auto",
+      "src" : "https://images.unsplash.com/photo-1762217975790-f919d61f7f92?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+      "alt" : "",
+      "loading" : "lazy"
+    }
+  }, {
+    "id" : "cards.points",
+    "name" : "points",
+    "label" : "Detail points (right column)",
+    "required" : false,
+    "locked" : false,
+    "occurrence" : {
+      "min" : 1,
+      "max" : 5,
+      "sorting_label_field" : "cards.points.point_label",
+      "default" : 3
+    },
+    "children" : [ {
+      "id" : "cards.points.point_label",
+      "name" : "point_label",
+      "label" : "Point label",
+      "required" : false,
+      "locked" : false,
+      "allow_new_line" : false,
+      "type" : "text",
+      "display_width" : null,
+      "default" : "Point label"
+    }, {
+      "id" : "cards.points.point_text",
+      "name" : "point_text",
+      "label" : "Point description",
+      "required" : false,
+      "locked" : false,
+      "allow_new_line" : false,
+      "type" : "text",
+      "display_width" : null,
+      "default" : "Point description."
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "display_width" : null,
+    "default" : [ {
+      "point_label" : "Point one",
+      "point_text" : "Description for point one."
+    }, {
+      "point_label" : "Point two",
+      "point_text" : "Description for point two."
+    }, {
+      "point_label" : "Point three",
+      "point_text" : "Description for point three."
+    } ]
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "number" : "01",
+    "title" : "Reinvent the model",
+    "description" : "Discover where AI can reshape the business and determine the next strategic move.",
+    "background_image" : {
+      "size_type" : "auto",
+      "src" : "https://images.unsplash.com/photo-1762217975790-f919d61f7f92?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+      "alt" : "",
+      "loading" : "lazy"
+    },
+    "points" : [ {
+      "point_label" : "Reimagine",
+      "point_text" : "Rethink business, operating, and technology models for the AI era."
+    }, {
+      "point_label" : "Break linearity",
+      "point_text" : "Unlock non-linear returns with agentic engineering."
+    }, {
+      "point_label" : "Solutions that win",
+      "point_text" : "Create differentiated customer and workforce experiences."
+    } ]
+  }, {
+    "number" : "02",
+    "title" : "Build AI-native systems",
+    "description" : "Engineer AI-native products, workflows and experiences that move strategy into action.",
+    "background_image" : {
+      "size_type" : "auto",
+      "src" : "https://images.unsplash.com/photo-1639322537231-2f206e06af84?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+      "alt" : "",
+      "loading" : "lazy"
+    },
+    "points" : [ {
+      "point_label" : "Reengineer",
+      "point_text" : "Redesign work around AI agents that recommend, execute, and improve."
+    }, {
+      "point_label" : "Adaptive systems",
+      "point_text" : "Build self learning, scalable, and repeatable AI-native systems."
+    }, {
+      "point_label" : "Agentic execution",
+      "point_text" : "Execute at a velocity that keeps you ahead of market change."
+    } ]
+  }, {
+    "number" : "03",
+    "title" : "Run agentic execution",
+    "description" : "Compound outcomes through reuse, governance and execution leverage.",
+    "background_image" : {
+      "size_type" : "auto",
+      "src" : "https://images.unsplash.com/photo-1720962158937-7ea890052166?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+      "alt" : "",
+      "loading" : "lazy"
+    },
+    "points" : [ {
+      "point_label" : "Adopt",
+      "point_text" : "Accelerate your AI-journey across technology, operations to change management."
+    }, {
+      "point_label" : "Govern",
+      "point_text" : "Human led. AI-executed."
+    }, {
+      "point_label" : "Scale",
+      "point_text" : "Drive expansion with disciplined practices, controls, and focus on ROI."
+    } ]
+  } ]
+} ]

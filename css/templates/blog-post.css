@@ -1,0 +1,315 @@
+/* Blog post — Myridius Theme V1 (ported from Generator 2 Blog Post - Lite) */
+
+.myridius-blog-post,
+.myridius-news-post {
+  background: var(--color-surface, #fff);
+  color: var(--color-ink, #0c2226);
+}
+
+.myridius-blog-post .blog-post__shell {
+  padding-top: 48px;
+  padding-bottom: 80px;
+}
+
+.myridius-blog-post .blog-post h1,
+.myridius-blog-post .blog-post h2,
+.myridius-blog-post .blog-post-section h2 {
+  color: var(--color-brand-1, #194247);
+}
+
+.myridius-blog-post .blog-listing__post-title-link {
+  color: var(--color-ink, #0c2226);
+}
+
+.myridius-blog-post .blog-listing__post-tag {
+  color: var(--color-brand-1, #194247);
+}
+
+.myridius-blog-post .blog-post__author-name {
+  color: var(--color-ink, #0c2226);
+}
+
+.blog-post-section {
+  flex-basis: 800px;
+  max-width: 100%;
+}
+
+.blog-post__column-wrapper {
+  display: flex;
+  margin-top: 40px;
+  gap: 0;
+}
+
+.blog-post__left-sidebar {
+  flex: 0 0 180px;
+  margin-right: 60px;
+}
+
+.blog-post__back {
+  display: block;
+  margin-bottom: 30px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-ink, #0c2226);
+  text-decoration: none;
+}
+
+.blog-post__back::before {
+  content: '← ';
+}
+
+.blog-post__back:hover,
+.blog-post__back:focus {
+  color: var(--color-brand-2, #337077);
+}
+
+.blog-post__timestamp {
+  display: block;
+  margin-bottom: 0.7rem;
+  font-size: 14px;
+  color: var(--color-brand-2, #337077);
+}
+
+.blog-post__title {
+  margin: 0 0 24px;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-brand-1, #194247);
+}
+
+.blog-post__meta {
+  margin-bottom: 8px;
+}
+
+.blog-post__author {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 10px 0 40px;
+  font-size: 15px;
+  color: var(--color-ink, #0c2226);
+}
+
+.blog-post__author-image {
+  height: auto;
+  margin-right: 0.5rem;
+  width: 50px;
+  border-radius: 50%;
+}
+
+.blog-post__author-name {
+  font-weight: 500;
+}
+
+.blog-post__reading-time {
+  color: var(--color-brand-2, #337077);
+}
+
+.blog-post__body {
+  margin-bottom: 30px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--color-ink, #0c2226);
+}
+
+.myridius-blog-post .blog-post__body p,
+.myridius-blog-post .blog-post__body li,
+.myridius-blog-post .blog-post__body td,
+.myridius-blog-post .blog-post__body th,
+.myridius-blog-post .blog-post__body blockquote,
+.myridius-blog-post .blog-post__body span:not([class]),
+.myridius-blog-post .blog-post__body div:not([class]) {
+  font-weight: 500;
+}
+
+.blog-post__body img {
+  height: auto;
+  max-width: 100%;
+  border-radius: var(--radius-12, 12px);
+}
+
+.blog-post__body h2,
+.blog-post__body h3,
+.blog-post__body h4 {
+  color: var(--color-brand-1, #194247);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.blog-post__body a {
+  color: var(--color-brand-2, #337077);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.blog-post__body a:hover {
+  color: var(--color-brand-1, #194247);
+}
+
+.blog-post__share {
+  margin-top: 24px;
+  padding-top: 8px;
+}
+
+/* Social share — #0C2226 pill, #fff icons (blog + news detail) */
+.myridius-blog-post .social-sharing,
+.myridius-news-post .social-sharing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+}
+
+.myridius-blog-post .social-sharing__share-text,
+.myridius-news-post .social-sharing__share-text {
+  display: block;
+  width: 100%;
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-brand-2, #337077);
+}
+
+.myridius-blog-post .social-sharing__link,
+.myridius-news-post .social-sharing__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 12px 14px;
+  margin: 0;
+  border: 0;
+  border-radius: var(--radius-button, 9999px);
+  background: #0c2226;
+  color: #fff;
+  font-size: 0;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.myridius-blog-post .social-sharing__link:hover,
+.myridius-blog-post .social-sharing__link:focus,
+.myridius-news-post .social-sharing__link:hover,
+.myridius-news-post .social-sharing__link:focus {
+  background: var(--color-brand-2, #337077);
+  color: #fff;
+}
+
+.myridius-blog-post .social-sharing__link .icon--small,
+.myridius-blog-post .social-sharing__link > span,
+.myridius-news-post .social-sharing__link .icon--small,
+.myridius-news-post .social-sharing__link > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  line-height: 0;
+}
+
+.myridius-blog-post .social-sharing__icon,
+.myridius-blog-post .social-sharing__link .hs_cos_wrapper_type_icon,
+.myridius-news-post .social-sharing__icon,
+.myridius-news-post .social-sharing__link .hs_cos_wrapper_type_icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  line-height: 0;
+}
+
+.myridius-blog-post .social-sharing__icon svg,
+.myridius-blog-post .social-sharing__link svg,
+.myridius-news-post .social-sharing__icon svg,
+.myridius-news-post .social-sharing__link svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: #fff;
+}
+
+/* CTAs / buttons inside post body */
+.myridius-blog-post .blog-post__body .hs-button,
+.myridius-blog-post .blog-post__body a.hs-button,
+.myridius-blog-post .blog-post__body .hs-cta-wrapper a,
+.myridius-blog-post .blog-post__body a.cta_button,
+.myridius-blog-post .blog-post__body .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 14px 28px;
+  margin: 8px 0;
+  border: 0;
+  border-radius: var(--radius-button, 9999px);
+  background: var(--color-brand-1, #194247);
+  color: #fff;
+  font-family: var(--font-family, 'Montserrat', sans-serif);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.myridius-blog-post .blog-post__body .hs-button:hover,
+.myridius-blog-post .blog-post__body a.hs-button:hover,
+.myridius-blog-post .blog-post__body .hs-cta-wrapper a:hover,
+.myridius-blog-post .blog-post__body a.cta_button:hover,
+.myridius-blog-post .blog-post__body .button:hover {
+  background: var(--color-brand-2, #337077);
+  color: #fff;
+}
+
+/* Legacy related listing button — prefer blog-related cards */
+.myridius-blog-post .blog-listing__post-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 24px;
+  border-radius: var(--radius-button, 9999px);
+  background: var(--color-brand-1, #194247);
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.myridius-blog-post .blog-listing__post-button:hover {
+  background: var(--color-brand-2, #337077);
+  color: #fff;
+}
+
+.blog-post__related-wrap {
+  margin-top: 48px;
+  padding-top: 8px;
+}
+
+@media screen and (max-width: 767px) {
+  .myridius-blog-post .blog-post__shell {
+    padding-top: 32px;
+    padding-bottom: 64px;
+  }
+
+  .blog-post__column-wrapper {
+    flex-direction: column;
+  }
+
+  .blog-post__left-sidebar {
+    flex: none;
+    margin-right: 0;
+    margin-bottom: 40px;
+  }
+}

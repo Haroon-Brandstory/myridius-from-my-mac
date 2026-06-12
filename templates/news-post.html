@@ -1,0 +1,70 @@
+<!--
+  templateType: blog_post
+  isAvailableForNewContent: true
+  label: News Post - Lite (Myridius)
+-->
+{% extends "./layouts/base.html" %}
+
+{% block extra_head %}
+  {{ require_css(get_asset_url("../css/templates/blog-post.css")) }}
+{% endblock extra_head %}
+
+{% block body %}
+  <main id="main-content" class="myridius-blog-post myridius-news-post">
+    <div class="theme-container blog-post__shell">
+
+      <div class="blog-post__column-wrapper">
+        <aside class="blog-post__left-sidebar" aria-label="Post navigation">
+          <a class="blog-post__back" href="{{ group.absolute_url }}">All posts</a>
+        </aside>
+
+        <div class="blog-post-section">
+          <article class="blog-post">
+            <time datetime="{{ content.publish_date }}" class="blog-post__timestamp">
+              {{ content.publish_date|datetimeformat('%B %e, %Y') }}
+            </time>
+
+            <h1 class="blog-post__title">{{ content.name }}</h1>
+
+            <div class="blog-post__meta">
+              <div class="blog-post__author">
+                {% if content.blog_post_author.avatar %}
+                  <img
+                    class="blog-post__author-image"
+                    src="{{ content.blog_post_author.avatar }}"
+                    width="50"
+                    height="50"
+                    loading="eager"
+                    alt="Picture of {{ content.blog_post_author.display_name }}"
+                  >
+                {% endif %}
+                <span class="blog-post__author-name">{{ content.blog_post_author.display_name }}</span>
+                <span aria-hidden="true">&nbsp;&middot;&nbsp;</span>
+                <span class="blog-post__reading-time">
+                  {% set initial_post_words = content.post_body|striptags|wordcount %}
+                  {% set calculated_post_words = (initial_post_words / 100) * 100 %}
+                  {% set finished_post_words = calculated_post_words|divide(300)|round(2) %}
+                  {% set read_mins = finished_post_words|round %}
+                  {% if read_mins < 1 %}
+                    1 minute read
+                  {% else %}
+                    {{ read_mins }} minute read
+                  {% endif %}
+                </span>
+              </div>
+            </div>
+
+            <div class="blog-post__body">
+              {{ content.post_body }}
+            </div>
+
+            {% include "./partials/news-post-fixed-modules.html" %}
+          </article>
+        </div>
+      </div>
+
+      {% include "./partials/news-post-fixed-related.html" %}
+
+    </div>
+  </main>
+{% endblock body %}

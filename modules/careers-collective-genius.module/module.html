@@ -1,0 +1,85 @@
+<section class="careers-genius"{% if module.section_id %} id="{{ module.section_id }}"{% endif %} data-careers-genius>
+  {% set is_video = module.media_type|default('video') != 'image' %}
+  {% set video_src = '' %}
+  {% if module.video_file %}
+    {% if module.video_file.url %}
+      {% set video_src = module.video_file.url %}
+    {% else %}
+      {% set video_src = module.video_file %}
+    {% endif %}
+  {% elif module.video_url %}
+    {% set video_src = module.video_url %}
+  {% endif %}
+  {% set poster_src = module.video_poster.src if module.video_poster.src else '' %}
+  {% set image_src = module.section_image.src if module.section_image.src else '' %}
+
+  <div class="careers-genius__wrap">
+    <header class="careers-genius__header">
+      <div class="careers-genius__head-block">
+        <div class="careers-genius__badge">
+          <span class="careers-genius__badge-line" aria-hidden="true"></span>
+          <span class="careers-genius__badge-text">{{ module.badge_text }}</span>
+        </div>
+        <h2 class="careers-genius__heading">{{ module.heading }}</h2>
+      </div>
+      <div class="careers-genius__description">{{ module.description }}</div>
+    </header>
+
+    {% if is_video and (video_src or poster_src) %}
+      <div
+        class="careers-genius__media careers-genius__media--video{% if video_src and not poster_src %} careers-genius__media--native{% endif %}"
+        role="group"
+        aria-label="{{ module.video_poster.alt|default(module.heading) }}"
+      >
+        {% if poster_src %}
+          <img
+            class="careers-genius__poster"
+            src="{{ poster_src }}"
+            alt="{{ module.video_poster.alt|default('') }}"
+            loading="lazy"
+            decoding="async"
+          >
+        {% endif %}
+        {% if video_src %}
+          <video
+            class="careers-genius__video"
+            controls
+            playsinline
+            preload="metadata"
+            {% if poster_src %}poster="{{ poster_src }}" hidden{% endif %}
+          >
+            <source src="{{ video_src }}" type="video/mp4">
+          </video>
+        {% endif %}
+        {% if poster_src %}
+          <div class="careers-genius__overlay" aria-hidden="true"></div>
+        {% endif %}
+        {% if video_src and poster_src %}
+          <button type="button" class="careers-genius__play" aria-label="Play video">
+            <span class="careers-genius__play-outer" aria-hidden="true">
+              <span class="careers-genius__play-inner" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 23.375 27.63" fill="none" aria-hidden="true">
+                  <path d="M23.375 13.8132C23.3759 14.1739 23.2834 14.5288 23.1065 14.8432C22.9296 15.1576 22.6744 15.4209 22.3656 15.6075L3.23 27.3136C2.90738 27.5111 2.53787 27.619 2.15963 27.626C1.7814 27.633 1.40815 27.5389 1.07844 27.3534C0.751865 27.1708 0.47982 26.9045 0.29028 26.5819C0.10074 26.2593 0.000545671 25.8921 0 25.5179V2.1084C0.000545671 1.73424 0.10074 1.36699 0.29028 1.0444C0.47982 0.721807 0.751865 0.455522 1.07844 0.272929C1.40815 0.0874539 1.7814 -0.00664 2.15963 0.000364366C2.53787 0.00736873 2.90738 0.115218 3.23 0.312772L22.3656 12.0189C22.6744 12.2054 22.9296 12.4687 23.1065 12.7831C23.2834 13.0976 23.3759 13.4524 23.375 13.8132Z" fill="#194247"/>
+                </svg>
+              </span>
+            </span>
+          </button>
+        {% endif %}
+      </div>
+    {% elif not is_video and image_src %}
+      <div
+        class="careers-genius__media careers-genius__media--image"
+        role="img"
+        aria-label="{{ module.section_image.alt|default(module.heading) }}"
+      >
+        <img
+          class="careers-genius__image"
+          src="{{ image_src }}"
+          alt="{{ module.section_image.alt|default('') }}"
+          loading="lazy"
+          decoding="async"
+        >
+      </div>
+    {% endif %}
+  </div>
+</section>

@@ -1,0 +1,96 @@
+{% set has_stats = module.show_stats and module.stats and module.stats|length > 0 %}
+
+<section class="svc-hero-v2{% if not has_stats %} svc-hero-v2--no-stats{% endif %}" id="{{ module.section_id }}">
+  <div class="svc-hero-v2__bg" aria-hidden="true">
+    {% if module.background_image.src %}
+      <img
+        class="svc-hero-v2__bg-img"
+        src="{{ module.background_image.src }}"
+        alt=""
+        loading="eager"
+        decoding="async"
+      >
+    {% endif %}
+    <div class="svc-hero-v2__bg-overlay"></div>
+  </div>
+
+  <div class="svc-hero-v2__main">
+    <div class="svc-hero-v2__wrap">
+      <nav class="svc-hero-v2__breadcrumb" aria-label="Breadcrumb" data-sr="nav">
+        <ol class="svc-hero-v2__crumbList">
+          {% for item in module.breadcrumb_items %}
+            <li class="svc-hero-v2__crumbItem{% if item.is_active %} svc-hero-v2__crumbItem--active{% endif %}">
+              {% if item.url.href and not item.is_active %}
+                <a class="svc-hero-v2__crumbLink" href="{{ item.url.href }}">{{ item.text }}</a>
+              {% else %}
+                <span class="svc-hero-v2__crumbLabel">{{ item.text }}</span>
+              {% endif %}
+            </li>
+            {% if not loop.last %}
+              <li class="svc-hero-v2__crumbSep" aria-hidden="true">/</li>
+            {% endif %}
+          {% endfor %}
+        </ol>
+      </nav>
+
+      <div class="svc-hero-v2__content" data-sr="main">
+        {% if module.title %}
+          <h1 class="svc-hero-v2__title">{{ module.title }}</h1>
+        {% endif %}
+
+        {% if module.subtitle %}
+          <div class="svc-hero-v2__subtitle">{{ module.subtitle }}</div>
+        {% endif %}
+
+        <div class="svc-hero-v2__actions">
+          {% if module.primary_button_text and module.primary_button_url.href %}
+            <a class="svc-hero-v2__btn svc-hero-v2__btn--primary" href="{{ module.primary_button_url.href }}" data-scroll>
+              <span class="svc-hero-v2__btnText">{{ module.primary_button_text }}</span>
+              <span class="svc-hero-v2__btnIcon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </a>
+          {% endif %}
+
+          {% if module.secondary_button_text and module.secondary_button_url.href %}
+            <a class="svc-hero-v2__btn svc-hero-v2__btn--secondary" href="{{ module.secondary_button_url.href }}" data-scroll>
+              {{ module.secondary_button_text }}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% if has_stats %}
+    <div class="svc-hero-v2__stats" aria-label="{{ module.stats_aria_label|default('Partner highlights') }}">
+      <div class="svc-hero-v2__wrap">
+        <div class="svc-hero-v2__stats-inner">
+          <div class="svc-hero-v2__stats-grid">
+            {% for stat in module.stats %}
+              <div class="svc-hero-v2__stat{% if not loop.first %} svc-hero-v2__stat--divider{% endif %}">
+                {% if stat.icon_image.src %}
+                  <div class="svc-hero-v2__stat-badge">
+                    <img
+                      class="svc-hero-v2__stat-badge-img"
+                      src="{{ stat.icon_image.src }}"
+                      alt="{{ stat.icon_image.alt|default(stat.stat_label|default('')) }}"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                  </div>
+                {% endif %}
+                {% if stat.stat_label %}
+                  <p class="svc-hero-v2__stat-label">{{ stat.stat_label }}</p>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</section>

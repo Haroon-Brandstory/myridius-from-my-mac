@@ -1,0 +1,55 @@
+{% set pd_fm = 'https://myridius.co/hubfs/Myridius%20Theme%20V1/partners-detail-images/' %}
+{% set bg_src = module.background_image.src|default('')|trim %}
+{% if (not bg_src) or ('{{' in bg_src) %}
+  {% if module.background_filename %}
+    {% set bg_src = pd_fm ~ module.background_filename %}
+  {% endif %}
+{% endif %}
+
+<section class="pd-resources" data-pd-resources{% if module.section_id %} id="{{ module.section_id }}"{% endif %}>
+  {% if bg_src %}
+    <img class="pd-resources__bgImg" src="{{ bg_src }}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  {% endif %}
+  <div class="pd-resources__overlay" aria-hidden="true"></div>
+  <div class="pd-resources__wrap">
+    <header class="pd-resources__header" data-sr>
+      <div class="pd-resources__badge">
+        <span class="pd-resources__badge-line" aria-hidden="true"></span>
+        <span class="pd-resources__badge-text">{{ module.badge_text }}</span>
+      </div>
+      <h2 class="pd-resources__heading">{{ module.heading }}</h2>
+      {% if module.description %}
+        <p class="pd-resources__desc">{{ module.description }}</p>
+      {% endif %}
+    </header>
+
+    <div class="pd-resources__grid">
+      {% for card in module.cards %}
+        {% set img_src = card.image.src|default('')|trim %}
+        {% if ((not img_src) or ('{{' in img_src)) and card.image_filename %}
+          {% set img_src = pd_fm ~ card.image_filename %}
+        {% endif %}
+        {% if card.link_url.href %}
+          <a class="pd-resources__card" href="{{ card.link_url.href }}" data-sr>
+        {% else %}
+          <article class="pd-resources__card" data-sr>
+        {% endif %}
+          {% if img_src %}
+            <img class="pd-resources__card-bg" src="{{ img_src }}" alt="{{ card.image.alt|default(card.title) }}" loading="lazy" decoding="async">
+          {% else %}
+            <div class="pd-resources__card-fallback" aria-hidden="true"></div>
+          {% endif %}
+          <div class="pd-resources__card-overlay" aria-hidden="true"></div>
+          <div class="pd-resources__card-content">
+            {% if card.tag %}
+              <span class="pd-resources__tag">{{ card.tag }}</span>
+            {% endif %}
+            {% if card.title %}
+              <p class="pd-resources__card-title">{{ card.title }}</p>
+            {% endif %}
+          </div>
+        {% if card.link_url.href %}</a>{% else %}</article>{% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>

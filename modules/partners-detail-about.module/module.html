@@ -1,0 +1,23 @@
+<section class="pd-cta" data-pd-cta {% if module.section_id %}id="{{ module.section_id }}"{% endif %}>
+  <div class="pd-cta__wrap">
+    <div class="pd-cta__inner" data-sr>
+      {% if module.title %}
+        <h2 class="pd-cta__title">{{ module.title }}</h2>
+      {% endif %}
+      {% if module.description %}
+        <div class="pd-cta__desc">{{ module.description }}</div>
+      {% endif %}
+      {% set cta_text = module.cta_text|default('')|striptags|trim %}
+      {% set cta_href = module.cta_url.href|default('')|trim %}
+      {% if cta_text and cta_href and cta_href != '#' and '{{' not in cta_href %}
+        <a class="pd-cta__btn" href="{{ cta_href }}">
+          <span>{{ cta_text }}</span>
+          <svg width="17" height="17" viewBox="0 0 17.49 17.49" fill="none" aria-hidden="true">
+            <path d="M3.645 8.744H13.847" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.457"/>
+            <path d="M8.745 3.644L13.846 8.744L8.745 13.845" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.457"/>
+          </svg>
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</section>

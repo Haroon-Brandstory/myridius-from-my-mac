@@ -1,0 +1,100 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "news-listing"
+}, {
+  "id" : "badge_text",
+  "name" : "badge_text",
+  "label" : "Badge text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Stay in the loop"
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Section heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Latest News"
+}, {
+  "id" : "default_category",
+  "name" : "default_category",
+  "label" : "Default card category",
+  "help_text" : "Shown on cards when a post has no tags. Native blog tags are used automatically when present.",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "News"
+}, {
+  "id" : "default_per_page",
+  "name" : "default_per_page",
+  "label" : "Items per page (default)",
+  "help_text" : "How many news cards show on each page by default. Remaining posts appear on later pages.",
+  "required" : false,
+  "locked" : false,
+  "display" : "select",
+  "choices" : [ [ "9", "9" ], [ "6", "6" ], [ "12", "12" ] ],
+  "multiple" : false,
+  "reordering_enabled" : true,
+  "preset" : null,
+  "type" : "choice",
+  "display_width" : null,
+  "default" : "9"
+}, {
+  "id" : "max_posts",
+  "name" : "max_posts",
+  "label" : "Max posts to load",
+  "help_text" : "Maximum published news posts fetched from HubSpot (default 250).",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "250"
+}, {
+  "id" : "blog_id",
+  "name" : "blog_id",
+  "label" : "Blog ID (optional)",
+  "help_text" : "Leave as default unless you need a specific HubSpot blog. On news/blog listing templates, the current blog is used automatically.",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "default"
+}, {
+  "id" : "per_page_options",
+  "name" : "per_page_options",
+  "label" : "Items per page options",
+  "help_text" : "Comma-separated list shown in the dropdown (e.g. 6,9,12).",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "6,9,12"
+}, {
+  "id" : "empty_message",
+  "name" : "empty_message",
+  "label" : "Empty state message",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "No news available yet. Check back soon."
+} ]

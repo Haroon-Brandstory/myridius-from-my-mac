@@ -1,0 +1,144 @@
+<!--
+  templateType: "page"
+  isAvailableForNewContent: true
+-->
+<!doctype html>
+<html lang="{{ html_lang|default('en') }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% if content.html_title %}<title>{{ content.html_title }}</title>{% endif %}
+    <meta name="description" content="{{ content.meta_description }}">
+    {% if brand_settings.primaryFavicon.src %}
+      <link rel="shortcut icon" href="{{ brand_settings.primaryFavicon.src }}" />
+    {% endif %}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+      :root {
+        --font-family: "Montserrat", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        --font-size: 16px;
+        --color-ink: #0C2226;
+        --color-ink-2: #071417;
+        --color-brand-1: #194247;
+        --color-brand-2: #337077;
+        --color-accent: #52E081;
+        --color-accent-80: #52e081cc;
+        --color-surface: #ffffff;
+        --color-surface-muted: #f9fafb;
+        --color-border: #e5e7eb;
+        --radius-12: 12px;
+        --radius-16: 16px;
+        --radius-button: 9999px;
+        --container-max: 1280px;
+        --gutter: 32px;
+      }
+      @media (max-width: 1024px) { :root { --gutter: 32px; } }
+      @media (max-width: 768px)  { :root { --gutter: 16px; } }
+      @media (max-width: 480px)  { :root { --gutter: 16px; } }
+
+      /* Standard content container: margin 0 auto; max-width 1280px; padding 0 32px */
+      .theme-container {
+        width: 100%;
+        max-width: var(--container-max);
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: var(--gutter);
+        padding-right: var(--gutter);
+        box-sizing: border-box;
+      }
+
+      html {
+        font-size: var(--font-size);
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+        width: 100%;
+      }
+      body {
+        margin: 0;
+        padding-top: 64px;
+        font-family: var(--font-family);
+        color: var(--color-brand-1);
+        background: var(--color-surface);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+        width: 100%;
+      }
+      @supports (overflow: clip) {
+        html, body { overflow-x: clip; }
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      img { max-width: 100%; height: auto; display: block; }
+      a { color: inherit; text-decoration: none; }
+      button { font-family: inherit; }
+      svg { vertical-align: middle; }
+      :root { --wwd-row-height: 320px; --wwd-accent: #194247; }
+      @media (max-width: 768px) { :root { --wwd-row-height: 260px; } }
+      @media (max-width: 480px) { :root { --wwd-row-height: 220px; } }
+
+      /* Mobile H2 typography consistency (match What We Do, with requested line-height) */
+      @media (max-width: 768px){
+        .myridius-page h2,
+        .home-page h2,
+        .about-us-page h2,
+        .leadership-page h2,
+        .partners-page h2{
+          font-size: 36px;
+          line-height: 45px;
+          letter-spacing: -2.4px;
+          font-weight: 500;
+        }
+        /* Services modules can have more specific selectors; force same mobile H2 scale */
+        .myridius-services h2{
+          font-size: 36px !important;
+          line-height: 45px !important;
+          letter-spacing: -2.4px !important;
+          font-weight: 500 !important;
+        }
+      }
+
+      /* Mobile: hide breadcrumbs across all templates */
+      @media (max-width: 768px) {
+        .breadcrumb,
+        .svc-hero__breadcrumb,
+        .svc-hero-v2__breadcrumb,
+        .careers-hero__breadcrumb,
+        .leadership-hero__breadcrumb,
+        .evoq-hero__breadcrumb,
+        .applied-ins-hero__breadcrumb,
+        .pd-hero__crumb,
+        .about-us-hero__breadcrumb,
+        .news-hero__breadcrumb,
+        .blogs-hero__breadcrumb,
+        .myr-cu-breadcrumb,
+        .res-detail-hero__crumb,
+        .evt-hero__crumb {
+          display: none !important;
+        }
+      }
+    </style>
+
+    {% block extra_head %}
+    {% endblock extra_head %}
+
+    {{ standard_header_includes }}
+  </head>
+  <body>
+    {% block site_header %}
+      {% module "navbar" path="/Myridius Theme V1/modules/home-navbar.module" %}
+    {% endblock site_header %}
+
+    {% block body %}
+    {% endblock body %}
+
+    {% block site_footer %}
+      {% module "footer" path="/Myridius Theme V1/modules/home-footer.module" %}
+    {% endblock site_footer %}
+
+    {{ standard_footer_includes }}
+  </body>
+</html>

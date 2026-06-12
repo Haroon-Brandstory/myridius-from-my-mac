@@ -1,0 +1,211 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "event-hero"
+}, {
+  "id" : "breadcrumb_items",
+  "name" : "breadcrumb_items",
+  "label" : "Breadcrumb Items",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 6,
+    "sorting_label_field" : null,
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "breadcrumb_items.crumb_text",
+    "name" : "crumb_text",
+    "label" : "Label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Myridius"
+  }, {
+    "id" : "breadcrumb_items.link",
+    "name" : "link",
+    "label" : "Link (optional)",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+    "type" : "url",
+    "display_width" : null,
+    "default" : {
+      "href" : "",
+      "type" : "EXTERNAL"
+    }
+  }, {
+    "id" : "breadcrumb_items.is_current",
+    "name" : "is_current",
+    "label" : "Current page",
+    "required" : false,
+    "locked" : false,
+    "display" : "checkbox",
+    "type" : "boolean",
+    "display_width" : null,
+    "default" : false
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "crumb_text" : "Myridius",
+    "is_current" : false
+  }, {
+    "crumb_text" : "Events",
+    "is_current" : false
+  }, {
+    "crumb_text" : "Salesforce World Tour NYC",
+    "is_current" : true
+  } ]
+}, {
+  "id" : "title",
+  "name" : "title",
+  "label" : "Event Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Salesforce World Tour NYC"
+}, {
+  "id" : "description",
+  "name" : "description",
+  "label" : "Description",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "<p>Join Myridius at Dreamforce 2025 as we showcase how Artificial Intelligence is transforming customer engagement, operations, and growth at scale.</p>"
+}, {
+  "id" : "event_day",
+  "name" : "event_day",
+  "label" : "Event Day",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "14"
+}, {
+  "id" : "event_month_year",
+  "name" : "event_month_year",
+  "label" : "Event Month & Year",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "May, 2025"
+}, {
+  "id" : "event_time",
+  "name" : "event_time",
+  "label" : "Event Time",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "12:00 PM"
+}, {
+  "id" : "location_line_1",
+  "name" : "location_line_1",
+  "label" : "Location (venue / address)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "New York, NY · Javits Center"
+}, {
+  "id" : "location_line_2",
+  "name" : "location_line_2",
+  "label" : "Location line 2 (optional)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : ""
+}, {
+  "id" : "booth_text",
+  "name" : "booth_text",
+  "label" : "Booth / stand label",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Booth #214"
+}, {
+  "id" : "primary_button_url",
+  "name" : "primary_button_url",
+  "label" : "Primary button link",
+  "help_text" : "Use #event-registration-form to scroll to the registration form.",
+  "required" : false,
+  "locked" : false,
+  "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+  "type" : "url",
+  "display_width" : null,
+  "default" : {
+    "href" : "#event-registration-form",
+    "type" : "EXTERNAL"
+  }
+}, {
+  "id" : "primary_button_text",
+  "name" : "primary_button_text",
+  "label" : "Primary button text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Book Meeting"
+}, {
+  "id" : "image_filename",
+  "name" : "image_filename",
+  "label" : "Hero image filename (File Manager)",
+  "help_text" : "Photo asset only — not a full section screenshot.",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "event-hero.png"
+}, {
+  "id" : "image",
+  "name" : "image",
+  "label" : "Hero image",
+  "required" : false,
+  "locked" : false,
+  "responsive" : false,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "https://myridius.co/hubfs/Myridius%20Theme%20V1/event-detail-images/event-hero.png",
+    "alt" : "Salesforce World Tour event"
+  }
+}, {
+  "id" : "image_alt_fallback",
+  "name" : "image_alt_fallback",
+  "label" : "Image alt fallback",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Event hero image"
+} ]

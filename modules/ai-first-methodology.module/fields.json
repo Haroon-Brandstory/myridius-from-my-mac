@@ -1,0 +1,235 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "ai-first-methodology"
+}, {
+  "id" : "styles",
+  "name" : "styles",
+  "label" : "Colors",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "styles.box_background",
+    "name" : "box_background",
+    "label" : "Card background",
+    "required" : false,
+    "locked" : false,
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#D4EDC9",
+      "opacity" : 100
+    }
+  }, {
+    "id" : "styles.banner_background",
+    "name" : "banner_background",
+    "label" : "Center banner background",
+    "required" : false,
+    "locked" : false,
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#194247",
+      "opacity" : 100
+    }
+  }, {
+    "id" : "styles.card_title_color",
+    "name" : "card_title_color",
+    "label" : "Card title color",
+    "required" : false,
+    "locked" : false,
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#0C2226",
+      "opacity" : 100
+    }
+  }, {
+    "id" : "styles.card_body_color",
+    "name" : "card_body_color",
+    "label" : "Card body color",
+    "required" : false,
+    "locked" : false,
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#556467",
+      "opacity" : 100
+    }
+  }, {
+    "id" : "styles.banner_text_color",
+    "name" : "banner_text_color",
+    "label" : "Banner text color",
+    "required" : false,
+    "locked" : false,
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#FFFFFF",
+      "opacity" : 100
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : {
+    "box_background" : {
+      "color" : "#D4EDC9",
+      "opacity" : 100
+    },
+    "banner_background" : {
+      "color" : "#194247",
+      "opacity" : 100
+    },
+    "card_title_color" : {
+      "color" : "#0C2226",
+      "opacity" : 100
+    },
+    "card_body_color" : {
+      "color" : "#556467",
+      "opacity" : 100
+    },
+    "banner_text_color" : {
+      "color" : "#FFFFFF",
+      "opacity" : 100
+    }
+  }
+}, {
+  "id" : "banner",
+  "name" : "banner",
+  "label" : "Center banner",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "banner.heading",
+    "name" : "heading",
+    "label" : "Heading",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "The AI-First Methodology"
+  }, {
+    "id" : "banner.subheading",
+    "name" : "subheading",
+    "label" : "Subheading",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "How It Works"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : {
+    "heading" : "The AI-First Methodology",
+    "subheading" : "How It Works"
+  }
+}, {
+  "id" : "top_cards",
+  "name" : "top_cards",
+  "label" : "Top row cards",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 3,
+    "sorting_label_field" : "card_title",
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "top_cards.card_title",
+    "name" : "card_title",
+    "label" : "Title",
+    "required" : true,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Card title"
+  }, {
+    "id" : "top_cards.card_body",
+    "name" : "card_body",
+    "label" : "Description",
+    "required" : false,
+    "locked" : false,
+    "type" : "richtext",
+    "display_width" : null,
+    "default" : "<p>Card description.</p>"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "card_title" : "Prompt-Driven Development",
+    "card_body" : "<p>Developers describe requirements in natural language, receiving production-ready code aligned to standards.</p>"
+  }, {
+    "card_title" : "Intelligent Scaffolding",
+    "card_body" : "<p>AI generates complete component structures—logic, styling, tests, documentation—in minutes using AI-powered scaffolding while supporting reusable components for future development.</p>"
+  }, {
+    "card_title" : "Continuous Quality Enforcement",
+    "card_body" : "<p>Real-time linting, accessibility checks, and pattern validation during development.</p>"
+  } ]
+}, {
+  "id" : "bottom_cards",
+  "name" : "bottom_cards",
+  "label" : "Bottom row cards",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 3,
+    "sorting_label_field" : "card_title",
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "bottom_cards.card_title",
+    "name" : "card_title",
+    "label" : "Title",
+    "required" : true,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Card title"
+  }, {
+    "id" : "bottom_cards.card_body",
+    "name" : "card_body",
+    "label" : "Description",
+    "required" : false,
+    "locked" : false,
+    "type" : "richtext",
+    "display_width" : null,
+    "default" : "<p>Card description.</p>"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "card_title" : "Automated Testing",
+    "card_body" : "<p>Unit tests, integration tests, and mocks generated alongside functional code.</p>"
+  }, {
+    "card_title" : "Documentation as Code",
+    "card_body" : "<p>Inline comments, README files, and technical documentation auto-generated.</p>"
+  }, {
+    "card_title" : "Human-AI Collaboration",
+    "card_body" : "<p>Developers validate, customize, and enhance AI-generated code, maintaining architectural control.</p>"
+  } ]
+} ]

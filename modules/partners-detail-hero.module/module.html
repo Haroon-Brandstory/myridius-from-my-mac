@@ -1,0 +1,116 @@
+{% set pd_fm = 'https://myridius.co/hubfs/Myridius%20Theme%20V1/partners-detail-images/' %}
+{% set hero_src = module.hero_image.src|default('')|trim %}
+{% if (not hero_src) or ('{{' in hero_src) %}
+  {% if module.hero_image_filename %}
+    {% set hero_src = pd_fm ~ module.hero_image_filename %}
+  {% endif %}
+{% endif %}
+{% set hero_w = module.hero_image_width|default(456)|int %}
+{% set hero_h = module.hero_image_height|default(285)|int %}
+{% set hero_h_mobile = module.hero_image_height_mobile|default(180)|int %}
+
+{% set logo_src = module.partner_logo.src|default('')|trim %}
+{% if (not logo_src) or ('{{' in logo_src) %}
+  {% if module.partner_logo_filename %}
+    {% set logo_src = pd_fm ~ module.partner_logo_filename %}
+  {% endif %}
+{% endif %}
+
+{% set badge_src = module.partner_badge.src|default('')|trim %}
+{% if (not badge_src) or ('{{' in badge_src) %}
+  {% if module.partner_badge_filename %}
+    {% set badge_src = pd_fm ~ module.partner_badge_filename %}
+  {% endif %}
+{% endif %}
+
+<section
+  class="pd-hero"
+  data-pd-hero
+  style="--pd-media-w: {{ hero_w }}px; --pd-media-h: {{ hero_h }}px; --pd-media-h-mobile: {{ hero_h_mobile }}px;"
+  {% if module.section_id %}id="{{ module.section_id }}"{% endif %}
+>
+  <div class="pd-hero__wrap">
+    <div class="pd-hero__row">
+      <div class="pd-hero__content">
+        {% if module.breadcrumb_items %}
+          <nav class="pd-hero__crumb" aria-label="Breadcrumb" data-sr>
+            {% for item in module.breadcrumb_items %}
+              {% if not loop.first %}
+                <span class="pd-hero__crumbSep" aria-hidden="true">/</span>
+              {% endif %}
+              {% if item.link.href and not item.is_current %}
+                <a class="pd-hero__crumbLink" href="{{ item.link.href }}">{{ item.crumb_text }}</a>
+              {% else %}
+                <span class="pd-hero__crumbLink{% if item.is_current %} is-current{% endif %}">{{ item.crumb_text }}</span>
+              {% endif %}
+            {% endfor %}
+          </nav>
+        {% endif %}
+
+        {% if logo_src %}
+          <div class="pd-hero__brand" data-sr>
+            <img
+              class="pd-hero__brand-img"
+              src="{{ logo_src }}"
+              alt="{{ module.partner_logo.alt|default(module.heading) }}"
+              loading="eager"
+              decoding="async"
+            >
+          </div>
+        {% endif %}
+
+        {% if module.heading or module.heading_accent %}
+          <h1 class="pd-hero__heading" data-sr>
+            {% if module.heading %}
+              <span class="pd-hero__heading-line">{{ module.heading }}</span>
+            {% endif %}
+            {% if module.heading_accent %}
+              <span class="pd-hero__heading-accent">{{ module.heading_accent }}</span>
+            {% endif %}
+          </h1>
+        {% endif %}
+
+        {% if module.description %}
+          <div class="pd-hero__description" data-sr>{{ module.description }}</div>
+        {% endif %}
+
+        {% if badge_src or module.stat_cards %}
+          <div class="pd-hero__stats" data-sr>
+            {% if badge_src %}
+              <div class="pd-hero__badge">
+                <img
+                  src="{{ badge_src }}"
+                  alt="{{ module.partner_badge.alt|default(module.heading) }}"
+                  loading="eager"
+                  decoding="async"
+                >
+              </div>
+            {% endif %}
+            {% for stat in module.stat_cards %}
+              {% set stat_value = stat.stat_value|default('')|striptags|trim %}
+              {% set stat_label = stat.stat_label|default('')|striptags|trim %}
+              {% if stat_value or stat_label %}
+                <div class="pd-hero__stat">
+                  {% if stat_value %}<p class="pd-hero__statValue">{{ stat_value }}</p>{% endif %}
+                  {% if stat_label %}<p class="pd-hero__statLabel">{{ stat_label }}</p>{% endif %}
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      {% if hero_src %}
+        <div class="pd-hero__media" data-sr>
+          <img
+            class="pd-hero__media-img"
+            src="{{ hero_src }}"
+            alt="{{ module.hero_image.alt|default(module.heading) }}"
+            loading="eager"
+            decoding="async"
+          >
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>

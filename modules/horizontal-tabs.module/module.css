@@ -1,0 +1,190 @@
+/* Horizontal Tabs — scoped; matches theme typography (Montserrat + weights) */
+.hs-horizontal-tabs {
+  --hs-tabs-font: var(--font-family, "Montserrat", system-ui, -apple-system, sans-serif);
+  --hs-tabs-color: #1a2b3c;
+  --hs-tabs-body: #556467;
+  --hs-tabs-max-width: 1200px;
+  --hs-tabs-tab-gap: clamp(1rem, 3vw, 2.5rem);
+  --hs-tabs-padding-y: clamp(2rem, 5vw, 4rem);
+  --hs-tabs-padding-x: clamp(1rem, 4vw, 2rem);
+
+  width: 100%;
+  background: #fff;
+  color: var(--hs-tabs-body);
+  font-family: var(--hs-tabs-font);
+  font-weight: 500;
+  padding: var(--hs-tabs-padding-y) var(--hs-tabs-padding-x);
+  box-sizing: border-box;
+}
+
+.hs-horizontal-tabs *,
+.hs-horizontal-tabs *::before,
+.hs-horizontal-tabs *::after {
+  box-sizing: border-box;
+}
+
+.hs-horizontal-tabs__inner {
+  max-width: var(--hs-tabs-max-width);
+  margin: 0 auto;
+}
+
+/* Scrollable tab row on small screens */
+.hs-horizontal-tabs__nav-wrap {
+  position: relative;
+  margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+  -webkit-overflow-scrolling: touch;
+}
+
+.hs-horizontal-tabs__nav-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 2rem;
+  pointer-events: none;
+  background: linear-gradient(to left, #fff, transparent);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.hs-horizontal-tabs__nav-wrap.is-scrollable::after {
+  opacity: 1;
+}
+
+.hs-horizontal-tabs__nav {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--hs-tabs-tab-gap);
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0.25rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(26, 43, 60, 0.25) transparent;
+}
+
+.hs-horizontal-tabs__nav::-webkit-scrollbar {
+  height: 4px;
+}
+
+.hs-horizontal-tabs__nav::-webkit-scrollbar-thumb {
+  background: rgba(26, 43, 60, 0.25);
+  border-radius: 4px;
+}
+
+.hs-horizontal-tabs__nav-item {
+  flex: 0 0 auto;
+  scroll-snap-align: center;
+}
+
+.hs-horizontal-tabs__tab {
+  display: inline-block;
+  margin: 0;
+  padding: 0.25rem 0;
+  border: none;
+  background: transparent;
+  color: var(--hs-tabs-color);
+  font-family: var(--hs-tabs-font);
+  font-size: clamp(0.875rem, 1.6vw, 1.125rem);
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: font-weight 0.15s ease, opacity 0.15s ease;
+  opacity: 0.85;
+}
+
+.hs-horizontal-tabs__tab:hover,
+.hs-horizontal-tabs__tab:focus-visible {
+  opacity: 1;
+  outline: none;
+}
+
+.hs-horizontal-tabs__tab:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.hs-horizontal-tabs__tab.is-active {
+  font-weight: 600;
+  opacity: 1;
+}
+
+.hs-horizontal-tabs__panels {
+  position: relative;
+}
+
+.hs-horizontal-tabs__panel {
+  display: none;
+}
+
+.hs-horizontal-tabs__panel.is-active {
+  display: block;
+  animation: hs-tabs-fade-in 0.25s ease;
+}
+
+@keyframes hs-tabs-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hs-horizontal-tabs__panel-inner {
+  max-width: 56rem;
+  margin: 0 auto;
+  text-align: center;
+  font-family: var(--hs-tabs-font);
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--hs-tabs-body);
+}
+
+.hs-horizontal-tabs__panel-inner p {
+  margin: 0;
+}
+
+.hs-horizontal-tabs__panel-inner p + p {
+  margin-top: 1em;
+}
+
+/* Tablet: slightly tighter tabs */
+@media (max-width: 991px) {
+  .hs-horizontal-tabs__nav {
+    justify-content: flex-start;
+    padding-inline: 0.25rem;
+  }
+}
+
+/* Mobile: horizontal scroll, left-aligned tabs */
+@media (max-width: 767px) {
+  .hs-horizontal-tabs__nav-wrap::after {
+    opacity: 1;
+  }
+
+  .hs-horizontal-tabs__tab {
+    font-size: 0.9375rem;
+  }
+
+  .hs-horizontal-tabs__panel-inner {
+    text-align: left;
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-horizontal-tabs__panel.is-active {
+    animation: none;
+  }
+}

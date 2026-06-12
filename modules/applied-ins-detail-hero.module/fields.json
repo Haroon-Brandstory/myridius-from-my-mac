@@ -1,0 +1,44 @@
+[ {
+  "id" : "back_text",
+  "name" : "back_text",
+  "label" : "Back Link Text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Back to all insights"
+}, {
+  "id" : "back_url",
+  "name" : "back_url",
+  "label" : "Back Link URL",
+  "required" : false,
+  "locked" : false,
+  "supported_types" : [ "EXTERNAL", "CONTENT" ],
+  "type" : "url",
+  "display_width" : null,
+  "default" : {
+    "content_id" : null,
+    "href" : "#",
+    "type" : "EXTERNAL"
+  }
+}, {
+  "id" : "heading_text",
+  "name" : "heading_text",
+  "label" : "Heading",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Unlock Timeshare Points Value with Agentic AI"
+}, {
+  "id" : "subtitle_text",
+  "name" : "subtitle_text",
+  "label" : "Subtitle",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "<p>AI-powered autonomous agents transform timeshare exchanges into dynamic, frictionless marketplaces.</p>"
+} ]

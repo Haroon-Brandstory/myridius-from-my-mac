@@ -1,0 +1,158 @@
+/* Partners detail — services / offerings (Figma: Databricks Services) */
+
+.pd-services {
+  background: linear-gradient(
+    139.88deg,
+    rgba(12, 34, 38, 0.95) 5%,
+    rgba(25, 66, 71, 0.88) 53.66%,
+    rgba(12, 34, 38, 0.95) 102.31%
+  );
+  overflow: hidden;
+}
+
+.pd-services__wrap {
+  max-width: var(--container-max, 1200px);
+  margin: 0 auto;
+  padding: 80px var(--gutter);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(32px, 4vw, 64px);
+}
+
+.pd-services__title {
+  margin: 0;
+  width: 100%;
+  font-family: var(--font-family);
+  font-size: clamp(32px, 3.8vw, 48px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: #fff;
+}
+
+.pd-services__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  width: 100%;
+}
+
+.pd-services__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.pd-services__icon {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  transition: transform 0.3s ease;
+  transform-origin: left center;
+}
+
+.pd-services__icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.pd-services__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  padding: 4px 0;
+  min-width: 0;
+  width: 100%;
+}
+
+.pd-services__cardTitle {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 28px;
+  color: #fff;
+  text-transform: capitalize;
+}
+
+.pd-services__cardDesc {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 28px;
+  color: #fff;
+}
+
+/* Scroll reveal */
+.pd-services [data-sr] {
+  opacity: 1;
+  transform: none;
+}
+
+.pd-services .is-sr-hidden {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.pd-services .is-sr-shown {
+  opacity: 1;
+  transform: none;
+  transition: opacity 600ms ease, transform 600ms ease;
+  transition-delay: calc(var(--pd-svc-index, 0) * 80ms);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pd-services__card:hover .pd-services__icon {
+    transform: scale(1.08);
+  }
+}
+
+@media (min-width: 640px) {
+  .pd-services__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+    row-gap: 42px;
+  }
+}
+
+@media (min-width: 900px) {
+  .pd-services__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 32px;
+    row-gap: 42px;
+  }
+
+  /* Row 1: three equal columns; row 2: two cards left-aligned (cols 1–2) */
+  .pd-services__card:nth-child(4),
+  .pd-services__card:nth-child(5) {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pd-services__icon {
+    transition: none;
+  }
+
+  .pd-services .is-sr-shown {
+    transition: none;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .pd-services__card:hover .pd-services__icon {
+    transform: none;
+  }
+}

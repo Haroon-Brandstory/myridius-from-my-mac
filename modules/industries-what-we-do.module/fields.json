@@ -1,0 +1,176 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "capabilities"
+}, {
+  "id" : "badge",
+  "name" : "badge",
+  "label" : "Badge",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "WHAT WE DO"
+}, {
+  "id" : "title",
+  "name" : "title",
+  "label" : "Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Built Across\nEvery Layer."
+}, {
+  "id" : "card_height",
+  "name" : "card_height",
+  "label" : "Card height (px)",
+  "required" : false,
+  "locked" : false,
+  "display" : "text",
+  "step" : 1,
+  "type" : "number",
+  "display_width" : null,
+  "default" : 320
+}, {
+  "id" : "cards",
+  "name" : "cards",
+  "label" : "Cards",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 12,
+    "sorting_label_field" : null,
+    "default" : 8
+  },
+  "children" : [ {
+    "id" : "cards.title",
+    "name" : "title",
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Autonomous Operations"
+  }, {
+    "id" : "cards.description",
+    "name" : "description",
+    "label" : "Description",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "AI-driven automation spanning core operations."
+  }, {
+    "id" : "cards.accent",
+    "name" : "accent",
+    "label" : "Accent color",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "#194247"
+  }, {
+    "id" : "cards.image",
+    "name" : "image",
+    "label" : "Image",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : null,
+      "size_type" : null,
+      "width" : null,
+      "height" : null,
+      "max_width" : null,
+      "max_height" : null,
+      "loading" : "disabled"
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "title" : "Autonomous Operations",
+    "description" : "AI-driven automation spanning core operations from underwriting to reconciliation, bridging legacy to modern systems with AI that run continuously, decides in context and escalates when it matters.",
+    "accent" : "#194247",
+    "image" : {
+      "src" : "https://images.unsplash.com/photo-1755669933959-377ab117bb8a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+      "alt" : "Autonomous Operations"
+    }
+  }, {
+    "title" : "Client Intelligence",
+    "description" : "A unified 360 client view, combining relationship data, behavioral signals, and product history, surfacing the right action at the right moment, into the tools your teams already use.",
+    "accent" : "#337077",
+    "image" : {
+      "src" : "https://images.unsplash.com/photo-1635425509832-0918f84c468c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+      "alt" : "Client Intelligence"
+    }
+  }, {
+    "title" : "Ecosystem Banking",
+    "description" : "Open banking APIs, BaaS infrastructure, and embedded finance orchestration, monetize partnerships and launch new product lines without rewiring your core.",
+    "accent" : "#194247",
+    "image" : {
+      "src" : "https://images.unsplash.com/photo-1770555600539-39e98e58870e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+      "alt" : "Ecosystem Banking"
+    }
+  }, {
+    "title" : "Frictionless Journeys",
+    "description" : "End-to-end digital experiences that convert prospects, onboard clients, and deepen relationships, built for human delight within your operational constraints.",
+    "accent" : "#337077",
+    "image" : {
+      "src" : "https://images.unsplash.com/photo-1760877281368-56770f1d441a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+      "alt" : "Frictionless Journeys"
+    }
+  }, {
+    "title" : "Banking Cloud Transformation",
+    "description" : "Risk-managed cloud migration with zero-compromise on compliance and resilience. Reduce infrastructure costs, eliminate technical debt, and build the scalable foundation for AI-first operations.",
+    "accent" : "#194247",
+    "image" : {
+      "src" : "https://images.unsplash.com/photo-1765046255500-ce203b84c307?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+      "alt" : "Banking Cloud Transformation"
+    }
+  }, {
+    "title" : "AI-Driven Experiences",
+    "description" : "Personalization engines, conversational AI, and adaptive UX that make every client interaction feel considered, not generic. Built to lift NPS, conversion, and reduce cost-to-serve.",
+    "accent" : "#337077",
+    "image" : {
+      "src" : "https://images.unsplash.com/photo-1765046255478-55efc763637c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+      "alt" : "AI-Driven Experiences"
+    }
+  }, {
+    "title" : "Data Engineering",
+    "description" : "Turn your fragmented enterprise data into a trusted, governed foundation - a unified data fabric powering real-time decisioning, seamless regulatory reporting, and AI at enterprise scale.",
+    "accent" : "#52E081",
+    "image" : {
+      "src" : "https://images.unsplash.com/photo-1612370432785-aeda121d730c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+      "alt" : "Data Engineering"
+    }
+  }, {
+    "title" : "Salesforce for Financial Services",
+    "description" : "Financial Services Cloud implementation and AI augmentation, intelligent relationship management and compliant client engagement for advisors, bankers, and wealth managers.",
+    "accent" : "#194247",
+    "image" : {
+      "src" : "https://images.unsplash.com/photo-1705862063658-4a18c345b969?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+      "alt" : "Salesforce for Financial Services"
+    }
+  } ]
+} ]

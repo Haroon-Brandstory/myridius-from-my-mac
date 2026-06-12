@@ -1,0 +1,563 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "help_text" : "Unique HTML ID for this section (used for anchor links).",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "evoq-runtime"
+}, {
+  "id" : "eyebrow_text",
+  "name" : "eyebrow_text",
+  "label" : "Eyebrow",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Evoq Runtime"
+}, {
+  "id" : "headline_before",
+  "name" : "headline_before",
+  "label" : "Headline (before highlight)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Evoq is where enterprise"
+}, {
+  "id" : "headline_highlight",
+  "name" : "headline_highlight",
+  "label" : "Headline highlight (green)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "execution runs."
+}, {
+  "id" : "intro_paragraph",
+  "name" : "intro_paragraph",
+  "label" : "Intro paragraph",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : true,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "A single execution system runtime for services, workflows, agents, data, and decisions - so the enterprise does not manage execution; it runs on Evoq."
+}, {
+  "id" : "center_logo",
+  "name" : "center_logo",
+  "label" : "Center logo (optional — overrides text mark)",
+  "required" : false,
+  "locked" : false,
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "",
+    "alt" : "Evoq runtime mark"
+  }
+}, {
+  "id" : "center_mark_text",
+  "name" : "center_mark_text",
+  "label" : "Center mark text (when no logo image)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "M"
+}, {
+  "id" : "center_subtitle",
+  "name" : "center_subtitle",
+  "label" : "Center subtitle (under logo)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "The Execution System Runtime"
+}, {
+  "id" : "left_cards",
+  "name" : "left_cards",
+  "label" : "Left column cards",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 4,
+    "sorting_label_field" : null,
+    "default" : 2
+  },
+  "children" : [ {
+    "id" : "left_cards.card_tag",
+    "name" : "card_tag",
+    "label" : "Tag (uppercase)",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "OPERATING MODEL"
+  }, {
+    "id" : "left_cards.card_icon_kind",
+    "name" : "card_icon_kind",
+    "label" : "Icon",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "git-branch", "Git branch" ], [ "bot", "Bot" ], [ "shield", "Shield" ], [ "component", "Component" ], [ "none", "None" ] ],
+    "multiple" : false,
+    "reordering_enabled" : false,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "git-branch"
+  }, {
+    "id" : "left_cards.card_title",
+    "name" : "card_title",
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Run services as execution systems"
+  }, {
+    "id" : "left_cards.card_subtitle",
+    "name" : "card_subtitle",
+    "label" : "Subtitle",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : true,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Service logic operates through continuous execution, not manual coordination."
+  }, {
+    "id" : "left_cards.card_secondtitle",
+    "name" : "card_secondtitle",
+    "label" : "Hover — eyebrow",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Execution runs as a system"
+  }, {
+    "id" : "left_cards.bullet_1",
+    "name" : "bullet_1",
+    "label" : "Hover — bullet 1",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Fewer handoffs"
+  }, {
+    "id" : "left_cards.bullet_2",
+    "name" : "bullet_2",
+    "label" : "Hover — bullet 2",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Greater execution control"
+  }, {
+    "id" : "left_cards.code_label",
+    "name" : "code_label",
+    "label" : "Code label (footer)",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "//runtime.services"
+  }, {
+    "id" : "left_cards.card_icon",
+    "name" : "card_icon",
+    "label" : "Icon image",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : ""
+    }
+  }, {
+    "id" : "left_cards.offset_px",
+    "name" : "offset_px",
+    "label" : "Horizontal offset (px)",
+    "required" : false,
+    "locked" : false,
+    "display" : "text",
+    "min" : 0,
+    "max" : 80,
+    "step" : 1,
+    "type" : "number",
+    "display_width" : null,
+    "default" : 0
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "card_tag" : "OPERATING MODEL",
+    "card_icon_kind" : "git-branch",
+    "card_title" : "Run services as execution systems",
+    "card_subtitle" : "Service logic operates through continuous execution, not manual coordination.",
+    "card_secondtitle" : "Execution runs as a system",
+    "bullet_1" : "Fewer handoffs",
+    "bullet_2" : "Greater execution control",
+    "code_label" : "//runtime.services",
+    "card_icon" : {
+      "src" : "",
+      "alt" : ""
+    },
+    "offset_px" : 0
+  }, {
+    "card_tag" : "AGENTIC WORK",
+    "card_icon_kind" : "bot",
+    "card_title" : "Run agents in execution flow",
+    "card_subtitle" : "Agents, workflows, and context operate as one coordinated system.",
+    "card_secondtitle" : "Agents execute with context",
+    "bullet_1" : "Continuous context",
+    "bullet_2" : "Higher execution quality",
+    "code_label" : "//runtime.agents",
+    "card_icon" : {
+      "src" : "",
+      "alt" : ""
+    },
+    "offset_px" : 0
+  } ]
+}, {
+  "id" : "right_cards",
+  "name" : "right_cards",
+  "label" : "Right column cards",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 4,
+    "sorting_label_field" : null,
+    "default" : 2
+  },
+  "children" : [ {
+    "id" : "right_cards.card_tag",
+    "name" : "card_tag",
+    "label" : "Tag (uppercase)",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "GOVERNANCE"
+  }, {
+    "id" : "right_cards.card_icon_kind",
+    "name" : "card_icon_kind",
+    "label" : "Icon",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "git-branch", "Git branch" ], [ "bot", "Bot" ], [ "shield", "Shield" ], [ "component", "Component" ], [ "none", "None" ] ],
+    "multiple" : false,
+    "reordering_enabled" : false,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "shield"
+  }, {
+    "id" : "right_cards.card_title",
+    "name" : "card_title",
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Run with embedded control"
+  }, {
+    "id" : "right_cards.card_subtitle",
+    "name" : "card_subtitle",
+    "label" : "Subtitle",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : true,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Policy, trust, and observability stay inside execution as scale grows."
+  }, {
+    "id" : "right_cards.card_secondtitle",
+    "name" : "card_secondtitle",
+    "label" : "Hover — eyebrow",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Human-guided execution"
+  }, {
+    "id" : "right_cards.bullet_1",
+    "name" : "bullet_1",
+    "label" : "Hover — bullet 1",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Policy embedded"
+  }, {
+    "id" : "right_cards.bullet_2",
+    "name" : "bullet_2",
+    "label" : "Hover — bullet 2",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Audit by design"
+  }, {
+    "id" : "right_cards.code_label",
+    "name" : "code_label",
+    "label" : "Code label (footer)",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "//runtime.governance"
+  }, {
+    "id" : "right_cards.card_icon",
+    "name" : "card_icon",
+    "label" : "Icon image",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : ""
+    }
+  }, {
+    "id" : "right_cards.offset_px",
+    "name" : "offset_px",
+    "label" : "Horizontal offset (px)",
+    "required" : false,
+    "locked" : false,
+    "display" : "text",
+    "min" : 0,
+    "max" : 80,
+    "step" : 1,
+    "type" : "number",
+    "display_width" : null,
+    "default" : 0
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "card_tag" : "GOVERNANCE",
+    "card_icon_kind" : "shield",
+    "card_title" : "Run with embedded control",
+    "card_subtitle" : "Policy, trust, and observability stay inside execution as scale grows.",
+    "card_secondtitle" : "Human-guided execution",
+    "bullet_1" : "Policy embedded",
+    "bullet_2" : "Audit by design",
+    "code_label" : "//runtime.governance",
+    "card_icon" : {
+      "src" : "",
+      "alt" : ""
+    },
+    "offset_px" : 0
+  }, {
+    "card_tag" : "COMPOUNDING VALUE",
+    "card_icon_kind" : "component",
+    "card_title" : "Every release compounds forward",
+    "card_subtitle" : "Each deployment builds on reusable intelligence and execution control.",
+    "card_secondtitle" : "Value compounds in runtime",
+    "bullet_1" : "Reuse compounds",
+    "bullet_2" : "Value scales",
+    "code_label" : "//runtime.compound",
+    "card_icon" : {
+      "src" : "",
+      "alt" : ""
+    },
+    "offset_px" : 32
+  } ]
+}, {
+  "id" : "runtime_items",
+  "name" : "runtime_items",
+  "label" : "Center runtime micro items (legacy)",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : 3,
+    "sorting_label_field" : null,
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "runtime_items.item_label",
+    "name" : "item_label",
+    "label" : "Label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Intelligence Drives Decisions"
+  }, {
+    "id" : "runtime_items.item_detail",
+    "name" : "item_detail",
+    "label" : "Detail (on hover)",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : true,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Live events and context stay connected across execution."
+  }, {
+    "id" : "runtime_items.anim_icon",
+    "name" : "anim_icon",
+    "label" : "Micro animation",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "decision", "Decision (pulsing dots)" ], [ "workflow", "Workflow (dashed rail)" ], [ "wave", "Wave (scrolling line)" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "decision"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "item_label" : "Intelligence Drives Decisions",
+    "item_detail" : "Live events and context stay connected across execution.",
+    "anim_icon" : "decision"
+  }, {
+    "item_label" : "Systems Execute Work",
+    "item_detail" : "Work executes in-system instead of across fragmented handoffs.",
+    "anim_icon" : "workflow"
+  }, {
+    "item_label" : "Execution Continuously Improves",
+    "item_detail" : "Each cycle improves how execution performs next.",
+    "anim_icon" : "wave"
+  } ]
+}, {
+  "id" : "center_circle_title",
+  "name" : "center_circle_title",
+  "label" : "Center circle title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "The Execution Runtime Code"
+}, {
+  "id" : "center_circle_body",
+  "name" : "center_circle_body",
+  "label" : "Center circle body",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : true,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Unifies services, workflows, agents, data, and decisions."
+}, {
+  "id" : "runtime_elements",
+  "name" : "runtime_elements",
+  "label" : "Runtime elements (5)",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 5,
+    "max" : 5,
+    "sorting_label_field" : null,
+    "default" : 5
+  },
+  "children" : [ {
+    "id" : "runtime_elements.element_label",
+    "name" : "element_label",
+    "label" : "Label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Enterprise Intent"
+  }, {
+    "id" : "runtime_elements.element_detail",
+    "name" : "element_detail",
+    "label" : "Detail",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : true,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Business goals, policies & requirements integrated into runtime."
+  }, {
+    "id" : "runtime_elements.element_icon",
+    "name" : "element_icon",
+    "label" : "Icon",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "target", "Target" ], [ "brain", "Brain" ], [ "zap", "Zap" ], [ "refresh-cw", "Refresh" ], [ "trending-up", "Trending up" ] ],
+    "multiple" : false,
+    "reordering_enabled" : false,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "target"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "element_label" : "Enterprise Intent",
+    "element_detail" : "Business goals, policies & requirements integrated into runtime.",
+    "element_icon" : "target"
+  }, {
+    "element_label" : "Execution Intelligence",
+    "element_detail" : "Context, rules, and decision logic guide execution.",
+    "element_icon" : "brain"
+  }, {
+    "element_label" : "Coordinated Execution",
+    "element_detail" : "Services, workflows, data & systems execute as one.",
+    "element_icon" : "zap"
+  }, {
+    "element_label" : "Continuous Learning",
+    "element_detail" : "Telemetry and feedback refine future executions.",
+    "element_icon" : "refresh-cw"
+  }, {
+    "element_label" : "Business Outcomes",
+    "element_detail" : "Value & execution gains become visible and compound over time.",
+    "element_icon" : "trending-up"
+  } ]
+} ]

@@ -1,0 +1,105 @@
+{# Home - Why Myridius — matches Figma Make WhyMyridius section #}
+<section class="home-why" id="{{ module.section_id }}" data-home-why>
+  <div class="home-why__bg" data-why-bg aria-hidden="true">
+    {% for card in module.cards %}
+      <div
+        class="home-why__bg-layer{% if loop.first %} is-active{% endif %}"
+        data-why-bg-layer
+        data-index="{{ loop.index0 }}"
+        {% if card.background_image.src %}
+          style="background-image: url('{{ card.background_image.src|escape_url }}');"
+        {% endif %}
+      ></div>
+    {% endfor %}
+    <div class="home-why__bg-vignette"></div>
+  </div>
+
+  <div class="home-why__container">
+    <div class="home-why__intro" data-home-why-intro>
+      <div class="home-why__badge">
+        <span class="home-why__badge-line" aria-hidden="true"></span>
+        <span class="home-why__badge-text">{{ module.badge_text }}</span>
+      </div>
+      <h2 class="home-why__title">{{ module.heading }}</h2>
+      <div class="home-why__subtitle">{{ module.subheading }}</div>
+    </div>
+
+    <div class="home-why__grid">
+      <div class="home-why__col-left">
+        <div class="home-why__stack-area" data-why-stack-area>
+          <div class="home-why__stack-wrap">
+            <div class="home-why__stack" data-why-stack>
+              {% for card in module.cards %}
+                <article
+                  class="home-why__card"
+                  data-why-card
+                  data-index="{{ loop.index0 }}"
+                >
+                  <div class="home-why__card-inner">
+                    {% if card.background_image.src %}
+                      <div class="home-why__card-media" aria-hidden="true">
+                        <img
+                          class="home-why__card-img"
+                          src="{{ card.background_image.src }}"
+                          alt=""
+                          loading="lazy"
+                          width="{{ card.background_image.width|default(1080) }}"
+                          height="{{ card.background_image.height|default(1350) }}"
+                        >
+                        <div class="home-why__card-media-shade"></div>
+                      </div>
+                    {% endif %}
+                    <div class="home-why__card-glow" aria-hidden="true"></div>
+
+                    <div class="home-why__card-content">
+                      <div class="home-why__icon-box">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          {% if loop.index0 == 0 %}
+                            <path d="M3 3v18h18" />
+                            <path d="M18 17V9" />
+                            <path d="M13 17V5" />
+                            <path d="M8 17v-3" />
+                          {% elif loop.index0 == 1 %}
+                            <line x1="6" x2="6" y1="3" y2="15" />
+                            <circle cx="18" cy="6" r="3" />
+                            <circle cx="6" cy="18" r="3" />
+                            <path d="M18 9a9 9 0 0 1-9 9" />
+                          {% else %}
+                            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                            <polyline points="16 7 22 7 22 13" />
+                          {% endif %}
+                        </svg>
+                      </div>
+                      <div class="home-why__card-number">{{ card.number }}</div>
+                      <h3 class="home-why__card-title">{{ card.title }}</h3>
+                      <p class="home-why__card-desc">{{ card.description }}</p>
+                    </div>
+                  </div>
+                </article>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-why__col-right">
+        <div class="home-why__points" data-why-points>
+          {% for card in module.cards %}
+            <div
+              class="home-why__points-panel{% if loop.first %} is-active{% endif %}"
+              data-why-points-panel
+              data-index="{{ loop.index0 }}"
+            >
+              {% for point in card.points %}
+                <div class="home-why__point">
+                  <h4 class="home-why__point-label">{{ point.point_label }}</h4>
+                  <p class="home-why__point-text">{{ point.point_text }}</p>
+                </div>
+              {% endfor %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

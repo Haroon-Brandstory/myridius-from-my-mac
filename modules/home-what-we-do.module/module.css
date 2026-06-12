@@ -1,0 +1,838 @@
+/* ================================================================
+   Home — What We Do
+   Source of truth: React inspect code + Figma screenshot
+   ================================================================ */
+
+/* ── Section ── */
+/* React: py-32 bg-white */
+.home-wwd {
+  padding: 128px 0;
+  background: #fff;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* React: max-w-7xl mx-auto px-6 lg:px-8 */
+.home-wwd__container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (min-width: 1024px) {
+  .home-wwd__container {
+    padding: 0 32px;
+  }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .home-wwd__masthead {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .home-wwd__left-panel.is-active {
+    animation: none !important;
+  }
+
+  .home-wwd__acc-body {
+    transition: none !important;
+  }
+
+  .home-wwd__acc-item.is-active .home-wwd__acc-body {
+    max-height: none;
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* ── Masthead ── */
+/* React: mb-20 + motion fade-in */
+.home-wwd__masthead {
+  margin-bottom: 80px;
+  opacity: 0;
+  transform: translate3d(0, 30px, 0);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.home-wwd__masthead.is-in-view {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Section badge — matches industries-industry-expertise (24×2 line, 10px gap) */
+.home-wwd__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.home-wwd__badge-line {
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: #194247;
+}
+
+/* React: font-['Montserrat'] font-Medium text-[14px] uppercase tracking-[0.2em] text-[#194247] */
+.home-wwd__badge-text {
+  margin: 0;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #194247;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+/* React: mt-8 flex flex-col md:flex-row md:items-end justify-start gap-8 */
+.home-wwd__headline-row {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 32px;
+}
+
+@media (min-width: 768px) {
+  .home-wwd__headline-row {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+/* React: max-w-4xl */
+.home-wwd__headline-inner {
+  max-width: 896px;
+}
+
+/* React: font-['Montserrat'] font-medium text-[48px] leading-[1.15] text-[#194247] tracking-[-0.02em] mb-[24px] */
+.home-wwd__title {
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #194247;
+  margin: 0 0 24px;
+}
+
+/* React: text-[20px] text-[#556467] leading-relaxed max-w-4xl */
+.home-wwd__subtitle,
+.home-wwd__subtitle p {
+  margin: 0;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.625;
+  color: #556467;
+  max-width: 896px;
+}
+
+/* ── Grid ── */
+/* React: grid grid-cols-1 lg:grid-cols-12 gap-16 items-start */
+.home-wwd__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 64px;
+  align-items: start;
+  margin-bottom: 20px;
+}
+
+@media (min-width: 1024px) {
+  .home-wwd__grid {
+    grid-template-columns: repeat(12, 1fr);
+  }
+}
+
+/* ── Left column ── */
+/* React: lg:col-span-5 flex flex-col gap-[12px] sticky top-32 h-fit */
+.home-wwd__left {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 1024px) {
+  .home-wwd__left {
+    grid-column: span 5;
+    position: sticky;
+    top: 128px;
+    align-self: start;
+    height: fit-content;
+  }
+}
+
+.home-wwd__left-panel {
+  display: none;
+}
+
+.home-wwd__left-panel.is-active {
+  display: block;
+  animation: homeWwdFadeIn 0.4s ease-out both;
+}
+
+@keyframes homeWwdFadeIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* React: flex flex-col gap-8 */
+.home-wwd__left-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* React (new design): text-[#194247] tracking-[0.2em] uppercase font-medium opacity-70 text-[14px] */
+.home-wwd__left-para {
+  margin: 0;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: #194247;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  opacity: 0.7;
+}
+
+/* ── Explore CTA ── */
+/* React: flex items-center gap-2 group cursor-pointer w-fit */
+.home-wwd__explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  text-decoration: none;
+}
+
+button.home-wwd__explore {
+  font: inherit;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* React: font-['Montserrat'] font-medium uppercase text-[14px] text-[#337077] tracking-[2px] */
+.home-wwd__explore-text {
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #337077;
+  transition: color 0.3s ease;
+}
+
+/* React: hover:text-[#194247] hover:underline underline-offset-4 */
+.home-wwd__explore:hover .home-wwd__explore-text,
+.home-wwd__explore:focus-visible .home-wwd__explore-text {
+  color: #194247;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* React: w-4 h-4 text-[#337077] transition-transform duration-300 group-hover:translate-x-1 */
+.home-wwd__explore-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #337077;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.home-wwd__explore:hover .home-wwd__explore-icon,
+.home-wwd__explore:focus-visible .home-wwd__explore-icon {
+  transform: translateX(4px);
+  color: #194247;
+}
+
+/* ── Service mini-cards ── */
+/* React: grid grid-cols-2 gap-[12px] */
+.home-wwd__services {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+/* React: relative h-[165px] rounded-[20px] shadow-[…] border border-[#8CA1A3]/20 transition-all duration-500 bg-white */
+.home-wwd__svc-card {
+  position: relative;
+  display: block;
+  height: 165px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(140, 161, 163, 0.2);
+  box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.05);
+  background: #fff;
+  transition: box-shadow 0.5s ease, border-color 0.5s ease, background 0.5s ease;
+}
+
+a.home-wwd__svc-card {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+a.home-wwd__svc-card:focus-visible {
+  outline: 2px solid #337077;
+  outline-offset: 3px;
+}
+
+/* React: hover:shadow-xl hover:border-[#8CA1A3]/50 hover:bg-gradient-to-br hover:from-[#194247] hover:to-[#0c2226] */
+.home-wwd__svc-card:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  border-color: rgba(140, 161, 163, 0.5);
+  background: linear-gradient(to bottom right, #194247, #0c2226);
+}
+
+/* React: col-span-2 (last odd card) */
+.home-wwd__svc-card--full {
+  grid-column: span 2;
+}
+
+/* React: p-3 h-full flex flex-col gap-[12px] relative z-10 */
+.home-wwd__svc-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+/* React: absolute top-3 right-3 opacity-40 group-hover:opacity-100 transition-opacity duration-300 */
+.home-wwd__svc-icon-wrap {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  opacity: 0.4;
+  transition: opacity 0.3s ease;
+}
+
+.home-wwd__svc-card:hover .home-wwd__svc-icon-wrap {
+  opacity: 1;
+}
+
+/* React: text-[#0c2226] group-hover:text-white transition-colors duration-300 */
+.home-wwd__svc-icon {
+  color: #0c2226;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease;
+}
+
+.home-wwd__svc-card:hover .home-wwd__svc-icon {
+  color: #fff;
+}
+
+/* React: mt-auto */
+.home-wwd__svc-footer {
+  margin-top: auto;
+}
+
+/* React: text-lg font-semibold leading-tight mb-1 text-[#0c2226] group-hover:text-white */
+.home-wwd__svc-name {
+  margin: 0 0 4px;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #0c2226;
+  transition: color 0.3s ease;
+}
+
+.home-wwd__svc-card:hover .home-wwd__svc-name {
+  color: #fff;
+}
+
+.home-wwd__svc-desc {
+  margin: 0;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  color: #556467;
+  transition: color 0.3s ease;
+}
+
+.home-wwd__svc-card:hover .home-wwd__svc-desc {
+  color: #8ca1a3;
+}
+
+/* ── Right column — accordion ── */
+/* React: lg:col-span-7 flex flex-col gap-0 sticky bottom-0 self-end */
+.home-wwd__right {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+@media (min-width: 1024px) {
+  .home-wwd__right {
+    grid-column: span 7;
+    position: sticky;
+    bottom: 0;
+    align-self: flex-end;
+  }
+}
+
+/* React: relative overflow-hidden transition-all duration-500 border-b border-[#8ca1a3]/30 */
+.home-wwd__acc-item {
+  position: relative;
+  border-bottom: 1px solid rgba(140, 161, 163, 0.3);
+  overflow: hidden;
+  transition: all 0.5s ease;
+}
+
+/* React: cursor-pointer group */
+.home-wwd__acc-trigger {
+  cursor: pointer;
+  outline: none;
+}
+
+.home-wwd__acc-trigger:focus-visible {
+  box-shadow: inset 0 0 0 2px #337077;
+}
+
+/* ── Expanded header (shown when active) ── */
+.home-wwd__acc-expanded {
+  display: none;
+}
+
+.home-wwd__acc-item.is-active .home-wwd__acc-expanded {
+  display: block;
+}
+
+.home-wwd__acc-item.is-active .home-wwd__acc-collapsed {
+  display: none;
+}
+
+/* React: w-full rounded-[12px] style="background: linear-gradient(90deg, rgb(25,66,71) 0%, rgb(51,112,119) 100%)" */
+.home-wwd__acc-expanded-bar {
+  border-radius: 12px 12px 0 0;
+  background: linear-gradient(90deg, rgb(25, 66, 71) 0%, rgb(51, 112, 119) 100%);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* React: flex items-center gap-6 */
+.home-wwd__acc-expanded-left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+}
+
+/* React: w-[32px] h-[32px] rounded-[8px] flex items-center justify-center */
+.home-wwd__acc-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* React: bg-white/10 text-white */
+.home-wwd__acc-icon--on-dark {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* React: text-white text-[20px] font-medium leading-tight */
+.home-wwd__acc-expanded-title {
+  margin: 0;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #fff;
+}
+
+.home-wwd__chev {
+  flex-shrink: 0;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* React: text-white transition-all duration-300 */
+.home-wwd__chev--up {
+  color: #fff;
+}
+
+/* ── Collapsed header ── */
+/* React: w-full flex items-center justify-between py-4 px-0 group-hover:px-2 transition-all duration-300 */
+.home-wwd__acc-collapsed-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  transition: all 0.3s ease;
+}
+
+.home-wwd__acc-trigger:hover .home-wwd__acc-collapsed-inner,
+.home-wwd__acc-trigger:focus-visible .home-wwd__acc-collapsed-inner {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+/* React: flex items-center gap-6 */
+.home-wwd__acc-collapsed-left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+}
+
+/* React: bg-[#f3f4f6] text-[#337077] group-hover:text-[#194247] transition-colors */
+.home-wwd__acc-icon--muted {
+  background: #f3f4f6;
+  color: #337077;
+  transition: color 0.3s ease;
+}
+
+.home-wwd__acc-trigger:hover .home-wwd__acc-icon--muted {
+  color: #194247;
+}
+
+/* React: text-[16px] font-normal group-hover:text-[#001818] transition-colors text-[#556467] */
+.home-wwd__acc-muted-title {
+  margin: 0;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #556467;
+  transition: color 0.3s ease;
+}
+
+.home-wwd__acc-trigger:hover .home-wwd__acc-muted-title {
+  color: #001818;
+}
+
+/* React: text-[#8ca1a3] group-hover:text-[#337077] transition-colors duration-300 */
+.home-wwd__chev--down {
+  color: #8ca1a3;
+  transition: color 0.3s ease;
+}
+
+.home-wwd__acc-trigger:hover .home-wwd__chev--down {
+  color: #337077;
+}
+
+/* ── Accordion body (expand/collapse) ── */
+/* React: bg-[#f6f8f9] style="opacity:1; height:auto" (active) / hidden (inactive) */
+.home-wwd__acc-body {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    max-height 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s cubic-bezier(0.33, 1, 0.68, 1),
+    visibility 0s linear 0.5s;
+}
+
+.home-wwd__acc-item.is-active .home-wwd__acc-body {
+  /* Large fallback until JS sets --wwd-open-h so tall mobile panels are not clipped on first paint */
+  max-height: var(--wwd-open-h, 4800px);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    max-height 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s cubic-bezier(0.33, 1, 0.68, 1),
+    visibility 0s linear 0s;
+}
+
+/* React: p-12 pt-8 flex flex-col gap-4 max-w-[560px] */
+.home-wwd__acc-sheet {
+  background: #f6f8f9;
+  padding: 32px 48px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.home-wwd__acc-mobile-extra {
+  display: none;
+}
+
+.home-wwd__explore--mobile {
+  margin-top: 4px;
+}
+
+/* React: text-[#194247] text-[13px] tracking-[0.2em] uppercase font-medium opacity-70 */
+.home-wwd__acc-tag {
+  margin: 0;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #194247;
+  opacity: 0.7;
+}
+
+@media (min-width: 768px) {
+  .home-wwd__acc-tag {
+    display: none;
+  }
+}
+
+/* React: leading-relaxed max-w-2xl text-[16px] text-[#194247] */
+.home-wwd__acc-desc {
+  margin: 0;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.625;
+  color: #194247;
+  max-width: 672px;
+}
+
+/* ── Footer ribbon ── */
+/* React: p-3 bg-[#194247] mt-16 rounded-[12px] justify-center items-center */
+.home-wwd__footer {
+  margin-top: 64px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #194247;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* React: text-[16px] leading-relaxed text-[#52e081] */
+.home-wwd__footer,
+.home-wwd__footer p {
+  margin: 0;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.625;
+  color: #52e081;
+}
+
+.home-wwd__footer > * {
+  margin: 0;
+  max-width: 768px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.home-wwd__footer a {
+  color: #52e081;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.home-wwd__footer a:hover,
+.home-wwd__footer a:focus-visible {
+  color: #6ee896;
+}
+
+/* ── Responsive ── */
+@media only screen and (min-width: 768px) and (max-width: 1024px) {
+  .home-wwd {
+    padding: 80px 0;
+  }
+
+  .home-wwd__masthead {
+    margin-bottom: 56px;
+  }
+
+  .home-wwd__title {
+    font-size: 48px;
+    line-height: 1.15;
+  }
+
+  .home-wwd__subtitle,
+  .home-wwd__subtitle p {
+    font-size: 20px;
+    line-height: 1.625;
+  }
+
+  .home-wwd__left {
+    order: 1;
+    width: 100%;
+  }
+
+  .home-wwd__right {
+    order: 2;
+    width: 100%;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .home-wwd {
+    padding: 64px 0;
+  }
+
+  /* Match other home sections: full-width content area inside standard container */
+  .home-wwd__container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+  }
+
+  .home-wwd__masthead {
+    margin-bottom: 40px;
+  }
+
+  .home-wwd__title {
+    font-size: 36px;
+    line-height: 42px;
+    letter-spacing: -0.96px;
+  }
+
+  .home-wwd__subtitle,
+  .home-wwd__subtitle p {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .home-wwd__grid {
+    gap: 31px;
+    margin-bottom: 0;
+  }
+
+  .home-wwd__left {
+    display: none;
+  }
+
+  .home-wwd__right {
+    order: 1;
+    width: 100%;
+  }
+
+  .home-wwd__acc-expanded-bar {
+    min-height: 82px;
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .home-wwd__acc-expanded-left {
+    gap: 24px;
+  }
+
+  .home-wwd__acc-expanded-title {
+    font-size: 20px;
+    line-height: 25px;
+  }
+
+  .home-wwd__acc-collapsed-inner {
+    min-height: 80px;
+    padding: 16px 0;
+  }
+
+  .home-wwd__acc-collapsed-left {
+    gap: 24px;
+  }
+
+  .home-wwd__acc-muted-title {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .home-wwd__acc-sheet {
+    padding: 12px;
+    gap: 16px;
+  }
+
+  .home-wwd__acc-item.is-active .home-wwd__acc-tag {
+    margin-top: 6px;
+  }
+
+  .home-wwd__acc-tag {
+    font-size: 13px;
+    line-height: 20px;
+    letter-spacing: 2.6px;
+  }
+
+  .home-wwd__acc-desc {
+    font-size: 16px;
+    line-height: 26px;
+    max-width: 100%;
+  }
+
+  .home-wwd__acc-mobile-extra {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    padding-top: 12px;
+    border-top: 1px solid rgba(140, 161, 163, 0.3);
+  }
+
+  /* Accordion service tiles — mobile flex layout */
+  .home-wwd__services--mobile {
+    display: flex;
+    gap: 11px;
+    flex-direction: column;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .home-wwd__services--mobile .home-wwd__svc-card {
+    width: 100%;
+    max-width: 100%;
+    height: 165px;
+  }
+
+  .home-wwd__services--mobile .home-wwd__svc-card--full {
+    width: 100%;
+    max-width: 100%;
+    height: 165px;
+  }
+
+  .home-wwd__svc-name {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .home-wwd__svc-desc {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .home-wwd__footer {
+    order: 2;
+    margin-top: 40px;
+    width: 100%;
+    min-height: 101.94px;
+    padding: 12px;
+  }
+
+  .home-wwd__footer,
+  .home-wwd__footer p {
+    font-size: 16px;
+    line-height: 26px;
+  }
+}
