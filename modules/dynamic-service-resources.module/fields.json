@@ -29,17 +29,16 @@
   "display_width" : null,
   "default" : "Featured: Ambition in Action"
 }, {
-  "id" : "hubdb_table",
-  "name" : "hubdb_table",
-  "label" : "HubDB table",
-  "help_text" : "Resources 2026 (ID 299710017). Latest rows are sorted by the order column, newest first.",
+  "id" : "hubdb_table_id",
+  "name" : "hubdb_table_id",
+  "label" : "HubDB table ID",
+  "help_text" : "Resources 2026 table ID: 299710017",
   "required" : false,
   "locked" : false,
-  "type" : "hubdbtable",
+  "allow_new_line" : false,
+  "type" : "text",
   "display_width" : null,
-  "default" : {
-    "id" : null
-  }
+  "default" : "299710017"
 }, {
   "id" : "resource_limit",
   "name" : "resource_limit",

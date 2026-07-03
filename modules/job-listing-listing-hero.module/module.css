@@ -1,0 +1,182 @@
+.job-listing-listing-hero {
+  position: relative;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #0c2226;
+  font-family: var(--font-family, "Montserrat", system-ui, sans-serif);
+}
+
+.job-listing-listing-hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.job-listing-listing-hero__bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.job-listing-listing-hero__bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(12, 34, 38, 0.8) 0%, rgba(12, 34, 38, 0.6) 50%, #f6f8f9 100%);
+  backdrop-filter: blur(4px);
+}
+
+.job-listing-listing-hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 96px var(--gutter) 160px;
+  text-align: center;
+  color: #fff;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.job-listing-listing-hero__heading {
+  margin: 0 0 24px;
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.job-listing-listing-hero__description {
+  margin: 0 auto;
+  max-width: 48rem;
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.job-listing-listing-hero__search-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 64rem;
+  margin: -128px auto 0;
+  padding: 0 var(--gutter) 48px;
+  box-sizing: border-box;
+}
+
+.job-listing-listing-hero__search {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #fff;
+  border-radius: 9999px;
+  border: 1px solid rgba(140, 161, 163, 0.2);
+  padding: 6px;
+  box-shadow: 0 20px 40px rgba(25, 66, 71, 0.08);
+}
+
+@media (min-width: 768px) {
+  .job-listing-listing-hero__search {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.job-listing-listing-hero__search-label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 32px;
+  margin: 0;
+  cursor: text;
+}
+
+.job-listing-listing-hero__search-icon {
+  color: #194247;
+  flex-shrink: 0;
+  display: flex;
+}
+
+.job-listing-listing-hero__search-input {
+  width: 100%;
+  border: 0;
+  outline: none;
+  font-family: var(--font-family, "Montserrat", system-ui, sans-serif);
+  font-size: 16px;
+  font-weight: 500;
+  color: #0c2226;
+  background: transparent;
+}
+
+.job-listing-listing-hero__search-input::placeholder {
+  font-family: inherit;
+  color: rgba(25, 66, 71, 0.6);
+  opacity: 1;
+}
+
+.job-listing-listing-hero__search-input::-webkit-input-placeholder {
+  font-family: inherit;
+}
+
+.job-listing-listing-hero__search-input::-moz-placeholder {
+  font-family: inherit;
+  opacity: 1;
+}
+
+.job-listing-listing-hero__search-btn {
+  border: 0;
+  border-radius: 9999px;
+  background: #194247;
+  color: #fff;
+  font-family: var(--font-family, "Montserrat", system-ui, sans-serif);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 14px 40px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  box-shadow: 0 8px 24px rgba(25, 66, 71, 0.15);
+}
+
+.job-listing-listing-hero__search-btn:hover {
+  background: #0c2226;
+}
+
+@media (max-width: 767px) {
+  .job-listing-listing-hero {
+    min-height: auto;
+  }
+
+  .job-listing-listing-hero__content {
+    padding: 64px var(--gutter) 112px;
+  }
+
+  .job-listing-listing-hero__search-wrap {
+    margin-top: -80px;
+    padding: 0 var(--gutter) 32px;
+  }
+
+  .job-listing-listing-hero__search {
+    border-radius: 16px;
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .job-listing-listing-hero__search-label {
+    padding: 10px 16px;
+    gap: 12px;
+  }
+
+  .job-listing-listing-hero__search-input {
+    font-size: 16px;
+    min-width: 0;
+  }
+
+  .job-listing-listing-hero__search-btn {
+    width: 100%;
+    padding: 12px 24px;
+  }
+}

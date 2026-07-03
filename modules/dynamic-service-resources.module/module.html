@@ -1,4 +1,4 @@
-{% set hubdb_table = module.hubdb_table|default(299710017) %}
+{% set hubdb_table = module.hubdb_table_id|default('299710017')|trim %}
 {% set col_title = module.col_title|default('resource_title')|trim %}
 {% set col_url = module.col_url|default('link') %}
 {% set col_image = module.col_image|default('featured_image')|trim %}

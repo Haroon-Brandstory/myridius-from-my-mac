@@ -1,0 +1,89 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "job-listing-benefits"
+}, {
+  "id" : "badge_text",
+  "name" : "badge_text",
+  "label" : "Badge Text",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "Why Myridius"
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Heading",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "Work that creates lasting impact"
+}, {
+  "id" : "description",
+  "name" : "description",
+  "label" : "Description",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "default" : "<p>We improve how businesses run, adapt, and keep getting smarter over time — combining digital strategy, modern engineering, and human ingenuity.</p>"
+}, {
+  "id" : "benefit_cards",
+  "name" : "benefit_cards",
+  "label" : "Benefit Cards",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 0,
+    "max" : 6,
+    "sorting_label_field" : "title",
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "benefit_cards.title",
+    "name" : "title",
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "type" : "text",
+    "default" : "Intelligent Operations & Optimization"
+  }, {
+    "id" : "benefit_cards.description",
+    "name" : "description",
+    "label" : "Description",
+    "required" : false,
+    "locked" : false,
+    "type" : "text",
+    "default" : "We improve how businesses run, adapt, and keep getting smarter over time."
+  }, {
+    "id" : "benefit_cards.image",
+    "name" : "image",
+    "label" : "Image",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : true,
+    "type" : "image",
+    "default" : {
+      "size_type" : "auto",
+      "src" : "",
+      "alt" : "",
+      "loading" : "lazy"
+    }
+  } ],
+  "type" : "group",
+  "default" : [ {
+    "title" : "Intelligent Operations & Optimization",
+    "description" : "We improve how businesses run, adapt, and keep getting smarter over time."
+  }, {
+    "title" : "Customer Experience & Engagement",
+    "description" : "Design experiences that turn complexity into clarity for customers and teams."
+  }, {
+    "title" : "Platform Engineering & Cloud",
+    "description" : "Build secure, scalable platforms that accelerate delivery across the enterprise."
+  } ]
+} ]

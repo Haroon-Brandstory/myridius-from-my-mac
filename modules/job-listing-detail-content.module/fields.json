@@ -1,0 +1,265 @@
+[ {
+  "id" : "hubdb_table_name",
+  "name" : "hubdb_table_name",
+  "label" : "HubDB Table Name",
+  "type" : "text",
+  "default" : "jobs_2026"
+}, {
+  "id" : "col_job_slug",
+  "name" : "col_job_slug",
+  "label" : "Job Slug Column",
+  "type" : "text",
+  "default" : "hs_path"
+}, {
+  "id" : "col_openings",
+  "name" : "col_openings",
+  "label" : "Openings Column",
+  "type" : "text",
+  "default" : "openings",
+  "help_text" : "Number column in HubDB (e.g. 4). Shown in sidebar as \"4 Positions\"."
+}, {
+  "id" : "col_job_type",
+  "name" : "col_job_type",
+  "label" : "Job Type Column",
+  "type" : "text",
+  "default" : "job_type"
+}, {
+  "id" : "col_experience",
+  "name" : "col_experience",
+  "label" : "Experience Column",
+  "type" : "text",
+  "default" : "experience"
+}, {
+  "id" : "col_location",
+  "name" : "col_location",
+  "label" : "Location Column",
+  "type" : "text",
+  "default" : "location"
+}, {
+  "id" : "col_posted_date",
+  "name" : "col_posted_date",
+  "label" : "Posted Date Column",
+  "type" : "text",
+  "default" : "posted_date"
+}, {
+  "id" : "col_job_description",
+  "name" : "col_job_description",
+  "label" : "Job Description Column",
+  "type" : "text",
+  "default" : "job_description"
+}, {
+  "id" : "col_responsibilities",
+  "name" : "col_responsibilities",
+  "label" : "Responsibilities Column",
+  "type" : "text",
+  "default" : "responsibilities"
+}, {
+  "id" : "col_requirements",
+  "name" : "col_requirements",
+  "label" : "Requirements Column",
+  "type" : "text",
+  "default" : "requirements"
+}, {
+  "id" : "col_ai_fluency",
+  "name" : "col_ai_fluency",
+  "label" : "AI Fluency Column",
+  "type" : "text",
+  "default" : "ai_influency_expected",
+  "help_text" : "Rich text column in HubDB (e.g. ai_influency_expected)."
+}, {
+  "id" : "col_good_to_have",
+  "name" : "col_good_to_have",
+  "label" : "Good to Have Column",
+  "type" : "text",
+  "default" : "good_to_have",
+  "help_text" : "Rich text column in HubDB (e.g. good_to_have)."
+}, {
+  "id" : "col_benefits",
+  "name" : "col_benefits",
+  "label" : "Benefits Column",
+  "type" : "text",
+  "default" : "benefits"
+}, {
+  "id" : "col_is_active",
+  "name" : "col_is_active",
+  "label" : "Is Active Column",
+  "type" : "text",
+  "default" : "is_active"
+}, {
+  "id" : "heading_opportunity",
+  "name" : "heading_opportunity",
+  "label" : "Opportunity Heading",
+  "type" : "text",
+  "default" : "The Opportunity"
+}, {
+  "id" : "heading_responsibilities",
+  "name" : "heading_responsibilities",
+  "label" : "Responsibilities Heading",
+  "type" : "text",
+  "default" : "What you'll do"
+}, {
+  "id" : "heading_requirements",
+  "name" : "heading_requirements",
+  "label" : "Requirements Heading",
+  "type" : "text",
+  "default" : "What you'll bring"
+}, {
+  "id" : "heading_ai_fluency",
+  "name" : "heading_ai_fluency",
+  "label" : "AI Fluency Heading",
+  "type" : "text",
+  "default" : "AI Fluency Expected"
+}, {
+  "id" : "heading_benefits",
+  "name" : "heading_benefits",
+  "label" : "Benefits Heading",
+  "type" : "text",
+  "default" : "Benefits"
+}, {
+  "id" : "heading_good_to_have",
+  "name" : "heading_good_to_have",
+  "label" : "Good to Have Heading",
+  "type" : "text",
+  "default" : "Good to Have"
+}, {
+  "id" : "sidebar_heading",
+  "name" : "sidebar_heading",
+  "label" : "Sidebar Heading",
+  "type" : "text",
+  "default" : "Job Overview"
+}, {
+  "id" : "sidebar_level_label",
+  "name" : "sidebar_level_label",
+  "label" : "Level & Type Label",
+  "type" : "text",
+  "default" : "Level & Type"
+}, {
+  "id" : "sidebar_openings_label",
+  "name" : "sidebar_openings_label",
+  "label" : "Openings Label",
+  "type" : "text",
+  "default" : "Openings"
+}, {
+  "id" : "sidebar_openings_singular",
+  "name" : "sidebar_openings_singular",
+  "label" : "Openings Singular Suffix",
+  "type" : "text",
+  "default" : "Position"
+}, {
+  "id" : "sidebar_openings_plural",
+  "name" : "sidebar_openings_plural",
+  "label" : "Openings Plural Suffix",
+  "type" : "text",
+  "default" : "Positions"
+}, {
+  "id" : "sidebar_location_label",
+  "name" : "sidebar_location_label",
+  "label" : "Location Label",
+  "type" : "text",
+  "default" : "Location"
+}, {
+  "id" : "sidebar_posted_label",
+  "name" : "sidebar_posted_label",
+  "label" : "Posted On Label",
+  "type" : "text",
+  "default" : "Posted On"
+}, {
+  "id" : "enable_share",
+  "name" : "enable_share",
+  "label" : "Show Share Buttons",
+  "type" : "boolean",
+  "default" : true
+}, {
+  "id" : "share_heading",
+  "name" : "share_heading",
+  "label" : "Share Section Heading",
+  "type" : "text",
+  "default" : "Share with your network"
+}, {
+  "id" : "commitment_heading",
+  "name" : "commitment_heading",
+  "label" : "Commitment Card Heading",
+  "type" : "text",
+  "default" : "Our Commitment"
+}, {
+  "id" : "commitment_content",
+  "name" : "commitment_content",
+  "label" : "Commitment Card Content",
+  "type" : "richtext",
+  "default" : "<p>We are an equal opportunity employer. We value diversity and are committed to creating an inclusive environment for all employees.</p>"
+}, {
+  "id" : "col_apply_url",
+  "name" : "col_apply_url",
+  "label" : "Apply URL Column",
+  "type" : "text",
+  "default" : "apply_url"
+}, {
+  "id" : "show_bottom_cta",
+  "name" : "show_bottom_cta",
+  "label" : "Show Bottom Apply CTA",
+  "type" : "boolean",
+  "default" : true
+}, {
+  "id" : "cta_heading",
+  "name" : "cta_heading",
+  "label" : "Bottom CTA Heading",
+  "type" : "text",
+  "default" : "Ready to make an impact?"
+}, {
+  "id" : "cta_description",
+  "name" : "cta_description",
+  "label" : "Bottom CTA Description",
+  "type" : "text",
+  "default" : "Submit your application today and join the Myridius team."
+}, {
+  "id" : "cta_button_text",
+  "name" : "cta_button_text",
+  "label" : "Bottom CTA Button Text",
+  "type" : "text",
+  "default" : "Apply for this Position"
+}, {
+  "id" : "apply_form_base_url",
+  "name" : "apply_form_base_url",
+  "label" : "Apply Form Base URL",
+  "supported_types" : [ "EXTERNAL", "CONTENT" ],
+  "type" : "url",
+  "default" : {
+    "href" : "/careers/jobs",
+    "type" : "EXTERNAL",
+    "content_id" : null
+  }
+}, {
+  "id" : "fallback_apply_url",
+  "name" : "fallback_apply_url",
+  "label" : "Fallback Apply URL",
+  "supported_types" : [ "EXTERNAL", "CONTENT" ],
+  "type" : "url",
+  "default" : {
+    "href" : "",
+    "type" : "EXTERNAL",
+    "content_id" : null
+  }
+}, {
+  "id" : "open_apply_in_new_tab",
+  "name" : "open_apply_in_new_tab",
+  "label" : "Open Apply Link in New Tab",
+  "type" : "boolean",
+  "default" : false
+}, {
+  "id" : "back_link_text",
+  "name" : "back_link_text",
+  "label" : "Back to Jobs Link Text",
+  "type" : "text",
+  "default" : "Back to all jobs"
+}, {
+  "id" : "back_link_url",
+  "name" : "back_link_url",
+  "label" : "Back to Jobs URL",
+  "supported_types" : [ "EXTERNAL", "CONTENT" ],
+  "type" : "url",
+  "default" : {
+    "href" : "/careers/jobs",
+    "type" : "EXTERNAL",
+    "content_id" : null
+  }
+} ]

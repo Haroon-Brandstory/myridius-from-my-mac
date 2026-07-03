@@ -1,0 +1,94 @@
+{% include "../../templates/partials/job-listing-route.html" %}
+{% if is_job_detail and module.render_standalone %}
+{% set table_name = module.hubdb_table_name|default('jobs_2026')|trim %}
+{% set col_slug = module.col_job_slug|default('hs_path')|trim %}
+{% set col_apply = module.col_apply_url|default('apply_url')|trim %}
+{% set col_is_active = module.col_is_active|default('is_active')|trim %}
+
+{% macro job_cell(row, col_key) -%}
+  {%- set v = row[col_key] if col_key and row[col_key] is defined else '' -%}
+  {%- if v is iterable and v is not string -%}
+    {%- set ns = namespace(labels=[]) -%}
+    {%- for item in v -%}
+      {%- if item.label is defined and item.label -%}
+        {%- set ns.labels = ns.labels + [item.label|string|trim] -%}
+      {%- elif item.name is defined and item.name -%}
+        {%- set ns.labels = ns.labels + [item.name|string|trim] -%}
+      {%- elif item -%}
+        {%- set ns.labels = ns.labels + [item|string|trim] -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {{- ns.labels|join(', ') -}}
+  {%- else -%}
+    {{- v|default('')|string|trim -}}
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro job_is_active(row) -%}
+  {%- if not col_is_active or row[col_is_active] is not defined -%}
+    false
+  {%- else -%}
+    {%- set val = row[col_is_active]|string|lower|trim -%}
+    {%- if val in ['1', 'true', 'yes'] -%}true{%- else -%}false{%- endif -%}
+  {%- endif -%}
+{%- endmacro %}
+
+{% set job = dynamic_page_hubdb_row %}
+{% if not job %}
+  {% set path_slug = request.path|split('/')|last %}
+  {% if path_slug and path_slug != 'jobs' %}
+    {% set slug_rows = hubdb_table_rows(table_name, 'hs_path=' ~ path_slug ~ '&limit=1') %}
+    {% if slug_rows|length == 0 and col_slug %}
+      {% set slug_rows = hubdb_table_rows(table_name, col_slug ~ '=' ~ path_slug ~ '&limit=1') %}
+    {% endif %}
+    {% if slug_rows|length > 0 %}
+      {% set job = slug_rows[0] %}
+    {% endif %}
+  {% endif %}
+{% endif %}
+
+{% if job and job_is_active(job) == 'false' %}
+  {% set job = none %}
+{% endif %}
+
+{% if job %}
+  {% set path_slug = '' %}
+  {% if job.hs_path is defined and job.hs_path %}
+    {% set path_slug = job.hs_path|string|trim %}
+  {% elif col_slug %}
+    {% set path_slug = job_cell(job, col_slug) %}
+  {% endif %}
+  {% set apply_href = job_cell(job, col_apply) %}
+  {% if not apply_href and path_slug %}
+    {% if content.absolute_url %}
+      {% set apply_href = content.absolute_url ~ '?apply=1' %}
+    {% else %}
+      {% set apply_base = module.apply_form_base_url.href|default('/careers/jobs', true)|trim|regex_replace('/$', '') %}
+      {% set apply_href = apply_base ~ '/' ~ path_slug ~ '?apply=1' %}
+    {% endif %}
+  {% endif %}
+  {% if not apply_href and module.fallback_apply_url.href %}
+    {% set apply_href = module.fallback_apply_url.href %}
+  {% endif %}
+
+  <section class="job-listing-apply-cta">
+    <div class="job-listing-apply-cta__wrap">
+      <div class="job-listing-apply-cta__inner">
+        <div class="job-listing-apply-cta__copy">
+          {% if module.heading %}
+            <h2 class="job-listing-apply-cta__heading">{{ module.heading }}</h2>
+          {% endif %}
+          {% if module.description %}
+            <p class="job-listing-apply-cta__description">{{ module.description }}</p>
+          {% endif %}
+        </div>
+        {% if apply_href %}
+          <a class="job-listing-apply-cta__btn" href="{{ apply_href }}">
+            {{ module.apply_button_text }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+{% endif %}

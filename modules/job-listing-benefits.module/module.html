@@ -1,0 +1,45 @@
+<section class="job-listing-benefits"{% if module.section_id %} id="{{ module.section_id }}"{% endif %}>
+  <div class="job-listing-benefits__wrap">
+    <header class="job-listing-benefits__header">
+      {% if module.badge_text %}
+        <div class="job-listing-benefits__badge">
+          <span class="job-listing-benefits__badge-line" aria-hidden="true"></span>
+          <span class="job-listing-benefits__badge-text">{{ module.badge_text }}</span>
+        </div>
+      {% endif %}
+      {% if module.heading %}
+        <h2 class="job-listing-benefits__heading">{{ module.heading }}</h2>
+      {% endif %}
+      {% if module.description %}
+        <div class="job-listing-benefits__description">{{ module.description }}</div>
+      {% endif %}
+    </header>
+
+    {% if module.benefit_cards %}
+      <div class="job-listing-benefits__grid">
+        {% for card in module.benefit_cards %}
+          <article class="job-listing-benefits__card">
+            {% if card.image.src %}
+              <div class="job-listing-benefits__card-media">
+                <img
+                  src="{{ card.image.src }}"
+                  alt="{{ card.image.alt|default(card.title)|escape_attr }}"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+            {% endif %}
+            <div class="job-listing-benefits__card-body">
+              {% if card.title %}
+                <h3 class="job-listing-benefits__card-title">{{ card.title }}</h3>
+              {% endif %}
+              {% if card.description %}
+                <p class="job-listing-benefits__card-desc">{{ card.description }}</p>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>

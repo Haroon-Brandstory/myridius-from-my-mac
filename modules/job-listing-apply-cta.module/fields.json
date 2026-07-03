@@ -1,0 +1,72 @@
+[ {
+  "id" : "hubdb_table_name",
+  "name" : "hubdb_table_name",
+  "label" : "HubDB Table Name",
+  "type" : "text",
+  "default" : "jobs_2026"
+}, {
+  "id" : "col_job_slug",
+  "name" : "col_job_slug",
+  "label" : "Job Slug Column",
+  "type" : "text",
+  "default" : "hs_path"
+}, {
+  "id" : "col_apply_url",
+  "name" : "col_apply_url",
+  "label" : "Apply URL Column",
+  "type" : "text",
+  "default" : "apply_url"
+}, {
+  "id" : "col_is_active",
+  "name" : "col_is_active",
+  "label" : "Is Active Column",
+  "type" : "text",
+  "default" : "is_active"
+}, {
+  "id" : "render_standalone",
+  "name" : "render_standalone",
+  "label" : "Render Standalone CTA",
+  "help_text" : "Leave off when using the embedded CTA inside Job Listing - Detail Content.",
+  "type" : "boolean",
+  "default" : false
+}, {
+  "id" : "apply_form_base_url",
+  "name" : "apply_form_base_url",
+  "label" : "Apply Form Base URL",
+  "supported_types" : [ "EXTERNAL", "CONTENT" ],
+  "type" : "url",
+  "default" : {
+    "href" : "/careers/jobs",
+    "type" : "EXTERNAL",
+    "content_id" : null
+  }
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Heading",
+  "type" : "text",
+  "default" : "Ready to make an impact?"
+}, {
+  "id" : "description",
+  "name" : "description",
+  "label" : "Description",
+  "type" : "text",
+  "default" : "Submit your application today and join the Myridius team."
+}, {
+  "id" : "apply_button_text",
+  "name" : "apply_button_text",
+  "label" : "Apply Button Text",
+  "type" : "text",
+  "default" : "Apply for this Position"
+}, {
+  "id" : "fallback_apply_url",
+  "name" : "fallback_apply_url",
+  "label" : "Fallback Apply URL (when HubDB apply_url is empty)",
+  "supported_types" : [ "EXTERNAL", "CONTENT" ],
+  "type" : "url",
+  "default" : {
+    "href" : "",
+    "type" : "EXTERNAL",
+    "content_id" : null
+  }
+} ]

@@ -1,0 +1,49 @@
+{% include "../../templates/partials/job-listing-route.html" %}
+{% if not is_job_detail and not is_job_apply %}
+<section class="job-listing-listing-hero"{% if module.section_id %} id="{{ module.section_id }}"{% endif %}>
+  <div class="job-listing-listing-hero__bg">
+    {% if module.hero_image.src %}
+      <img
+        class="job-listing-listing-hero__bg-img"
+        src="{{ module.hero_image.src }}"
+        alt="{{ module.hero_image.alt|default('')|escape_attr }}"
+        loading="eager"
+        decoding="async"
+      >
+    {% endif %}
+    <div class="job-listing-listing-hero__bg-overlay" aria-hidden="true"></div>
+  </div>
+
+  <div class="job-listing-listing-hero__content">
+    {% if module.heading %}
+      <h1 class="job-listing-listing-hero__heading">{{ module.heading }}</h1>
+    {% endif %}
+    {% if module.description %}
+      <p class="job-listing-listing-hero__description">{{ module.description }}</p>
+    {% endif %}
+  </div>
+
+  <div class="job-listing-listing-hero__search-wrap">
+    <form class="job-listing-listing-hero__search" data-job-listing-search-form role="search" aria-label="Search jobs">
+      <label class="job-listing-listing-hero__search-label" for="job-listing-search-input">
+        <span class="job-listing-listing-hero__search-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+            <path d="M20 20l-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <input
+          id="job-listing-search-input"
+          class="job-listing-listing-hero__search-input"
+          type="search"
+          name="q"
+          placeholder="{{ module.search_placeholder }}"
+          data-job-listing-search
+          autocomplete="off"
+        >
+      </label>
+      <button class="job-listing-listing-hero__search-btn" type="submit">{{ module.search_button_text }}</button>
+    </form>
+  </div>
+</section>
+{% endif %}

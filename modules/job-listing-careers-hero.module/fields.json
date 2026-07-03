@@ -1,0 +1,54 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "job-listing-careers-hero"
+}, {
+  "id" : "badge_text",
+  "name" : "badge_text",
+  "label" : "Badge Text",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "Careers"
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Heading",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "Let's build intelligent systems that move us forward"
+}, {
+  "id" : "description",
+  "name" : "description",
+  "label" : "Description",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "default" : "<p>Join a team of seasoned professionals committed to helping clients turn ambition into impact. At Myridius, we bring together digital strategy, modern engineering, and long-term sustainment to create smarter systems, better experiences, and measurable business outcomes.</p>"
+}, {
+  "id" : "cta_text",
+  "name" : "cta_text",
+  "label" : "CTA Text",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "Browse All Open Roles"
+}, {
+  "id" : "cta_url",
+  "name" : "cta_url",
+  "label" : "CTA URL",
+  "required" : false,
+  "locked" : false,
+  "supported_types" : [ "EXTERNAL", "CONTENT" ],
+  "type" : "url",
+  "default" : {
+    "href" : "/careers/jobs",
+    "type" : "EXTERNAL",
+    "content_id" : null
+  }
+} ]

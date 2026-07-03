@@ -1,0 +1,305 @@
+{% include "../../templates/partials/job-listing-route.html" %}
+{% if is_job_detail %}
+{% set table_name = module.hubdb_table_name|default('jobs_2026')|trim %}
+{% set col_slug = module.col_job_slug|default('hs_path')|trim %}
+{% set col_openings = module.col_openings|default('openings')|trim %}
+{% set col_job_type = module.col_job_type|default('job_type')|trim %}
+{% set col_experience = module.col_experience|default('experience')|trim %}
+{% set col_location = module.col_location|default('location')|trim %}
+{% set col_posted = module.col_posted_date|default('posted_date')|trim %}
+{% set col_description = module.col_job_description|default('job_description')|trim %}
+{% set col_responsibilities = module.col_responsibilities|default('responsibilities')|trim %}
+{% set col_requirements = module.col_requirements|default('requirements')|trim %}
+{% set col_ai_fluency = module.col_ai_fluency|default('ai_influency_expected')|trim %}
+{% set col_good_to_have = module.col_good_to_have|default('good_to_have')|trim %}
+{% set col_benefits = module.col_benefits|default('benefits')|trim %}
+{% set col_apply = module.col_apply_url|default('apply_url')|trim %}
+{% set col_is_active = module.col_is_active|default('is_active')|trim %}
+
+{% macro job_cell(row, col_key) -%}
+  {%- set v = row[col_key] if col_key and row[col_key] is defined else '' -%}
+  {%- if v is iterable and v is not string -%}
+    {%- set ns = namespace(labels=[]) -%}
+    {%- for item in v -%}
+      {%- if item.label is defined and item.label -%}
+        {%- set ns.labels = ns.labels + [item.label|string|trim] -%}
+      {%- elif item.name is defined and item.name -%}
+        {%- set ns.labels = ns.labels + [item.name|string|trim] -%}
+      {%- elif item -%}
+        {%- set ns.labels = ns.labels + [item|string|trim] -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {{- ns.labels|join(', ') -}}
+  {%- elif v.label is defined and v.label -%}
+    {{- v.label|string|trim -}}
+  {%- elif v.name is defined and v.name -%}
+    {{- v.name|string|trim -}}
+  {%- else -%}
+    {{- v|default('')|string|trim -}}
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro job_richtext(row, col_key) -%}
+  {%- set v = row[col_key] if col_key and row[col_key] is defined else '' -%}
+  {%- if v -%}{{ v }}{%- endif -%}
+{%- endmacro %}
+
+{% macro job_is_active(row) -%}
+  {%- if not col_is_active or row[col_is_active] is not defined -%}
+    false
+  {%- else -%}
+    {%- set val = row[col_is_active]|string|lower|trim -%}
+    {%- if val in ['1', 'true', 'yes'] -%}true{%- else -%}false{%- endif -%}
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro format_posted_date(row, col_key) -%}
+  {%- set v = row[col_key] if col_key and row[col_key] is defined else '' -%}
+  {%- if v -%}
+    {%- if v|int > 0 -%}
+      {{- v|datetimeformat('%B %d, %Y') -}}
+    {%- else -%}
+      {{- v|string|trim -}}
+    {%- endif -%}
+  {%- endif -%}
+{%- endmacro %}
+
+{% set job = dynamic_page_hubdb_row %}
+{% if not job %}
+  {% set path_slug = request.path|split('/')|last %}
+  {% if path_slug and path_slug != 'jobs' %}
+    {% set slug_rows = hubdb_table_rows(table_name, 'hs_path=' ~ path_slug ~ '&limit=1') %}
+    {% if slug_rows|length == 0 and col_slug %}
+      {% set slug_rows = hubdb_table_rows(table_name, col_slug ~ '=' ~ path_slug ~ '&limit=1') %}
+    {% endif %}
+    {% if slug_rows|length > 0 %}
+      {% set job = slug_rows[0] %}
+    {% endif %}
+  {% endif %}
+{% endif %}
+
+{% if job and job_is_active(job) == 'false' %}
+  {% set job = none %}
+{% endif %}
+
+{% if job %}
+  {% set jtype = job_cell(job, col_job_type) %}
+  {% set exp = job_cell(job, col_experience) %}
+  {% set loc = job_cell(job, col_location) %}
+  {% set posted = format_posted_date(job, col_posted) %}
+  {% set openings_raw = job_cell(job, col_openings) %}
+  {% set openings_num = openings_raw|int if openings_raw else 0 %}
+  {% set share_url = content.absolute_url|default(request.full_url, true)|urlencode %}
+  {% set share_title = job_cell(job, 'job_title')|urlencode %}
+  {% set description = job_richtext(job, col_description) %}
+  {% set responsibilities = job_richtext(job, col_responsibilities) %}
+  {% set requirements = job_richtext(job, col_requirements) %}
+  {% set ai_fluency = job_richtext(job, col_ai_fluency) %}
+  {% set good_to_have = job_richtext(job, col_good_to_have) %}
+  {% set benefits = job_richtext(job, col_benefits) %}
+  {% set path_slug = '' %}
+  {% if job.hs_path is defined and job.hs_path %}
+    {% set path_slug = job.hs_path|string|trim %}
+  {% elif col_slug and job[col_slug] is defined %}
+    {% set path_slug = job_cell(job, col_slug) %}
+  {% endif %}
+  {% set apply_href = job_cell(job, col_apply) if col_apply else '' %}
+  {% if not apply_href and path_slug %}
+    {% if content.absolute_url %}
+      {% set apply_href = content.absolute_url ~ '?apply=1' %}
+    {% else %}
+      {% set apply_base = module.apply_form_base_url.href|default('/careers/jobs', true)|trim|regex_replace('/$', '') %}
+      {% set apply_href = apply_base ~ '/' ~ path_slug ~ '?apply=1' %}
+    {% endif %}
+  {% endif %}
+  {% if not apply_href and module.fallback_apply_url.href %}
+    {% set apply_href = module.fallback_apply_url.href %}
+  {% endif %}
+  {% set apply_is_external = apply_href is starting_with 'http://' or apply_href is starting_with 'https://' %}
+  {% set apply_new_tab = module.open_apply_in_new_tab or apply_is_external %}
+
+  <section class="job-listing-detail-content">
+    <div class="job-listing-detail-content__wrap">
+      <div class="job-listing-detail-content__main">
+        {% if module.back_link_url.href %}
+          <a class="job-listing-detail-content__back-mobile" href="{{ module.back_link_url.href }}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            {{ module.back_link_text }}
+          </a>
+        {% endif %}
+
+        <div class="job-listing-detail-content__block">
+          <div class="job-listing-detail-content__heading-wrap">
+            <h2 class="job-listing-detail-content__heading">{{ module.heading_opportunity }}</h2>
+          </div>
+          {% if description %}
+            <div class="job-listing-detail-content__richtext">{{ description }}</div>
+          {% else %}
+            <p class="job-listing-detail-content__fallback">Details for this role will be posted soon.</p>
+          {% endif %}
+        </div>
+
+        {% if responsibilities %}
+          <div class="job-listing-detail-content__block">
+            <div class="job-listing-detail-content__heading-wrap">
+              <h2 class="job-listing-detail-content__heading">{{ module.heading_responsibilities }}</h2>
+            </div>
+            <div class="job-listing-detail-content__richtext job-listing-detail-content__richtext--cards">{{ responsibilities }}</div>
+          </div>
+        {% endif %}
+
+        {% if requirements %}
+          <div class="job-listing-detail-content__block">
+            <div class="job-listing-detail-content__heading-wrap">
+              <h2 class="job-listing-detail-content__heading">{{ module.heading_requirements }}</h2>
+            </div>
+            <div class="job-listing-detail-content__richtext job-listing-detail-content__richtext--bullets">{{ requirements }}</div>
+          </div>
+        {% endif %}
+
+        {% if ai_fluency %}
+          <div class="job-listing-detail-content__block">
+            <div class="job-listing-detail-content__heading-wrap">
+              <h2 class="job-listing-detail-content__heading">{{ module.heading_ai_fluency }}</h2>
+            </div>
+            <div class="job-listing-detail-content__richtext">{{ ai_fluency }}</div>
+          </div>
+        {% endif %}
+
+        {% if good_to_have %}
+          <div class="job-listing-detail-content__block">
+            <div class="job-listing-detail-content__heading-wrap">
+              <h2 class="job-listing-detail-content__heading">{{ module.heading_good_to_have }}</h2>
+            </div>
+            <div class="job-listing-detail-content__richtext">{{ good_to_have }}</div>
+          </div>
+        {% endif %}
+
+        {% if benefits %}
+          <div class="job-listing-detail-content__block">
+            <div class="job-listing-detail-content__heading-wrap">
+              <h2 class="job-listing-detail-content__heading">{{ module.heading_benefits }}</h2>
+            </div>
+            <div class="job-listing-detail-content__richtext">{{ benefits }}</div>
+          </div>
+        {% endif %}
+
+        {% if module.show_bottom_cta %}
+          <div class="job-listing-detail-content__bottom-cta">
+            <div class="job-listing-detail-content__bottom-copy">
+              {% if module.cta_heading %}
+                <h3 class="job-listing-detail-content__bottom-heading">{{ module.cta_heading }}</h3>
+              {% endif %}
+              {% if module.cta_description %}
+                <p class="job-listing-detail-content__bottom-description">{{ module.cta_description }}</p>
+              {% endif %}
+            </div>
+            {% if apply_href %}
+              <a class="job-listing-detail-content__bottom-btn" href="{{ apply_href }}"{% if apply_new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}>
+                {{ module.cta_button_text }}
+              </a>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+
+      <aside class="job-listing-detail-content__sidebar">
+        <div class="job-listing-detail-content__overview">
+          <h3 class="job-listing-detail-content__sidebar-title">{{ module.sidebar_heading }}</h3>
+          <dl class="job-listing-detail-content__facts">
+            {% if jtype or exp %}
+              <div class="job-listing-detail-content__fact">
+                <span class="job-listing-detail-content__fact-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="13" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2" stroke="currentColor" stroke-width="2"/></svg>
+                </span>
+                <div>
+                  <dt>{{ module.sidebar_level_label }}</dt>
+                  <dd>{% if exp %}{{ exp }}{% endif %}{% if exp and jtype %} • {% endif %}{% if jtype %}{{ jtype }}{% endif %}</dd>
+                </div>
+              </div>
+            {% endif %}
+            {% if openings_num > 0 %}
+              <div class="job-listing-detail-content__fact">
+                <span class="job-listing-detail-content__fact-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/><path d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+                <div>
+                  <dt>{{ module.sidebar_openings_label }}</dt>
+                  <dd>{{ openings_num }} {% if openings_num == 1 %}{{ module.sidebar_openings_singular }}{% else %}{{ module.sidebar_openings_plural }}{% endif %}</dd>
+                </div>
+              </div>
+            {% endif %}
+            {% if loc %}
+              <div class="job-listing-detail-content__fact">
+                <span class="job-listing-detail-content__fact-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-4.5 7-11a7 7 0 10-14 0c0 6.5 7 11 7 11z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="2"/></svg>
+                </span>
+                <div>
+                  <dt>{{ module.sidebar_location_label }}</dt>
+                  <dd>{{ loc }}</dd>
+                </div>
+              </div>
+            {% endif %}
+            {% if posted %}
+              <div class="job-listing-detail-content__fact">
+                <span class="job-listing-detail-content__fact-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+                <div>
+                  <dt>{{ module.sidebar_posted_label }}</dt>
+                  <dd>{{ posted }}</dd>
+                </div>
+              </div>
+            {% endif %}
+          </dl>
+
+          {% if module.enable_share %}
+            <div class="job-listing-detail-content__share">
+              <p class="job-listing-detail-content__share-label">{{ module.share_heading }}</p>
+              <div class="job-listing-detail-content__share-actions">
+                <a class="job-listing-detail-content__share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url }}" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 114.126 0 2.063 2.063 0 01-2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </a>
+                <a class="job-listing-detail-content__share-btn" href="https://twitter.com/intent/tweet?url={{ share_url }}&text={{ share_title }}" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <a class="job-listing-detail-content__share-btn" href="mailto:?subject={{ share_title }}&body={{ share_url }}" aria-label="Share by email">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </a>
+                <button class="job-listing-detail-content__share-btn" type="button" data-job-listing-copy-url data-share-url="{{ content.absolute_url|default(request.full_url, true)|escape_attr }}" aria-label="Copy link">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 13a5 5 0 007.54.54l2.92-2.92a5 5 0 00-7.07-7.07l-1.17 1.17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 11a5 5 0 00-7.54-.54L3.54 13.38a5 5 0 007.07 7.07l1.17-1.17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+
+        {% if module.commitment_content %}
+          <div class="job-listing-detail-content__commitment">
+            <h4 class="job-listing-detail-content__commitment-title">{{ module.commitment_heading }}</h4>
+            <div class="job-listing-detail-content__commitment-body">{{ module.commitment_content }}</div>
+          </div>
+        {% endif %}
+      </aside>
+    </div>
+  </section>
+
+  {% require_js %}
+    <script>
+      (function () {
+        document.querySelectorAll('[data-job-listing-copy-url]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var url = btn.getAttribute('data-share-url');
+            if (!url) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(url);
+            } else {
+              window.prompt('Copy this link:', url);
+            }
+          });
+        });
+      })();
+    </script>
+  {% end_require_js %}
+{% endif %}
+{% endif %}

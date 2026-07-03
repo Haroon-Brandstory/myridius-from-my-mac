@@ -1,0 +1,115 @@
+[ {
+  "id" : "hubdb_table_name",
+  "name" : "hubdb_table_name",
+  "label" : "HubDB Table Name",
+  "type" : "text",
+  "default" : "jobs_2026"
+}, {
+  "id" : "col_job_title",
+  "name" : "col_job_title",
+  "label" : "Job Title Column",
+  "type" : "text",
+  "default" : "job_title"
+}, {
+  "id" : "col_job_id",
+  "name" : "col_job_id",
+  "label" : "Job ID Column",
+  "type" : "text",
+  "default" : "job_id",
+  "help_text" : "Display ID shown in hero badge (e.g. JOB-1006). Falls back to job_slug if empty."
+}, {
+  "id" : "col_job_slug",
+  "name" : "col_job_slug",
+  "label" : "Job Slug Column",
+  "type" : "text",
+  "default" : "hs_path"
+}, {
+  "id" : "col_department",
+  "name" : "col_department",
+  "label" : "Department Column",
+  "type" : "text",
+  "default" : "department"
+}, {
+  "id" : "col_is_active",
+  "name" : "col_is_active",
+  "label" : "Is Active Column",
+  "type" : "text",
+  "default" : "is_active"
+}, {
+  "id" : "col_apply_url",
+  "name" : "col_apply_url",
+  "label" : "Apply URL Column",
+  "type" : "text",
+  "default" : "apply_url"
+}, {
+  "id" : "apply_form_base_url",
+  "name" : "apply_form_base_url",
+  "label" : "Apply Form Base URL",
+  "help_text" : "Apply links use ?apply=1 on the job detail URL (HubSpot HubDB does not support /apply child paths).",
+  "supported_types" : [ "EXTERNAL", "CONTENT" ],
+  "type" : "url",
+  "default" : {
+    "href" : "/careers/jobs",
+    "type" : "EXTERNAL",
+    "content_id" : null
+  }
+}, {
+  "id" : "fallback_apply_url",
+  "name" : "fallback_apply_url",
+  "label" : "Fallback Apply URL",
+  "help_text" : "Used when HubDB apply_url is empty and job slug cannot be resolved.",
+  "supported_types" : [ "EXTERNAL", "CONTENT" ],
+  "type" : "url",
+  "default" : {
+    "href" : "",
+    "type" : "EXTERNAL",
+    "content_id" : null
+  }
+}, {
+  "id" : "open_apply_in_new_tab",
+  "name" : "open_apply_in_new_tab",
+  "label" : "Open Apply Link in New Tab",
+  "type" : "boolean",
+  "default" : false
+}, {
+  "id" : "back_link_text",
+  "name" : "back_link_text",
+  "label" : "Back Link Text (screen reader)",
+  "type" : "text",
+  "default" : "Back to all jobs"
+}, {
+  "id" : "back_link_url",
+  "name" : "back_link_url",
+  "label" : "Back to Jobs URL",
+  "supported_types" : [ "EXTERNAL", "CONTENT" ],
+  "type" : "url",
+  "default" : {
+    "href" : "/careers/jobs",
+    "type" : "EXTERNAL",
+    "content_id" : null
+  }
+}, {
+  "id" : "apply_button_text",
+  "name" : "apply_button_text",
+  "label" : "Apply Button Text",
+  "type" : "text",
+  "default" : "Apply Now"
+}, {
+  "id" : "not_found_heading",
+  "name" : "not_found_heading",
+  "label" : "Not Found Heading",
+  "type" : "text",
+  "default" : "Role Not Found"
+}, {
+  "id" : "not_found_description",
+  "name" : "not_found_description",
+  "label" : "Not Found Description",
+  "type" : "text",
+  "default" : "The position you are looking for might have been closed or moved."
+}, {
+  "id" : "not_found_cta_text",
+  "name" : "not_found_cta_text",
+  "label" : "Not Found CTA Text",
+  "type" : "text",
+  "default" : "View All Positions"
+} ]

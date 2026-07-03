@@ -1,0 +1,19 @@
+{% set path_clean = request.path|default('')|trim|regex_replace('/$', '') %}
+{% set is_listing_index = path_clean == '/careers/jobs' or path_clean == 'careers/jobs' or path_clean is ending_with '/careers/jobs' %}
+{% set apply_query = request.query_dict.apply|default('')|string|lower|trim %}
+{% set job_query = request.query_dict.job|default('')|trim %}
+{% set is_job_apply_path = path_clean is ending_with '/apply' and (path_clean is containing '/careers/jobs/' or path_clean is containing 'careers/jobs/') %}
+{% set is_job_apply_page = path_clean == '/careers/jobs/apply' or path_clean is ending_with '/careers/jobs/apply' %}
+{% set is_job_apply = is_job_apply_path or is_job_apply_page or apply_query in ['1', 'true', 'yes'] %}
+{% set apply_slug = '' %}
+{% if is_job_apply_path %}
+  {% set apply_slug = path_clean|regex_replace('/apply$', '')|split('/')|last %}
+{% elif job_query %}
+  {% set apply_slug = job_query %}
+{% elif apply_query in ['1', 'true', 'yes'] %}
+  {% set apply_slug = path_clean|split('/')|last %}
+  {% if apply_slug == 'jobs' %}
+    {% set apply_slug = '' %}
+  {% endif %}
+{% endif %}
+{% set is_job_detail = dynamic_page_hubdb_row or (not is_listing_index and not is_job_apply and (path_clean is containing '/careers/jobs/' or path_clean is containing 'careers/jobs/')) %}

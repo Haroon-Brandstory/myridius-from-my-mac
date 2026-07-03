@@ -10,10 +10,31 @@
           <div class="partners-platforms__card-inner">
             <div class="partners-platforms__card-top">
               <div class="partners-platforms__logo">
+                {% set logo_href = platform.logo_link_url.href|default('')|trim %}
                 {% if platform.logo.src %}
-                  <img src="{{ platform.logo.src }}" alt="{{ platform.logo.alt|default(platform.logo_label) }}" loading="lazy" decoding="async">
+                  {% if logo_href %}
+                    <a
+                      class="partners-platforms__logo-link"
+                      href="{{ logo_href }}"
+                      target="_blank" rel="noopener noreferrer"
+                    >
+                      <img src="{{ platform.logo.src }}" alt="{{ platform.logo.alt|default(platform.logo_label) }}" loading="lazy" decoding="async">
+                    </a>
+                  {% else %}
+                    <img src="{{ platform.logo.src }}" alt="{{ platform.logo.alt|default(platform.logo_label) }}" loading="lazy" decoding="async">
+                  {% endif %}
                 {% elif platform.logo_label %}
-                  <span class="partners-platforms__logo-text">{{ platform.logo_label }}</span>
+                  {% if logo_href %}
+                    <a
+                      class="partners-platforms__logo-link"
+                      href="{{ logo_href }}"
+                      target="_blank" rel="noopener noreferrer"
+                    >
+                      <span class="partners-platforms__logo-text">{{ platform.logo_label }}</span>
+                    </a>
+                  {% else %}
+                    <span class="partners-platforms__logo-text">{{ platform.logo_label }}</span>
+                  {% endif %}
                 {% endif %}
               </div>
               {% if platform.description %}

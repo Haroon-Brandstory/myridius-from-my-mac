@@ -1,0 +1,54 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "job-listing-cta"
+}, {
+  "id" : "badge_text",
+  "name" : "badge_text",
+  "label" : "Badge Text",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "Open roles"
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Heading (line 1)",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "Ready to make an"
+}, {
+  "id" : "heading_highlight",
+  "name" : "heading_highlight",
+  "label" : "Heading (line 2, accent)",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "impact with Myridius?"
+}, {
+  "id" : "cta_text",
+  "name" : "cta_text",
+  "label" : "CTA Text",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "Browse All Open Roles"
+}, {
+  "id" : "cta_url",
+  "name" : "cta_url",
+  "label" : "CTA URL",
+  "required" : false,
+  "locked" : false,
+  "supported_types" : [ "EXTERNAL", "CONTENT" ],
+  "type" : "url",
+  "default" : {
+    "href" : "/careers/jobs",
+    "type" : "EXTERNAL",
+    "content_id" : null
+  }
+} ]

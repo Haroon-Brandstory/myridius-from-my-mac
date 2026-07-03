@@ -62,6 +62,20 @@
     "display_width" : null,
     "default" : ""
   }, {
+    "id" : "platforms.logo_link_url",
+    "name" : "logo_link_url",
+    "label" : "Logo link URL",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+    "type" : "url",
+    "display_width" : null,
+    "default" : {
+      "href" : "",
+      "type" : "EXTERNAL",
+      "content_id" : null
+    }
+  }, {
     "id" : "platforms.description",
     "name" : "description",
     "label" : "Description",

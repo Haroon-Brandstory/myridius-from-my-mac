@@ -1,0 +1,289 @@
+{% include "../../templates/partials/job-listing-route.html" %}
+{% if not is_job_detail and not is_job_apply %}
+{% set table_name = module.hubdb_table_name|default('jobs_2026')|trim %}
+{% set col_title = module.col_job_title|default('job_title')|trim %}
+{% set col_slug = module.col_job_slug|default('hs_path')|trim %}
+{% set col_job_id = module.col_job_id|default('job_id')|trim %}
+{% set col_department = module.col_department|default('department')|trim %}
+{% set col_location = module.col_location|default('location')|trim %}
+{% set col_job_type = module.col_job_type|default('job_type')|trim %}
+{% set col_experience = module.col_experience|default('experience')|trim %}
+{% set col_short = module.col_short_description|default('short_description')|trim %}
+{% set col_is_active = module.col_is_active|default('is_active')|trim %}
+{% set detail_base = module.job_detail_base_url.href|default('/careers/jobs')|trim|regex_replace('/$', '') %}
+
+{% macro job_cell(row, col_key) -%}
+  {%- set v = row[col_key] if col_key and row[col_key] is defined else '' -%}
+  {%- if v is iterable and v is not string -%}
+    {%- set ns = namespace(labels=[]) -%}
+    {%- for item in v -%}
+      {%- if item.label is defined and item.label -%}
+        {%- set ns.labels = ns.labels + [item.label|string|trim] -%}
+      {%- elif item.name is defined and item.name -%}
+        {%- set ns.labels = ns.labels + [item.name|string|trim] -%}
+      {%- elif item -%}
+        {%- set ns.labels = ns.labels + [item|string|trim] -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {{- ns.labels|join(', ') -}}
+  {%- elif v.label is defined and v.label -%}
+    {{- v.label|string|trim -}}
+  {%- elif v.name is defined and v.name -%}
+    {{- v.name|string|trim -}}
+  {%- else -%}
+    {{- v|default('')|string|trim -}}
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro job_is_active(row) -%}
+  {%- if not col_is_active or row[col_is_active] is not defined -%}
+    false
+  {%- else -%}
+    {%- set val = row[col_is_active]|string|lower|trim -%}
+    {%- if val in ['1', 'true', 'yes'] -%}true{%- else -%}false{%- endif -%}
+  {%- endif -%}
+{%- endmacro %}
+
+{% set hubdb_query = 'orderBy=-sort_order,-posted_date&limit=1000' %}
+{% set facet_rows = hubdb_table_rows(table_name, hubdb_query) %}
+{% set dept_ns = namespace(values=[]) %}
+{% set loc_ns = namespace(values=[]) %}
+{% set type_ns = namespace(values=[]) %}
+{% set exp_ns = namespace(values=[]) %}
+
+{% for row in facet_rows %}
+  {% if job_is_active(row) == 'true' %}
+    {% set dept = job_cell(row, col_department) %}
+    {% set loc = job_cell(row, col_location) %}
+    {% set jtype = job_cell(row, col_job_type) %}
+    {% set exp = job_cell(row, col_experience) %}
+    {% if dept and dept not in dept_ns.values %}{% set dept_ns.values = dept_ns.values + [dept] %}{% endif %}
+    {% if loc and loc not in loc_ns.values %}{% set loc_ns.values = loc_ns.values + [loc] %}{% endif %}
+    {% if jtype and jtype not in type_ns.values %}{% set type_ns.values = type_ns.values + [jtype] %}{% endif %}
+    {% if exp and exp not in exp_ns.values %}{% set exp_ns.values = exp_ns.values + [exp] %}{% endif %}
+  {% endif %}
+{% endfor %}
+
+{% set active_ns = namespace(items=[]) %}
+{% for row in facet_rows %}
+  {% if job_is_active(row) == 'true' %}
+    {% set active_ns.items = active_ns.items + [row] %}
+  {% endif %}
+{% endfor %}
+{% set active_jobs = active_ns.items %}
+{% set dept_palette = ['#071417', '#0c2226', '#194247', '#337077'] %}
+
+<section class="job-listing-listing-body" data-job-listing-root>
+  <div class="job-listing-listing-body__wrap">
+    <aside class="job-listing-listing-body__sidebar">
+      <div class="job-listing-filter" data-job-listing-filters aria-label="Job filters">
+        <div class="job-listing-filter__desktop">
+          <div class="job-listing-filter__group" data-job-listing-accordion data-open="true">
+            <button class="job-listing-filter__group-toggle" type="button" data-job-listing-accordion-toggle aria-expanded="true">
+              <span>{{ module.label_department }}</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <div class="job-listing-filter__group-panel" data-job-listing-accordion-panel>
+              <div class="job-listing-filter__dept-grid">
+                {% for dept in dept_ns.values|sort %}
+                  {% set idx = loop.index0 %}
+                  {% set from_c = dept_palette[idx % dept_palette|length] %}
+                  {% set to_c = dept_palette[(idx + 1) % dept_palette|length] %}
+                  <label class="job-listing-filter__dept-item">
+                    <input type="checkbox" name="department" value="{{ dept|escape_attr }}" data-job-listing-filter-input>
+                    <span class="job-listing-filter__dept-box" style="--job-listing-dept-from: {{ from_c }}; --job-listing-dept-to: {{ to_c }};">
+                      <span class="job-listing-filter__check-box" aria-hidden="true">
+                        <span class="job-listing-filter__check"></span>
+                      </span>
+                      <span class="job-listing-filter__dept-label">{{ dept }}</span>
+                    </span>
+                  </label>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+
+          <div class="job-listing-filter__group" data-job-listing-accordion data-open="true">
+            <button class="job-listing-filter__group-toggle" type="button" data-job-listing-accordion-toggle aria-expanded="true">
+              <span>{{ module.label_job_type }}</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <div class="job-listing-filter__group-panel" data-job-listing-accordion-panel>
+              {% for jtype in type_ns.values|sort %}
+                <label class="job-listing-filter__check-item">
+                  <input type="checkbox" name="job_type" value="{{ jtype|escape_attr }}" data-job-listing-filter-input>
+                  <span class="job-listing-filter__check-box"><span class="job-listing-filter__check" aria-hidden="true"></span></span>
+                  <span class="job-listing-filter__check-label">{{ jtype }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="job-listing-filter__group" data-job-listing-accordion data-open="true">
+            <button class="job-listing-filter__group-toggle" type="button" data-job-listing-accordion-toggle aria-expanded="true">
+              <span>{{ module.label_experience }}</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <div class="job-listing-filter__group-panel" data-job-listing-accordion-panel>
+              {% for exp in exp_ns.values|sort %}
+                <label class="job-listing-filter__check-item">
+                  <input type="checkbox" name="experience" value="{{ exp|escape_attr }}" data-job-listing-filter-input>
+                  <span class="job-listing-filter__check-box"><span class="job-listing-filter__check" aria-hidden="true"></span></span>
+                  <span class="job-listing-filter__check-label">{{ exp }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="job-listing-filter__group" data-job-listing-accordion data-open="false">
+            <button class="job-listing-filter__group-toggle" type="button" data-job-listing-accordion-toggle aria-expanded="false">
+              <span>{{ module.label_location }}</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <div class="job-listing-filter__group-panel job-listing-filter__group-panel--scroll" data-job-listing-accordion-panel hidden>
+              {% for loc in loc_ns.values|sort %}
+                <label class="job-listing-filter__check-item">
+                  <input type="checkbox" name="location" value="{{ loc|escape_attr }}" data-job-listing-filter-input>
+                  <span class="job-listing-filter__check-box"><span class="job-listing-filter__check" aria-hidden="true"></span></span>
+                  <span class="job-listing-filter__check-label">{{ loc }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </div>
+
+          <button class="job-listing-filter__clear" type="button" data-job-listing-clear hidden>{{ module.clear_filters_text }}</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="job-listing-listing-body__main">
+      <div class="job-listing-card-grid" data-job-listing-grid>
+        <div class="job-listing-card-grid__toolbar">
+          <p class="job-listing-card-grid__count">
+            {{ module.results_prefix }}
+            <span data-job-listing-count>{{ active_jobs|length }}</span>
+            {{ module.results_suffix }}
+          </p>
+          <div class="job-listing-card-grid__sort">
+            <span class="job-listing-card-grid__sort-label">{{ module.sort_label }}</span>
+            <select class="job-listing-card-grid__sort-select" data-job-listing-sort aria-label="Sort jobs">
+              <option value="latest">{{ module.sort_latest_label|default('Latest Roles') }}</option>
+              <option value="oldest">{{ module.sort_oldest_label|default('Oldest') }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="job-listing-card-grid__list" data-job-listing-cards>
+          {% if active_jobs|length > 0 %}
+            {% for row in active_jobs %}
+              {% set title = job_cell(row, col_title) %}
+              {% set slug = job_cell(row, col_slug) %}
+              {% if not slug and row.hs_path is defined and row.hs_path %}
+                {% set slug = row.hs_path|string|trim %}
+              {% endif %}
+              {% set job_id = job_cell(row, col_job_id) %}
+              {% set badge_id = job_id if job_id else slug %}
+              {% set dept = job_cell(row, col_department) %}
+              {% set loc = job_cell(row, col_location) %}
+              {% set jtype = job_cell(row, col_job_type) %}
+              {% set exp = job_cell(row, col_experience) %}
+              {% set summary = job_cell(row, col_short) %}
+              {% set href = detail_base ~ '/' ~ slug if slug else '#' %}
+              <article
+                class="job-listing-card-grid__card"
+                data-job-listing-card
+                data-title="{{ title|escape_attr }}"
+                data-slug="{{ slug|escape_attr }}"
+                data-department="{{ dept|escape_attr }}"
+                data-location="{{ loc|escape_attr }}"
+                data-job-type="{{ jtype|escape_attr }}"
+                data-experience="{{ exp|escape_attr }}"
+                data-search="{{ (title ~ ' ' ~ slug ~ ' ' ~ badge_id ~ ' ' ~ dept ~ ' ' ~ loc ~ ' ' ~ summary)|lower|escape_attr }}"
+                data-sort-index="{{ loop.index }}"
+              >
+                <div class="job-listing-card-grid__card-inner">
+                  <div class="job-listing-card-grid__card-main">
+                    <div class="job-listing-card-grid__card-meta">
+                      {% if badge_id %}<span class="job-listing-card-grid__card-id">{{ badge_id|upper }}</span>{% endif %}
+                      {% if dept %}<span class="job-listing-card-grid__card-dept">{{ dept }}</span>{% endif %}
+                    </div>
+                    {% if title %}
+                      <h2 class="job-listing-card-grid__card-title">
+                        <a href="{{ href }}" class="job-listing-card-grid__card-title-link">{{ title }}</a>
+                      </h2>
+                    {% endif %}
+                    <div class="job-listing-card-grid__card-tags">
+                      {% if loc %}
+                        <span class="job-listing-card-grid__card-tag">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-4.5 7-11a7 7 0 10-14 0c0 6.5 7 11 7 11z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="2"/></svg>
+                          {{ loc }}
+                        </span>
+                      {% endif %}
+                      {% if exp %}
+                        <span class="job-listing-card-grid__card-tag">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2" stroke="currentColor" stroke-width="2"/></svg>
+                          {{ exp }}
+                        </span>
+                      {% endif %}
+                      {% if jtype %}<span class="job-listing-card-grid__card-type">{{ jtype }}</span>{% endif %}
+                    </div>
+                    {% if summary %}<p class="job-listing-card-grid__card-summary">{{ summary }}</p>{% endif %}
+                  </div>
+                  {% if slug %}
+                    <div class="job-listing-card-grid__card-action">
+                      <a href="{{ href }}" class="job-listing-card-grid__card-btn">
+                        {{ module.view_details_text }}
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </a>
+                    </div>
+                  {% endif %}
+                </div>
+              </article>
+            {% endfor %}
+          {% else %}
+            <div class="job-listing-card-grid__empty job-listing-card-grid__empty--no-data">
+              <div class="job-listing-card-grid__empty-icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="13" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2" stroke="currentColor" stroke-width="2"/></svg>
+              </div>
+              <h3 class="job-listing-card-grid__empty-title">{{ module.no_jobs_heading }}</h3>
+              <p class="job-listing-card-grid__empty-desc">{{ module.no_jobs_description }}</p>
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="job-listing-card-grid__empty job-listing-card-grid__empty--filtered" data-job-listing-empty hidden>
+          <div class="job-listing-card-grid__empty-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3 class="job-listing-card-grid__empty-title">{{ module.empty_heading }}</h3>
+          <p class="job-listing-card-grid__empty-desc">{{ module.empty_description }}</p>
+          <button class="job-listing-card-grid__empty-clear" type="button" data-job-listing-clear>{{ module.empty_clear_text }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="job-listing-filter__mobile-trigger" type="button" data-job-listing-mobile-open aria-haspopup="dialog">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    {{ module.mobile_filter_button_text }}
+    <span class="job-listing-filter__mobile-badge" data-job-listing-mobile-badge hidden></span>
+  </button>
+
+  <div class="job-listing-filter__mobile-overlay" data-job-listing-mobile-overlay hidden>
+    <div class="job-listing-filter__mobile-panel" role="dialog" aria-modal="true" aria-label="{{ module.mobile_filter_heading }}">
+      <div class="job-listing-filter__mobile-head">
+        <h3 class="job-listing-filter__mobile-title">{{ module.mobile_filter_heading }}</h3>
+        <button class="job-listing-filter__mobile-close" type="button" data-job-listing-mobile-close aria-label="Close filters">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="job-listing-filter__mobile-body" data-job-listing-mobile-body></div>
+      <button class="job-listing-filter__mobile-apply" type="button" data-job-listing-mobile-close>{{ module.mobile_view_results_text }}</button>
+    </div>
+  </div>
+</section>
+
+{% require_js %}
+  <script src="{{ get_asset_url('./module.js') }}" defer></script>
+{% end_require_js %}
+{% endif %}

@@ -1,0 +1,39 @@
+<section class="job-listing-culture"{% if module.section_id %} id="{{ module.section_id }}"{% endif %}>
+  <div class="job-listing-culture__wrap">
+    {% if module.culture_cards %}
+      <div class="job-listing-culture__grid">
+        {% for card in module.culture_cards %}
+          {% set grad_from = card.gradient_from.color|default('#194247') %}
+          {% set grad_to = card.gradient_to.color|default('#337077') %}
+          <article class="job-listing-culture__card">
+            <div class="job-listing-culture__card-bg">
+              {% if card.image.src %}
+                <img
+                  class="job-listing-culture__card-img"
+                  src="{{ card.image.src }}"
+                  alt="{{ card.image.alt|default(card.title)|escape_attr }}"
+                  loading="lazy"
+                  decoding="async"
+                >
+              {% endif %}
+              <div
+                class="job-listing-culture__card-gradient"
+                style="background: linear-gradient(135deg, {{ grad_from }}, {{ grad_to }});"
+                aria-hidden="true"
+              ></div>
+              <div class="job-listing-culture__card-vignette" aria-hidden="true"></div>
+            </div>
+            <div class="job-listing-culture__card-body">
+              {% if card.title %}
+                <h3 class="job-listing-culture__card-title">{{ card.title }}</h3>
+              {% endif %}
+              {% if card.description %}
+                <p class="job-listing-culture__card-desc">{{ card.description }}</p>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>

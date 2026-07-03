@@ -19,7 +19,7 @@
 
       <div class="home-footer__social" aria-label="Social links">
         {% for item in module.social %}
-          <a class="home-footer__socialBtn" href="{{ item.url.href }}" aria-label="{{ item.platform }}">
+          <a class="home-footer__socialBtn" href="{{ item.url.href }}" target="_blank" rel="noopener noreferrer" aria-label="{{ item.platform }}">
             {{ item.svg_icon }}
           </a>
         {% endfor %}

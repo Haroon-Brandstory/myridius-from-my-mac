@@ -1,0 +1,335 @@
+[ {
+  "id" : "hubdb_table_name",
+  "name" : "hubdb_table_name",
+  "label" : "HubDB Table Name",
+  "type" : "text",
+  "default" : "jobs_2026"
+}, {
+  "id" : "col_job_title",
+  "name" : "col_job_title",
+  "label" : "Job Title Column",
+  "type" : "text",
+  "default" : "job_title"
+}, {
+  "id" : "col_job_id",
+  "name" : "col_job_id",
+  "label" : "Job ID Column",
+  "type" : "text",
+  "default" : "job_id"
+}, {
+  "id" : "col_job_slug",
+  "name" : "col_job_slug",
+  "label" : "Job Slug Column",
+  "type" : "text",
+  "default" : "hs_path"
+}, {
+  "id" : "col_department",
+  "name" : "col_department",
+  "label" : "Department Column",
+  "type" : "text",
+  "default" : "department"
+}, {
+  "id" : "col_location",
+  "name" : "col_location",
+  "label" : "Location Column",
+  "type" : "text",
+  "default" : "location"
+}, {
+  "id" : "col_short_description",
+  "name" : "col_short_description",
+  "label" : "Short Description Column",
+  "type" : "text",
+  "default" : "short_description"
+}, {
+  "id" : "col_job_description",
+  "name" : "col_job_description",
+  "label" : "Job Description Column",
+  "type" : "text",
+  "default" : "job_description"
+}, {
+  "id" : "col_is_active",
+  "name" : "col_is_active",
+  "label" : "Is Active Column",
+  "type" : "text",
+  "default" : "is_active"
+}, {
+  "id" : "form_field",
+  "name" : "form_field",
+  "label" : "HubSpot Application Form",
+  "help_text" : "Create a HubSpot form using standard contact properties only (see module docs). Leave unmapped fields blank in Form Field Mapping.",
+  "required" : false,
+  "locked" : false,
+  "embed_versions" : [ "v2", "v4" ],
+  "type" : "form",
+  "display_width" : null,
+  "default" : {
+    "form_id" : "",
+    "response_type" : "inline_message",
+    "message" : "Thanks for applying.",
+    "form_type" : "HUBSPOT"
+  }
+}, {
+  "id" : "hs_portal_id",
+  "name" : "hs_portal_id",
+  "label" : "HubSpot Portal ID",
+  "type" : "text",
+  "default" : "5230018"
+}, {
+  "id" : "back_link_text",
+  "name" : "back_link_text",
+  "label" : "Back to Job Link Text",
+  "type" : "text",
+  "default" : "Back to Job Description"
+}, {
+  "id" : "careers_link_text",
+  "name" : "careers_link_text",
+  "label" : "Back to Careers Button Text",
+  "type" : "text",
+  "default" : "Back to Careers"
+}, {
+  "id" : "careers_link_url",
+  "name" : "careers_link_url",
+  "label" : "Back to Careers URL",
+  "supported_types" : [ "EXTERNAL", "CONTENT" ],
+  "type" : "url",
+  "default" : {
+    "href" : "/careers/jobs",
+    "type" : "EXTERNAL",
+    "content_id" : null
+  }
+}, {
+  "id" : "cancel_link_text",
+  "name" : "cancel_link_text",
+  "label" : "Cancel Link Text",
+  "type" : "text",
+  "default" : "Cancel Application"
+}, {
+  "id" : "role_overview_heading",
+  "name" : "role_overview_heading",
+  "label" : "Role Overview Heading",
+  "type" : "text",
+  "default" : "Role Overview"
+}, {
+  "id" : "resume_heading",
+  "name" : "resume_heading",
+  "label" : "Resume Section Heading",
+  "type" : "text",
+  "default" : "Upload Resume"
+}, {
+  "id" : "resume_drop_text",
+  "name" : "resume_drop_text",
+  "label" : "Resume Dropzone Text",
+  "type" : "text",
+  "default" : "Drag and drop your resume here"
+}, {
+  "id" : "resume_help_text",
+  "name" : "resume_help_text",
+  "label" : "Resume Help Text",
+  "type" : "text",
+  "default" : "Supported formats: PDF, DOC, DOCX (Max. 5MB)"
+}, {
+  "id" : "personal_heading",
+  "name" : "personal_heading",
+  "label" : "Personal Details Heading",
+  "type" : "text",
+  "default" : "Personal Details"
+}, {
+  "id" : "experience_heading",
+  "name" : "experience_heading",
+  "label" : "Professional Experience Heading",
+  "type" : "text",
+  "default" : "Professional Experience"
+}, {
+  "id" : "education_heading",
+  "name" : "education_heading",
+  "label" : "Education & Profiles Heading",
+  "type" : "text",
+  "default" : "Education & Profiles"
+}, {
+  "id" : "submit_button_text",
+  "name" : "submit_button_text",
+  "label" : "Submit Button Text",
+  "type" : "text",
+  "default" : "Submit My Application"
+}, {
+  "id" : "submit_loading_text",
+  "name" : "submit_loading_text",
+  "label" : "Submit Loading Text",
+  "type" : "text",
+  "default" : "Processing Application..."
+}, {
+  "id" : "success_heading",
+  "name" : "success_heading",
+  "label" : "Success Heading",
+  "type" : "text",
+  "default" : "Application Submitted!"
+}, {
+  "id" : "success_message",
+  "name" : "success_message",
+  "label" : "Success Message",
+  "type" : "text",
+  "default" : "Further details to access this application or review its status will be shared via email. Our recruitment team will reach out directly."
+}, {
+  "id" : "verified_badge_text",
+  "name" : "verified_badge_text",
+  "label" : "Verified Badge Text",
+  "type" : "text",
+  "default" : "Myridius Verified Application"
+}, {
+  "id" : "error_message",
+  "name" : "error_message",
+  "label" : "Error Message",
+  "type" : "text",
+  "default" : "Something went wrong. Please try again."
+}, {
+  "id" : "not_found_heading",
+  "name" : "not_found_heading",
+  "label" : "Job Not Found Heading",
+  "type" : "text",
+  "default" : "Role Not Found"
+}, {
+  "id" : "not_found_description",
+  "name" : "not_found_description",
+  "label" : "Job Not Found Description",
+  "type" : "text",
+  "default" : "This application link is invalid or the role is no longer available."
+}, {
+  "id" : "field_mapping",
+  "name" : "field_mapping",
+  "label" : "Form Field Mapping",
+  "children" : [ {
+    "id" : "hs_resume",
+    "name" : "hs_resume",
+    "label" : "Resume File Property",
+    "type" : "text",
+    "default" : "resume"
+  }, {
+    "id" : "hs_firstname",
+    "name" : "hs_firstname",
+    "label" : "First Name Property",
+    "help_text" : "Standard — already exists",
+    "type" : "text",
+    "default" : "firstname"
+  }, {
+    "id" : "hs_lastname",
+    "name" : "hs_lastname",
+    "label" : "Last Name Property",
+    "help_text" : "Standard — already exists",
+    "type" : "text",
+    "default" : "lastname"
+  }, {
+    "id" : "hs_email",
+    "name" : "hs_email",
+    "label" : "Email Property",
+    "help_text" : "Standard — already exists",
+    "type" : "text",
+    "default" : "email"
+  }, {
+    "id" : "hs_phone",
+    "name" : "hs_phone",
+    "label" : "Phone Property",
+    "help_text" : "Standard — already exists",
+    "type" : "text",
+    "default" : "phone"
+  }, {
+    "id" : "hs_gender",
+    "name" : "hs_gender",
+    "label" : "Gender Property",
+    "help_text" : "Admin must create",
+    "type" : "text",
+    "default" : "gender"
+  }, {
+    "id" : "hs_date_of_birth",
+    "name" : "hs_date_of_birth",
+    "label" : "Date of Birth Property",
+    "help_text" : "Admin must create",
+    "type" : "text",
+    "default" : "date_of_birth"
+  }, {
+    "id" : "hs_current_company",
+    "name" : "hs_current_company",
+    "label" : "Current Company Property",
+    "help_text" : "Reuses standard company property",
+    "type" : "text",
+    "default" : "company"
+  }, {
+    "id" : "hs_current_designation",
+    "name" : "hs_current_designation",
+    "label" : "Current Designation Property",
+    "help_text" : "Reuses standard jobtitle property",
+    "type" : "text",
+    "default" : "jobtitle"
+  }, {
+    "id" : "hs_total_experience",
+    "name" : "hs_total_experience",
+    "label" : "Total Experience Property",
+    "help_text" : "Admin must create",
+    "type" : "text",
+    "default" : "total_experience"
+  }, {
+    "id" : "hs_notice_period",
+    "name" : "hs_notice_period",
+    "label" : "Notice Period Property",
+    "help_text" : "Admin must create",
+    "type" : "text",
+    "default" : "notice_period"
+  }, {
+    "id" : "hs_current_ctc",
+    "name" : "hs_current_ctc",
+    "label" : "Current CTC Property",
+    "help_text" : "Admin must create",
+    "type" : "text",
+    "default" : "current_ctc"
+  }, {
+    "id" : "hs_expected_ctc",
+    "name" : "hs_expected_ctc",
+    "label" : "Expected CTC Property",
+    "help_text" : "Admin must create",
+    "type" : "text",
+    "default" : "expected_ctc"
+  }, {
+    "id" : "hs_qualification",
+    "name" : "hs_qualification",
+    "label" : "Qualification Property",
+    "help_text" : "Admin must create",
+    "type" : "text",
+    "default" : "highest_qualification"
+  }, {
+    "id" : "hs_linkedin",
+    "name" : "hs_linkedin",
+    "label" : "LinkedIn Property",
+    "help_text" : "Reuses standard linkedinbio if available",
+    "type" : "text",
+    "default" : "linkedinbio"
+  }, {
+    "id" : "hs_portfolio",
+    "name" : "hs_portfolio",
+    "label" : "Portfolio Property",
+    "help_text" : "Admin must create",
+    "type" : "text",
+    "default" : "portfolio_url"
+  }, {
+    "id" : "hs_job_title",
+    "name" : "hs_job_title",
+    "label" : "Job Title Applied Property",
+    "help_text" : "Admin must create (hidden auto-fill)",
+    "type" : "text",
+    "default" : "job_title_applied"
+  }, {
+    "id" : "hs_job_id",
+    "name" : "hs_job_id",
+    "label" : "Job ID Applied Property",
+    "help_text" : "Admin must create (hidden auto-fill)",
+    "type" : "text",
+    "default" : "job_id_applied"
+  }, {
+    "id" : "hs_job_slug",
+    "name" : "hs_job_slug",
+    "label" : "Job Slug Applied Property",
+    "help_text" : "Admin must create (hidden auto-fill)",
+    "type" : "text",
+    "default" : "job_slug_applied"
+  } ],
+  "type" : "group",
+  "default" : { }
+} ]

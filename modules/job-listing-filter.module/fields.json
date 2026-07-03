@@ -1,0 +1,114 @@
+[ {
+  "id" : "hubdb_table_name",
+  "name" : "hubdb_table_name",
+  "label" : "HubDB Table Name",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "jobs_2026",
+  "help_text" : "Immutable HubDB table name (e.g. jobs)."
+}, {
+  "id" : "col_department",
+  "name" : "col_department",
+  "label" : "Department Column",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "department"
+}, {
+  "id" : "col_location",
+  "name" : "col_location",
+  "label" : "Location Column",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "location"
+}, {
+  "id" : "col_job_type",
+  "name" : "col_job_type",
+  "label" : "Job Type Column",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "job_type"
+}, {
+  "id" : "col_experience",
+  "name" : "col_experience",
+  "label" : "Experience Column",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "experience"
+}, {
+  "id" : "col_is_active",
+  "name" : "col_is_active",
+  "label" : "Is Active Column",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "is_active"
+}, {
+  "id" : "label_department",
+  "name" : "label_department",
+  "label" : "Department Filter Label",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "Category"
+}, {
+  "id" : "label_job_type",
+  "name" : "label_job_type",
+  "label" : "Job Type Filter Label",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "Employment Type"
+}, {
+  "id" : "label_experience",
+  "name" : "label_experience",
+  "label" : "Experience Filter Label",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "Experience Level"
+}, {
+  "id" : "label_location",
+  "name" : "label_location",
+  "label" : "Location Filter Label",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "Location"
+}, {
+  "id" : "clear_filters_text",
+  "name" : "clear_filters_text",
+  "label" : "Clear Filters Text",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "Clear all filters"
+}, {
+  "id" : "mobile_filter_button_text",
+  "name" : "mobile_filter_button_text",
+  "label" : "Mobile Filter Button Text",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "Filters"
+}, {
+  "id" : "mobile_filter_heading",
+  "name" : "mobile_filter_heading",
+  "label" : "Mobile Filter Panel Heading",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "Filter Jobs"
+}, {
+  "id" : "mobile_view_results_text",
+  "name" : "mobile_view_results_text",
+  "label" : "Mobile View Results Text",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "View Results"
+} ]

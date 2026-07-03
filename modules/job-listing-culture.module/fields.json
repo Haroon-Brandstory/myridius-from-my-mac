@@ -1,0 +1,123 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "job-listing-culture"
+}, {
+  "id" : "culture_cards",
+  "name" : "culture_cards",
+  "label" : "Culture Cards",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 0,
+    "max" : 12,
+    "sorting_label_field" : "title",
+    "default" : 9
+  },
+  "children" : [ {
+    "id" : "culture_cards.title",
+    "name" : "title",
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "type" : "text",
+    "default" : "Software Engineering & Platforms"
+  }, {
+    "id" : "culture_cards.description",
+    "name" : "description",
+    "label" : "Description",
+    "required" : false,
+    "locked" : false,
+    "type" : "text",
+    "default" : "Develops reliable software using engineering rigor and AI assistance."
+  }, {
+    "id" : "culture_cards.image",
+    "name" : "image",
+    "label" : "Background Image",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : true,
+    "type" : "image",
+    "default" : {
+      "size_type" : "auto",
+      "src" : "",
+      "alt" : "",
+      "loading" : "lazy"
+    }
+  }, {
+    "id" : "culture_cards.gradient_from",
+    "name" : "gradient_from",
+    "label" : "Gradient From Color",
+    "required" : false,
+    "locked" : false,
+    "type" : "color",
+    "default" : {
+      "color" : "#194247",
+      "opacity" : 100
+    }
+  }, {
+    "id" : "culture_cards.gradient_to",
+    "name" : "gradient_to",
+    "label" : "Gradient To Color",
+    "required" : false,
+    "locked" : false,
+    "type" : "color",
+    "default" : {
+      "color" : "#2d5a5f",
+      "opacity" : 100
+    }
+  } ],
+  "type" : "group",
+  "default" : [ {
+    "title" : "Data, AI & Analytics Engineering",
+    "description" : "Builds data platforms, analytics, and AI-powered insights.",
+    "gradient_from" : { "color" : "#194247", "opacity" : 100 },
+    "gradient_to" : { "color" : "#2d5a5f", "opacity" : 100 }
+  }, {
+    "title" : "Application Support & Reliability",
+    "description" : "Stabilizes applications using automation, AI assistance, and responsive support.",
+    "gradient_from" : { "color" : "#2d5a5f", "opacity" : 100 },
+    "gradient_to" : { "color" : "#427277", "opacity" : 100 }
+  }, {
+    "title" : "Architecture & Technical Product",
+    "description" : "Designs scalable systems and products with practical AI adoption.",
+    "gradient_from" : { "color" : "#427277", "opacity" : 100 },
+    "gradient_to" : { "color" : "#578a8f", "opacity" : 100 }
+  }, {
+    "title" : "Consulting & Business Analysis",
+    "description" : "Solves business problems through analysis and AI-informed recommendations.",
+    "gradient_from" : { "color" : "#194247", "opacity" : 100 },
+    "gradient_to" : { "color" : "#427277", "opacity" : 100 }
+  }, {
+    "title" : "Corporate Functions & Operations",
+    "description" : "Enables business operations through efficient processes and responsible AI use.",
+    "gradient_from" : { "color" : "#2d5a5f", "opacity" : 100 },
+    "gradient_to" : { "color" : "#578a8f", "opacity" : 100 }
+  }, {
+    "title" : "Delivery & Program Leadership",
+    "description" : "Drives delivery outcomes with governance, coordination, and AI-enabled visibility.",
+    "gradient_from" : { "color" : "#427277", "opacity" : 100 },
+    "gradient_to" : { "color" : "#194247", "opacity" : 100 }
+  }, {
+    "title" : "Quality Engineering & Assurance",
+    "description" : "Improves quality through testing, automation, and AI-assisted assurance.",
+    "gradient_from" : { "color" : "#578a8f", "opacity" : 100 },
+    "gradient_to" : { "color" : "#2d5a5f", "opacity" : 100 }
+  }, {
+    "title" : "Sales & Growth",
+    "description" : "Builds client growth through relationships, insight, and AI-enabled selling.",
+    "gradient_from" : { "color" : "#194247", "opacity" : 100 },
+    "gradient_to" : { "color" : "#578a8f", "opacity" : 100 }
+  }, {
+    "title" : "Software Engineering & Platforms",
+    "description" : "Develops reliable software using engineering rigor and AI assistance.",
+    "gradient_from" : { "color" : "#2d5a5f", "opacity" : 100 },
+    "gradient_to" : { "color" : "#427277", "opacity" : 100 }
+  } ]
+} ]

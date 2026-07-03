@@ -1,0 +1,119 @@
+.job-listing-careers-hero {
+  background: #0c2226;
+  color: #fff;
+  padding: 128px 0 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.job-listing-careers-hero__wrap {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter) 96px;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+}
+
+.job-listing-careers-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 48px;
+}
+
+.job-listing-careers-hero__badge-line {
+  width: 24px;
+  height: 2px;
+  background: #66ff99;
+  flex-shrink: 0;
+}
+
+.job-listing-careers-hero__badge-text {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #66ff99;
+}
+
+.job-listing-careers-hero__heading {
+  margin: 0 0 48px;
+  max-width: 56rem;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.job-listing-careers-hero__row {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+@media (min-width: 768px) {
+  .job-listing-careers-hero__row {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 48px;
+  }
+}
+
+.job-listing-careers-hero__description {
+  max-width: 42rem;
+  font-size: 18px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.job-listing-careers-hero__description p {
+  margin: 0;
+}
+
+.job-listing-careers-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 40px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 9999px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.job-listing-careers-hero__cta:hover {
+  background: #fff;
+  color: #0c2226;
+}
+
+.job-listing-careers-hero__cta svg {
+  transition: transform 0.3s ease;
+}
+
+.job-listing-careers-hero__cta:hover svg {
+  transform: translateX(4px);
+}
+
+@media (max-width: 767px) {
+  .job-listing-careers-hero {
+    padding-top: 96px;
+  }
+
+  .job-listing-careers-hero__heading {
+    font-size: 36px;
+  }
+
+  .job-listing-careers-hero__cta {
+    width: 100%;
+    justify-content: center;
+    white-space: normal;
+  }
+}

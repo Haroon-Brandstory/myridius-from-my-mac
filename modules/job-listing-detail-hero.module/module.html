@@ -1,0 +1,136 @@
+{% include "../../templates/partials/job-listing-route.html" %}
+{% if is_job_detail %}
+{% set table_name = module.hubdb_table_name|default('jobs_2026')|trim %}
+{% set col_title = module.col_job_title|default('job_title')|trim %}
+{% set col_job_id = module.col_job_id|default('job_id')|trim %}
+{% set col_slug = module.col_job_slug|default('hs_path')|trim %}
+{% set col_department = module.col_department|default('department')|trim %}
+{% set col_is_active = module.col_is_active|default('is_active')|trim %}
+{% set col_apply = module.col_apply_url|default('apply_url')|trim %}
+
+{% macro job_cell(row, col_key) -%}
+  {%- set v = row[col_key] if col_key and row[col_key] is defined else '' -%}
+  {%- if v is iterable and v is not string -%}
+    {%- set ns = namespace(labels=[]) -%}
+    {%- for item in v -%}
+      {%- if item.label is defined and item.label -%}
+        {%- set ns.labels = ns.labels + [item.label|string|trim] -%}
+      {%- elif item.name is defined and item.name -%}
+        {%- set ns.labels = ns.labels + [item.name|string|trim] -%}
+      {%- elif item -%}
+        {%- set ns.labels = ns.labels + [item|string|trim] -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {{- ns.labels|join(', ') -}}
+  {%- elif v.label is defined and v.label -%}
+    {{- v.label|string|trim -}}
+  {%- elif v.name is defined and v.name -%}
+    {{- v.name|string|trim -}}
+  {%- else -%}
+    {{- v|default('')|string|trim -}}
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro job_is_active(row) -%}
+  {%- if not col_is_active or row[col_is_active] is not defined -%}
+    false
+  {%- else -%}
+    {%- set val = row[col_is_active]|string|lower|trim -%}
+    {%- if val in ['1', 'true', 'yes'] -%}true{%- else -%}false{%- endif -%}
+  {%- endif -%}
+{%- endmacro %}
+
+{% set job = dynamic_page_hubdb_row %}
+{% if not job %}
+  {% set path_slug = request.path|split('/')|last %}
+  {% if path_slug and path_slug != 'jobs' %}
+    {% set slug_rows = hubdb_table_rows(table_name, 'hs_path=' ~ path_slug ~ '&limit=1') %}
+    {% if slug_rows|length == 0 and col_slug %}
+      {% set slug_rows = hubdb_table_rows(table_name, col_slug ~ '=' ~ path_slug ~ '&limit=1') %}
+    {% endif %}
+    {% if slug_rows|length > 0 %}
+      {% set job = slug_rows[0] %}
+    {% endif %}
+  {% endif %}
+{% endif %}
+
+{% if job and job_is_active(job) == 'false' %}
+  {% set job = none %}
+{% endif %}
+
+{% if job %}
+  {% set title = job_cell(job, col_title) %}
+  {% set job_id = job_cell(job, col_job_id) %}
+  {% set slug = job_cell(job, col_slug) %}
+  {% set badge_id = job_id if job_id else slug %}
+  {% set dept = job_cell(job, col_department) %}
+  {% set apply_url = job_cell(job, col_apply) %}
+  {% set path_slug = '' %}
+  {% if job.hs_path is defined and job.hs_path %}
+    {% set path_slug = job.hs_path|string|trim %}
+  {% elif slug %}
+    {% set path_slug = slug %}
+  {% endif %}
+  {% set apply_href = apply_url %}
+  {% if not apply_href and path_slug %}
+    {% if content.absolute_url %}
+      {% set apply_href = content.absolute_url ~ '?apply=1' %}
+    {% else %}
+      {% set apply_base = module.apply_form_base_url.href|default('/careers/jobs', true)|trim|regex_replace('/$', '') %}
+      {% set apply_href = apply_base ~ '/' ~ path_slug ~ '?apply=1' %}
+    {% endif %}
+  {% endif %}
+  {% if not apply_href and module.fallback_apply_url.href %}
+    {% set apply_href = module.fallback_apply_url.href %}
+  {% endif %}
+  {% set apply_is_external = apply_href is starting_with 'http' and apply_href is not containing request.domain %}
+  {% set apply_new_tab = module.open_apply_in_new_tab or apply_is_external %}
+
+  <section class="job-listing-detail-hero">
+    <div class="job-listing-detail-hero__wrap">
+      <div class="job-listing-detail-hero__left">
+        {% if module.back_link_url.href %}
+          <a class="job-listing-detail-hero__back" href="{{ module.back_link_url.href }}" aria-label="{{ module.back_link_text }}">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        {% endif %}
+        <div class="job-listing-detail-hero__info">
+          <div class="job-listing-detail-hero__meta">
+            {% if badge_id %}
+              <span class="job-listing-detail-hero__slug">{{ badge_id|upper }}</span>
+            {% endif %}
+            {% if dept %}
+              <span class="job-listing-detail-hero__dept">{{ dept }}</span>
+            {% endif %}
+          </div>
+          {% if title %}
+            <h1 class="job-listing-detail-hero__title">{{ title }}</h1>
+          {% endif %}
+        </div>
+      </div>
+      {% if apply_href %}
+        <a class="job-listing-detail-hero__apply" href="{{ apply_href }}"{% if apply_new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}>
+          {{ module.apply_button_text }}
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      {% endif %}
+    </div>
+  </section>
+{% else %}
+  {% set path_slug = request.path|split('/')|last %}
+  {% if path_slug and path_slug != 'jobs' %}
+  <section class="job-listing-detail-hero job-listing-detail-hero--not-found">
+    <div class="job-listing-detail-hero__not-found">
+      <div class="job-listing-detail-hero__not-found-icon" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="13" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2" stroke="currentColor" stroke-width="2"/></svg>
+      </div>
+      <h1 class="job-listing-detail-hero__not-found-title">{{ module.not_found_heading }}</h1>
+      <p class="job-listing-detail-hero__not-found-desc">{{ module.not_found_description }}</p>
+      {% if module.back_link_url.href %}
+        <a class="job-listing-detail-hero__not-found-btn" href="{{ module.back_link_url.href }}">{{ module.not_found_cta_text }}</a>
+      {% endif %}
+    </div>
+  </section>
+  {% endif %}
+{% endif %}
+{% endif %}

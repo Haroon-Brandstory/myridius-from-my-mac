@@ -1,0 +1,34 @@
+<section class="job-listing-careers-hero"{% if module.section_id %} id="{{ module.section_id }}"{% endif %}>
+  <div class="job-listing-careers-hero__wrap">
+    <div class="job-listing-careers-hero__badge">
+      <span class="job-listing-careers-hero__badge-line" aria-hidden="true"></span>
+      <span class="job-listing-careers-hero__badge-text">{{ module.badge_text }}</span>
+    </div>
+
+    <div class="job-listing-careers-hero__content">
+      {% if module.heading %}
+        <h1 class="job-listing-careers-hero__heading">{{ module.heading }}</h1>
+      {% endif %}
+
+      <div class="job-listing-careers-hero__row">
+        {% if module.description %}
+          <div class="job-listing-careers-hero__description">{{ module.description }}</div>
+        {% endif %}
+
+        {% if module.cta_url.href %}
+          <a
+            class="job-listing-careers-hero__cta"
+            href="{{ module.cta_url.href }}"
+            {% if module.cta_url.open_in_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}
+          >
+            <span>{{ module.cta_text }}</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,342 @@
+{% include "../../templates/partials/job-listing-route.html" %}
+{% if is_job_apply %}
+{% set table_name = module.hubdb_table_name|default('jobs_2026')|trim %}
+{% set col_title = module.col_job_title|default('job_title')|trim %}
+{% set col_job_id = module.col_job_id|default('job_id')|trim %}
+{% set col_slug = module.col_job_slug|default('hs_path')|trim %}
+{% set col_department = module.col_department|default('department')|trim %}
+{% set col_location = module.col_location|default('location')|trim %}
+{% set col_short = module.col_short_description|default('short_description')|trim %}
+{% set col_description = module.col_job_description|default('job_description')|trim %}
+{% set col_is_active = module.col_is_active|default('is_active')|trim %}
+{% set fm = module.field_mapping %}
+{% set hs_portal_id = module.hs_portal_id|default('5230018')|trim %}
+{% set hs_form_guid = module.form_field.form_id if module.form_field and module.form_field.form_id else '' %}
+{% set job_detail_url = content.absolute_url|default(path_clean|regex_replace('/apply$', ''), true) %}
+{% if is_job_apply and apply_query in ['1', 'true', 'yes'] %}
+  {% set job_detail_url = path_clean %}
+{% endif %}
+
+{% macro job_cell(row, col_key) -%}
+  {%- set v = row[col_key] if col_key and row[col_key] is defined else '' -%}
+  {%- if v is iterable and v is not string -%}
+    {%- set ns = namespace(labels=[]) -%}
+    {%- for item in v -%}
+      {%- if item.label is defined and item.label -%}
+        {%- set ns.labels = ns.labels + [item.label|string|trim] -%}
+      {%- elif item.name is defined and item.name -%}
+        {%- set ns.labels = ns.labels + [item.name|string|trim] -%}
+      {%- elif item -%}
+        {%- set ns.labels = ns.labels + [item|string|trim] -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {{- ns.labels|join(', ') -}}
+  {%- elif v.label is defined and v.label -%}
+    {{- v.label|string|trim -}}
+  {%- elif v.name is defined and v.name -%}
+    {{- v.name|string|trim -}}
+  {%- else -%}
+    {{- v|default('')|string|trim -}}
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro job_richtext(row, col_key) -%}
+  {%- set v = row[col_key] if col_key and row[col_key] is defined else '' -%}
+  {%- if v -%}{{ v }}{%- endif -%}
+{%- endmacro %}
+
+{% macro job_is_active(row) -%}
+  {%- if not col_is_active or row[col_is_active] is not defined -%}
+    false
+  {%- else -%}
+    {%- set val = row[col_is_active]|string|lower|trim -%}
+    {%- if val in ['1', 'true', 'yes'] -%}true{%- else -%}false{%- endif -%}
+  {%- endif -%}
+{%- endmacro %}
+
+{% set job = dynamic_page_hubdb_row %}
+{% if not job and apply_slug %}
+  {% set slug_rows = hubdb_table_rows(table_name, 'hs_path=' ~ apply_slug ~ '&limit=1') %}
+  {% if slug_rows|length == 0 and col_slug %}
+    {% set slug_rows = hubdb_table_rows(table_name, col_slug ~ '=' ~ apply_slug ~ '&limit=1') %}
+  {% endif %}
+  {% if slug_rows|length > 0 %}
+    {% set job = slug_rows[0] %}
+  {% endif %}
+{% endif %}
+
+{% if job and job_is_active(job) == 'false' %}
+  {% set job = none %}
+{% endif %}
+
+{% if job %}
+  {% set title = job_cell(job, col_title) %}
+  {% set job_id = job_cell(job, col_job_id) %}
+  {% set slug = apply_slug if apply_slug else job_cell(job, col_slug) %}
+  {% set badge_id = job_id if job_id else slug %}
+  {% set dept = job_cell(job, col_department) %}
+  {% set loc = job_cell(job, col_location) %}
+  {% set summary = job_cell(job, col_short) %}
+  {% set description = job_richtext(job, col_description) %}
+  {% set summary_text = summary if summary else description|striptags|truncate(160, true, '...') %}
+
+  <div
+    class="job-listing-apply-form"
+    data-job-listing-apply-form
+    data-portal-id="{{ hs_portal_id|escape_attr }}"
+    data-form-guid="{{ hs_form_guid|escape_attr }}"
+    data-job-title="{{ title|escape_attr }}"
+    data-job-id="{{ badge_id|escape_attr }}"
+    data-job-slug="{{ slug|escape_attr }}"
+    data-submit-text="{{ module.submit_button_text|escape_attr }}"
+    data-loading-text="{{ module.submit_loading_text|escape_attr }}"
+    data-error-message="{{ module.error_message|escape_attr }}"
+    data-field-map="{{ {
+      'resume': fm.hs_resume|default('resume')|trim,
+      'firstname': fm.hs_firstname|default('firstname')|trim,
+      'lastname': fm.hs_lastname|default('lastname')|trim,
+      'email': fm.hs_email|default('email')|trim,
+      'phone': fm.hs_phone|default('phone')|trim,
+      'gender': fm.hs_gender|default('gender')|trim,
+      'date_of_birth': fm.hs_date_of_birth|default('date_of_birth')|trim,
+      'current_company': fm.hs_current_company|default('company')|trim,
+      'current_designation': fm.hs_current_designation|default('jobtitle')|trim,
+      'total_experience': fm.hs_total_experience|default('total_experience')|trim,
+      'notice_period': fm.hs_notice_period|default('notice_period')|trim,
+      'current_ctc': fm.hs_current_ctc|default('current_ctc')|trim,
+      'expected_ctc': fm.hs_expected_ctc|default('expected_ctc')|trim,
+      'highest_qualification': fm.hs_qualification|default('highest_qualification')|trim,
+      'linkedin_url': fm.hs_linkedin|default('linkedinbio')|trim,
+      'portfolio_url': fm.hs_portfolio|default('portfolio_url')|trim,
+      'job_title': fm.hs_job_title|default('job_title_applied')|trim,
+      'job_id': fm.hs_job_id|default('job_id_applied')|trim,
+      'job_slug': fm.hs_job_slug|default('job_slug_applied')|trim
+    }|tojson|escape_attr }}"
+  >
+    <aside class="job-listing-apply-form__sidebar">
+      <a class="job-listing-apply-form__back" href="{{ job_detail_url }}">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        {{ module.back_link_text }}
+      </a>
+
+      <div class="job-listing-apply-form__context">
+        {% if badge_id %}
+          <span class="job-listing-apply-form__badge">ID: {{ badge_id|upper }}</span>
+        {% endif %}
+        <h1 class="job-listing-apply-form__title">Apply for {{ title }}</h1>
+        <div class="job-listing-apply-form__meta">
+          {% if loc %}
+            <p class="job-listing-apply-form__meta-item"><span class="job-listing-apply-form__dot" aria-hidden="true"></span>{{ loc }}</p>
+          {% endif %}
+          {% if dept %}
+            <p class="job-listing-apply-form__meta-item"><span class="job-listing-apply-form__dot" aria-hidden="true"></span>{{ dept }}</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="job-listing-apply-form__overview" data-job-apply-overview>
+        <button class="job-listing-apply-form__overview-toggle" type="button" data-job-apply-overview-toggle aria-expanded="false">
+          <span>{{ module.role_overview_heading }}</span>
+          <svg class="job-listing-apply-form__chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="job-listing-apply-form__overview-preview" data-job-apply-overview-preview>{{ summary_text }}</div>
+        <div class="job-listing-apply-form__overview-panel" data-job-apply-overview-panel hidden>
+          <div class="job-listing-apply-form__overview-body">
+            {% if description %}
+              {{ description }}
+            {% else %}
+              <p>{{ summary_text }}</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="job-listing-apply-form__main">
+      <div class="job-listing-apply-form__panel">
+        <div class="job-listing-apply-form__success" data-job-apply-success hidden>
+          <div class="job-listing-apply-form__success-icon" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M8 12l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h2 class="job-listing-apply-form__success-heading">{{ module.success_heading }}</h2>
+          <p class="job-listing-apply-form__success-text">
+            Your application for the <strong>{{ title }}</strong> position has been received. {{ module.success_message }}
+          </p>
+          <a class="job-listing-apply-form__success-btn" href="{{ module.careers_link_url.href|default('/careers/jobs', true) }}">
+            {{ module.careers_link_text }}
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <p class="job-listing-apply-form__verified">
+            <svg class="lucide lucide-shield-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+            {{ module.verified_badge_text }}
+          </p>
+        </div>
+
+        <form class="job-listing-apply-form__form" data-job-apply-form novalidate>
+          <section class="job-listing-apply-form__section">
+            <h2 class="job-listing-apply-form__section-title">{{ module.resume_heading }} *</h2>
+            <div class="job-listing-apply-form__field job-listing-apply-form__field--full">
+              <div class="job-listing-apply-form__dropzone" data-job-apply-dropzone data-job-apply-required="resume" role="button" tabindex="0" aria-label="Upload resume">
+                <input class="job-listing-apply-form__file-input" type="file" data-job-apply-file accept=".pdf,.doc,.docx" hidden>
+                <div class="job-listing-apply-form__dropzone-empty" data-job-apply-file-empty>
+                  <div class="job-listing-apply-form__upload-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 16V4M12 4l-4 4M12 4l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v1a3 3 0 003 3h10a3 3 0 003-3v-1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  </div>
+                  <p class="job-listing-apply-form__dropzone-title">{{ module.resume_drop_text }}</p>
+                  <p class="job-listing-apply-form__dropzone-help">{{ module.resume_help_text }}</p>
+                </div>
+                <div class="job-listing-apply-form__dropzone-file" data-job-apply-file-selected>
+                  <div class="job-listing-apply-form__file-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="currentColor" stroke-width="2"/><path d="M14 2v6h6" stroke="currentColor" stroke-width="2"/></svg>
+                  </div>
+                  <div class="job-listing-apply-form__file-meta">
+                    <p class="job-listing-apply-form__file-name" data-job-apply-file-name></p>
+                    <p class="job-listing-apply-form__file-size" data-job-apply-file-size></p>
+                  </div>
+                  <button class="job-listing-apply-form__file-remove" type="button" data-job-apply-file-remove aria-label="Remove file">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  </button>
+                </div>
+              </div>
+              <p class="job-listing-apply-form__field-error" data-job-apply-error-for="resume" hidden role="alert"></p>
+            </div>
+          </section>
+
+          <section class="job-listing-apply-form__section">
+            <div class="job-listing-apply-form__section-head">
+              <span class="job-listing-apply-form__section-accent" aria-hidden="true"></span>
+              <h2 class="job-listing-apply-form__section-title">{{ module.personal_heading }}</h2>
+            </div>
+            <div class="job-listing-apply-form__grid">
+              <div class="job-listing-apply-form__field">
+                <label class="job-listing-apply-form__label" for="job-apply-firstname">First Name *</label>
+                <input class="job-listing-apply-form__input" id="job-apply-firstname" type="text" data-job-apply-field="firstname" data-job-apply-required="true" placeholder="John">
+                <p class="job-listing-apply-form__field-error" data-job-apply-error-for="firstname" hidden role="alert"></p>
+              </div>
+              <div class="job-listing-apply-form__field">
+                <label class="job-listing-apply-form__label" for="job-apply-lastname">Last Name *</label>
+                <input class="job-listing-apply-form__input" id="job-apply-lastname" type="text" data-job-apply-field="lastname" data-job-apply-required="true" placeholder="Doe">
+                <p class="job-listing-apply-form__field-error" data-job-apply-error-for="lastname" hidden role="alert"></p>
+              </div>
+              <div class="job-listing-apply-form__field">
+                <label class="job-listing-apply-form__label" for="job-apply-email">Email Address *</label>
+                <input class="job-listing-apply-form__input" id="job-apply-email" type="email" data-job-apply-field="email" data-job-apply-required="true" placeholder="john.doe@example.com">
+                <p class="job-listing-apply-form__field-error" data-job-apply-error-for="email" hidden role="alert"></p>
+              </div>
+              <div class="job-listing-apply-form__field">
+                <label class="job-listing-apply-form__label" for="job-apply-phone">Phone Number *</label>
+                <input class="job-listing-apply-form__input" id="job-apply-phone" type="tel" data-job-apply-field="phone" data-job-apply-required="true" placeholder="+91 98765 43210">
+                <p class="job-listing-apply-form__field-error" data-job-apply-error-for="phone" hidden role="alert"></p>
+              </div>
+              <div class="job-listing-apply-form__field">
+                <label class="job-listing-apply-form__label" for="job-apply-gender">Gender *</label>
+                <select class="job-listing-apply-form__input job-listing-apply-form__select" id="job-apply-gender" data-job-apply-field="gender" data-job-apply-required="true">
+                  <option value="">Select Gender</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="other">Other</option>
+                  <option value="prefer-not-to-say">Prefer not to say</option>
+                </select>
+                <p class="job-listing-apply-form__field-error" data-job-apply-error-for="gender" hidden role="alert"></p>
+              </div>
+              <div class="job-listing-apply-form__field">
+                <label class="job-listing-apply-form__label" for="job-apply-dob">Date of Birth *</label>
+                <input class="job-listing-apply-form__input" id="job-apply-dob" type="date" data-job-apply-field="date_of_birth" data-job-apply-required="true">
+                <p class="job-listing-apply-form__field-error" data-job-apply-error-for="date_of_birth" hidden role="alert"></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="job-listing-apply-form__section">
+            <div class="job-listing-apply-form__section-head">
+              <span class="job-listing-apply-form__section-accent" aria-hidden="true"></span>
+              <h2 class="job-listing-apply-form__section-title">{{ module.experience_heading }}</h2>
+            </div>
+            <div class="job-listing-apply-form__grid">
+              <div class="job-listing-apply-form__field">
+                <label class="job-listing-apply-form__label" for="job-apply-company">Current Company</label>
+                <input class="job-listing-apply-form__input" id="job-apply-company" type="text" data-job-apply-field="current_company" placeholder="Enter current company">
+              </div>
+              <div class="job-listing-apply-form__field">
+                <label class="job-listing-apply-form__label" for="job-apply-designation">Current Designation</label>
+                <input class="job-listing-apply-form__input" id="job-apply-designation" type="text" data-job-apply-field="current_designation" placeholder="Enter current role">
+              </div>
+              <div class="job-listing-apply-form__field">
+                <label class="job-listing-apply-form__label" for="job-apply-experience">Total Experience (Years) *</label>
+                <input class="job-listing-apply-form__input" id="job-apply-experience" type="number" step="0.1" min="0" data-job-apply-field="total_experience" data-job-apply-required="true" placeholder="e.g. 5.5">
+                <p class="job-listing-apply-form__field-error" data-job-apply-error-for="total_experience" hidden role="alert"></p>
+              </div>
+              <div class="job-listing-apply-form__field">
+                <label class="job-listing-apply-form__label" for="job-apply-notice">Notice Period (Days) *</label>
+                <input class="job-listing-apply-form__input" id="job-apply-notice" type="number" min="0" step="1" data-job-apply-field="notice_period" data-job-apply-required="true" placeholder="e.g. 30">
+                <p class="job-listing-apply-form__field-error" data-job-apply-error-for="notice_period" hidden role="alert"></p>
+              </div>
+              <div class="job-listing-apply-form__field">
+                <label class="job-listing-apply-form__label" for="job-apply-current-ctc">Current CTC (LPA) *</label>
+                <input class="job-listing-apply-form__input" id="job-apply-current-ctc" type="number" step="0.01" min="0" data-job-apply-field="current_ctc" data-job-apply-required="true" placeholder="e.g. 12.5">
+                <p class="job-listing-apply-form__field-error" data-job-apply-error-for="current_ctc" hidden role="alert"></p>
+              </div>
+              <div class="job-listing-apply-form__field">
+                <label class="job-listing-apply-form__label" for="job-apply-expected-ctc">Expected CTC (LPA) *</label>
+                <input class="job-listing-apply-form__input" id="job-apply-expected-ctc" type="number" step="0.01" min="0" data-job-apply-field="expected_ctc" data-job-apply-required="true" placeholder="e.g. 15.0">
+                <p class="job-listing-apply-form__field-error" data-job-apply-error-for="expected_ctc" hidden role="alert"></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="job-listing-apply-form__section">
+            <div class="job-listing-apply-form__section-head">
+              <span class="job-listing-apply-form__section-accent" aria-hidden="true"></span>
+              <h2 class="job-listing-apply-form__section-title">{{ module.education_heading }}</h2>
+            </div>
+            <div class="job-listing-apply-form__grid">
+              <div class="job-listing-apply-form__field job-listing-apply-form__field--full">
+                <label class="job-listing-apply-form__label" for="job-apply-qualification">Highest Qualification *</label>
+                <select class="job-listing-apply-form__input job-listing-apply-form__select" id="job-apply-qualification" data-job-apply-field="highest_qualification" data-job-apply-required="true">
+                  <option value="">Select Qualification</option>
+                  <option value="bachelors">Bachelor's Degree</option>
+                  <option value="masters">Master's Degree</option>
+                  <option value="doctorate">Doctorate (PhD)</option>
+                  <option value="diploma">Diploma</option>
+                  <option value="other">Other</option>
+                </select>
+                <p class="job-listing-apply-form__field-error" data-job-apply-error-for="highest_qualification" hidden role="alert"></p>
+              </div>
+              <div class="job-listing-apply-form__field">
+                <label class="job-listing-apply-form__label" for="job-apply-linkedin">LinkedIn Profile URL</label>
+                <input class="job-listing-apply-form__input" id="job-apply-linkedin" type="url" data-job-apply-field="linkedin_url" placeholder="https://linkedin.com/in/...">
+              </div>
+              <div class="job-listing-apply-form__field">
+                <label class="job-listing-apply-form__label" for="job-apply-portfolio">Portfolio / GitHub URL</label>
+                <input class="job-listing-apply-form__input" id="job-apply-portfolio" type="url" data-job-apply-field="portfolio_url" placeholder="https://...">
+              </div>
+            </div>
+          </section>
+
+          <div class="job-listing-apply-form__actions">
+            <a class="job-listing-apply-form__cancel" href="{{ job_detail_url }}">{{ module.cancel_link_text }}</a>
+            <button class="job-listing-apply-form__submit" type="submit" data-job-apply-submit>
+              <span data-job-apply-submit-text>{{ module.submit_button_text }}</span>
+              <span class="job-listing-apply-form__spinner" data-job-apply-spinner hidden aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <p class="job-listing-apply-form__error" data-job-apply-error hidden role="alert"></p>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  {% require_js %}
+    <script src="{{ get_asset_url('./module.js') }}" defer></script>
+  {% end_require_js %}
+{% else %}
+  <section class="job-listing-apply-form job-listing-apply-form--not-found">
+    <div class="job-listing-apply-form__not-found">
+      <h1>{{ module.not_found_heading }}</h1>
+      <p>{{ module.not_found_description }}</p>
+      <a href="{{ module.careers_link_url.href|default('/careers/jobs', true) }}">{{ module.careers_link_text }}</a>
+    </div>
+  </section>
+{% endif %}
+{% endif %}

@@ -1,0 +1,144 @@
+[ {
+  "id" : "hubdb_table_name",
+  "name" : "hubdb_table_name",
+  "label" : "HubDB Table Name",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "jobs_2026"
+}, {
+  "id" : "job_detail_base_url",
+  "name" : "job_detail_base_url",
+  "label" : "Job Detail Base URL",
+  "required" : false,
+  "locked" : false,
+  "supported_types" : [ "EXTERNAL", "CONTENT" ],
+  "type" : "url",
+  "default" : {
+    "href" : "/careers/jobs",
+    "type" : "EXTERNAL",
+    "content_id" : null
+  },
+  "help_text" : "Base path for job detail pages (e.g. /careers/jobs). Slug is appended automatically."
+}, {
+  "id" : "col_job_title",
+  "name" : "col_job_title",
+  "label" : "Job Title Column",
+  "type" : "text",
+  "default" : "job_title"
+}, {
+  "id" : "col_job_slug",
+  "name" : "col_job_slug",
+  "label" : "Job Slug Column",
+  "type" : "text",
+  "default" : "hs_path",
+  "help_text" : "HubDB Page Path column (hs_path). Used for detail URLs e.g. /careers/jobs/job-8793."
+}, {
+  "id" : "col_department",
+  "name" : "col_department",
+  "label" : "Department Column",
+  "type" : "text",
+  "default" : "department"
+}, {
+  "id" : "col_location",
+  "name" : "col_location",
+  "label" : "Location Column",
+  "type" : "text",
+  "default" : "location"
+}, {
+  "id" : "col_job_type",
+  "name" : "col_job_type",
+  "label" : "Job Type Column",
+  "type" : "text",
+  "default" : "job_type"
+}, {
+  "id" : "col_experience",
+  "name" : "col_experience",
+  "label" : "Experience Column",
+  "type" : "text",
+  "default" : "experience"
+}, {
+  "id" : "col_short_description",
+  "name" : "col_short_description",
+  "label" : "Short Description Column",
+  "type" : "text",
+  "default" : "short_description"
+}, {
+  "id" : "col_is_active",
+  "name" : "col_is_active",
+  "label" : "Is Active Column",
+  "type" : "text",
+  "default" : "is_active"
+}, {
+  "id" : "col_sort_order",
+  "name" : "col_sort_order",
+  "label" : "Sort Order Column",
+  "type" : "text",
+  "default" : "sort_order"
+}, {
+  "id" : "results_prefix",
+  "name" : "results_prefix",
+  "label" : "Results Count Prefix",
+  "type" : "text",
+  "default" : "Displaying"
+}, {
+  "id" : "results_suffix",
+  "name" : "results_suffix",
+  "label" : "Results Count Suffix",
+  "type" : "text",
+  "default" : "open positions"
+}, {
+  "id" : "sort_label",
+  "name" : "sort_label",
+  "label" : "Sort Label",
+  "type" : "text",
+  "default" : "Sort by:"
+}, {
+  "id" : "sort_latest_label",
+  "name" : "sort_latest_label",
+  "label" : "Latest Sort Option Label",
+  "type" : "text",
+  "default" : "Latest Roles"
+}, {
+  "id" : "sort_oldest_label",
+  "name" : "sort_oldest_label",
+  "label" : "Oldest Sort Option Label",
+  "type" : "text",
+  "default" : "Oldest"
+}, {
+  "id" : "view_details_text",
+  "name" : "view_details_text",
+  "label" : "View Details Button Text",
+  "type" : "text",
+  "default" : "View Details"
+}, {
+  "id" : "empty_heading",
+  "name" : "empty_heading",
+  "label" : "Empty State Heading",
+  "type" : "text",
+  "default" : "No matching roles found"
+}, {
+  "id" : "empty_description",
+  "name" : "empty_description",
+  "label" : "Empty State Description",
+  "type" : "text",
+  "default" : "Try adjusting your filters or search keywords to find what you're looking for."
+}, {
+  "id" : "empty_clear_text",
+  "name" : "empty_clear_text",
+  "label" : "Empty State Clear Filters Text",
+  "type" : "text",
+  "default" : "Clear all filters"
+}, {
+  "id" : "no_jobs_heading",
+  "name" : "no_jobs_heading",
+  "label" : "No Active Jobs Heading",
+  "type" : "text",
+  "default" : "No open positions right now"
+}, {
+  "id" : "no_jobs_description",
+  "name" : "no_jobs_description",
+  "label" : "No Active Jobs Description",
+  "type" : "text",
+  "default" : "Check back soon for new opportunities at Myridius."
+} ]

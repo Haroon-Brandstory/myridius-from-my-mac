@@ -1,0 +1,57 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "label" : "Section ID",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "job-listing-listing-hero"
+}, {
+  "id" : "hero_image",
+  "name" : "hero_image",
+  "label" : "Hero Background Image",
+  "required" : false,
+  "locked" : false,
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "default" : {
+    "size_type" : "auto",
+    "src" : "",
+    "alt" : "Myridius workspace",
+    "loading" : "eager"
+  }
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "label" : "Heading",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "Build with Myridius"
+}, {
+  "id" : "description",
+  "name" : "description",
+  "label" : "Description",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "Join the people redefining how enterprises operate, combining intelligence with human ingenuity to create lasting impact."
+}, {
+  "id" : "search_placeholder",
+  "name" : "search_placeholder",
+  "label" : "Search Placeholder",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "Search by role, keyword or ID"
+}, {
+  "id" : "search_button_text",
+  "name" : "search_button_text",
+  "label" : "Search Button Text",
+  "required" : false,
+  "locked" : false,
+  "type" : "text",
+  "default" : "Find Jobs"
+} ]

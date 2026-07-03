@@ -1,0 +1,132 @@
+.job-listing-benefits {
+  background: #f6f8f9;
+  padding: 80px 0;
+}
+
+.job-listing-benefits__wrap {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  box-sizing: border-box;
+}
+
+.job-listing-benefits__header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.job-listing-benefits__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.job-listing-benefits__badge-line {
+  width: 24px;
+  height: 2px;
+  background: #194247;
+}
+
+.job-listing-benefits__badge-text {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #337077;
+}
+
+.job-listing-benefits__heading {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #0c2226;
+}
+
+.job-listing-benefits__description {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #556467;
+}
+
+.job-listing-benefits__description p {
+  margin: 0;
+}
+
+.job-listing-benefits__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .job-listing-benefits__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.job-listing-benefits__card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(140, 161, 163, 0.2);
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.job-listing-benefits__card:hover {
+  box-shadow: 0 12px 32px rgba(25, 66, 71, 0.12);
+  transform: translateY(-2px);
+}
+
+.job-listing-benefits__card-media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.job-listing-benefits__card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.job-listing-benefits__card-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.job-listing-benefits__card-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #0c2226;
+}
+
+.job-listing-benefits__card-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #556467;
+}
+
+@media (max-width: 767px) {
+  .job-listing-benefits {
+    padding: 64px 0;
+  }
+
+  .job-listing-benefits__heading {
+    font-size: 28px;
+  }
+}
