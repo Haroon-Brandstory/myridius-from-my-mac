@@ -176,6 +176,13 @@
   "type" : "text",
   "default" : "Share with your network"
 }, {
+  "id" : "share_email_to",
+  "name" : "share_email_to",
+  "label" : "Share email recipient",
+  "help_text" : "Email address used in the mailto share button (To field).",
+  "type" : "text",
+  "default" : "info@myridius.com"
+}, {
   "id" : "commitment_heading",
   "name" : "commitment_heading",
   "label" : "Commitment Card Heading",

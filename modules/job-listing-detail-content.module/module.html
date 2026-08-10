@@ -263,13 +263,15 @@
                 <a class="job-listing-detail-content__share-btn" href="https://twitter.com/intent/tweet?url={{ share_url }}&text={{ share_title }}" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                 </a>
-                <a class="job-listing-detail-content__share-btn" href="mailto:?subject={{ share_title }}&body={{ share_url }}" aria-label="Share by email">
+                {% set share_email_to = module.share_email_to|default('info@myridius.com')|trim %}
+                <a class="job-listing-detail-content__share-btn" href="mailto:{{ share_email_to|escape_attr }}?subject={{ share_title }}&body={{ share_url }}" aria-label="Share by email">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
                 </a>
                 <button class="job-listing-detail-content__share-btn" type="button" data-job-listing-copy-url data-share-url="{{ content.absolute_url|default(request.full_url, true)|escape_attr }}" aria-label="Copy link">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 13a5 5 0 007.54.54l2.92-2.92a5 5 0 00-7.07-7.07l-1.17 1.17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 11a5 5 0 00-7.54-.54L3.54 13.38a5 5 0 007.07 7.07l1.17-1.17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
                 </button>
               </div>
+              <div class="job-listing-detail-content__toast" data-job-listing-copy-toast hidden role="status" aria-live="polite">Link Copied</div>
             </div>
           {% endif %}
         </div>
@@ -287,15 +289,58 @@
   {% require_js %}
     <script>
       (function () {
+        var toastTimer;
+
+        function showCopyToast(btn) {
+          var share = btn.closest('.job-listing-detail-content__share');
+          var toast = share && share.querySelector('[data-job-listing-copy-toast]');
+          if (!toast) return;
+          window.clearTimeout(toastTimer);
+          toast.hidden = false;
+          // Force reflow so the enter transition runs.
+          void toast.offsetWidth;
+          toast.classList.add('is-visible');
+          toastTimer = window.setTimeout(function () {
+            toast.classList.remove('is-visible');
+            toastTimer = window.setTimeout(function () {
+              toast.hidden = true;
+            }, 200);
+          }, 2000);
+        }
+
+        function copyFallback(url) {
+          var input = document.createElement('input');
+          input.value = url;
+          input.setAttribute('readonly', '');
+          input.style.position = 'absolute';
+          input.style.left = '-9999px';
+          document.body.appendChild(input);
+          input.select();
+          try {
+            document.execCommand('copy');
+            return true;
+          } catch (e) {
+            return false;
+          } finally {
+            document.body.removeChild(input);
+          }
+        }
+
         document.querySelectorAll('[data-job-listing-copy-url]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             var url = btn.getAttribute('data-share-url');
             if (!url) return;
+
             if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(url);
-            } else {
-              window.prompt('Copy this link:', url);
+              navigator.clipboard.writeText(url).then(function () {
+                showCopyToast(btn);
+              }).catch(function () {
+                if (copyFallback(url)) showCopyToast(btn);
+              });
+              return;
             }
+
+            if (copyFallback(url)) showCopyToast(btn);
           });
         });
       })();

@@ -9,7 +9,8 @@
 }, {
   "id" : "hero_image",
   "name" : "hero_image",
-  "label" : "Hero Background Image",
+  "label" : "Background image",
+  "help_text" : "Optional hero background. The green gradient overlay stays on top.",
   "required" : false,
   "locked" : false,
   "responsive" : true,

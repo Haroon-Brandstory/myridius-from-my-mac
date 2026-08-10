@@ -1,4 +1,12 @@
 <section class="careers-journey"{% if module.section_id %} id="{{ module.section_id }}"{% endif %}>
+  {% if module.background_image.src %}
+    <div
+      class="careers-journey__bg"
+      style="background-image: url('{{ module.background_image.src }}');"
+      aria-hidden="true"
+    ></div>
+  {% endif %}
+  <div class="careers-journey__overlay" aria-hidden="true"></div>
   <div class="careers-journey__wrap">
     <header class="careers-journey__header">
       <div class="careers-journey__badge">

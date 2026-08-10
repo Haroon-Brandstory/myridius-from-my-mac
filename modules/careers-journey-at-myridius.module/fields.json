@@ -9,6 +9,28 @@
   "display_width" : null,
   "default" : "careers-journey-at-myridius"
 }, {
+  "id" : "background_image",
+  "name" : "background_image",
+  "label" : "Background image",
+  "help_text" : "Optional. Shows under the section gradient overlay.",
+  "required" : false,
+  "locked" : false,
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "",
+    "alt" : null,
+    "size_type" : null,
+    "width" : null,
+    "height" : null,
+    "max_width" : null,
+    "max_height" : null,
+    "loading" : "disabled"
+  }
+}, {
   "id" : "badge_text",
   "name" : "badge_text",
   "label" : "Badge Text",

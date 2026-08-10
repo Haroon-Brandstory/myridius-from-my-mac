@@ -6,7 +6,7 @@
 .job-listing-listing-body__wrap {
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 var(--gutter) 80px;
+  padding: 80px var(--gutter);
   box-sizing: border-box;
 }
 
@@ -352,6 +352,7 @@
 
 @media (max-width: 1023px) {
   .job-listing-listing-body__wrap {
+    padding-top: 120px;
     padding-bottom: 120px;
   }
 

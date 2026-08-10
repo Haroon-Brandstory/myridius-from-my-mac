@@ -281,6 +281,30 @@
   flex: 0 0 48px;
 }
 
+.job-listing-detail-content__toast {
+  margin: 16px auto 0;
+  width: fit-content;
+  max-width: 100%;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #0c2226;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(12, 34, 38, 0.25);
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.job-listing-detail-content__toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .job-listing-detail-content__commitment {
   padding: 32px;
   border-radius: 12px;
